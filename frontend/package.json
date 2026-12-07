@@ -1,0 +1,16 @@
+{
+  "name": "pemira-evoting-frontend",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Frontend untuk E-Voting PoC Pemira dengan Paillier Homomorphic Encryption",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.1.0"
+  }
+}

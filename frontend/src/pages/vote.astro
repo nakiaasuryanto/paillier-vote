@@ -1,0 +1,463 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="voting — paillier.vote">
+  <div class="voting-container">
+    <div id="alert-container"></div>
+
+    <!-- Header -->
+    <div class="voting-header">
+      <div class="user-info card" id="user-info" style="display: none;">
+        <div class="user-avatar">👤</div>
+        <div class="user-details">
+          <span class="user-nik" id="voter-nik">-</span>
+          <span class="user-status">voter terdaftar</span>
+        </div>
+        <button id="logout-btn" class="btn btn-outline btn-small">logout</button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="loading-state">
+      <div class="spinner"></div>
+      <p>loading...</p>
+    </div>
+
+    <!-- Already Voted -->
+    <div id="already-voted" class="card success-card" style="display: none;">
+      <div class="success-icon">✓</div>
+      <h1>suara kamu sudah masuk!</h1>
+      <p class="success-desc">
+        makasih udah berpartisipasi. suaramu udah dienkripsi pake
+        <strong>paillier homomorphic encryption</strong> dan gabisa
+        diintip sama siapapun.
+      </p>
+      <div class="crypto-note">
+        <code>suaramu = [E(0), E(1), E(0), ...]</code>
+        <p>one-hot vector yang dienkripsi per elemen</p>
+      </div>
+    </div>
+
+    <!-- Voting Closed -->
+    <div id="voting-closed" class="card info-card" style="display: none;">
+      <div class="info-icon">🔒</div>
+      <h1>voting belum dibuka</h1>
+      <p>sabar ya, voting belum dimulai atau udah ditutup. cek lagi nanti!</p>
+    </div>
+
+    <!-- Voting Section -->
+    <div id="voting-section" style="display: none;">
+      <div class="section-header">
+        <h1>pilih kandidat</h1>
+        <p class="subtitle">klik kandidat pilihanmu, terus pencet tombol vote</p>
+      </div>
+
+      <div id="candidates-grid" class="candidate-cards"></div>
+
+      <div class="vote-action card">
+        <div class="action-info">
+          <p id="selected-info">belum pilih kandidat</p>
+        </div>
+        <button id="submit-vote" class="btn btn-primary btn-large" disabled>
+          kirim suara
+        </button>
+      </div>
+
+      <div class="encryption-info">
+        <div class="info-badge">suara akan dienkripsi sebelum dikirim</div>
+        <p>
+          pake <strong>paillier homomorphic encryption</strong> —
+          admin gabisa tau kamu pilih siapa!
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .voting-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .voting-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--mono-900);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .user-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .user-nik {
+    font-weight: 600;
+    color: var(--mono-900);
+    font-size: 0.9rem;
+  }
+
+  .user-status {
+    font-size: 0.75rem;
+    color: var(--mono-500);
+  }
+
+  .btn-small {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  /* Loading */
+  .loading-state {
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--mono-200);
+    border-top-color: var(--mono-900);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 0.75rem;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Success Card */
+  .success-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--success);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    margin: 0 auto 1.25rem;
+  }
+
+  .success-card h1 {
+    color: var(--mono-900);
+    font-size: 1.5rem;
+  }
+
+  .success-desc {
+    color: var(--mono-600);
+    max-width: 400px;
+    margin: 0.75rem auto;
+    font-size: 0.9rem;
+  }
+
+  .crypto-note {
+    background: var(--mono-100);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1.25rem;
+    display: inline-block;
+  }
+
+  .crypto-note code {
+    color: var(--mono-800);
+    font-size: 0.85rem;
+  }
+
+  .crypto-note p {
+    font-size: 0.75rem;
+    color: var(--mono-500);
+    margin-top: 0.35rem;
+  }
+
+  /* Info Card */
+  .info-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+  }
+
+  .info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .info-card p {
+    color: var(--mono-600);
+    margin-top: 0.75rem;
+  }
+
+  /* Section Header */
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header h1 {
+    color: var(--mono-900);
+    font-size: 1.5rem;
+  }
+
+  /* Candidate cards - flex wrap centered */
+  .candidate-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Vote Action */
+  .vote-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+  }
+
+  .action-info p {
+    color: var(--mono-500);
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .action-info p.has-selection {
+    color: var(--success);
+    font-weight: 600;
+  }
+
+  .btn-large {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  /* Encryption Info */
+  .encryption-info {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .encryption-info .info-badge {
+    display: inline-block;
+    background: var(--mono-100);
+    border: 1px solid var(--mono-200);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--mono-700);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .encryption-info p {
+    color: var(--mono-500);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .vote-action {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .btn-large {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const alertContainer = document.getElementById('alert-container') as HTMLDivElement;
+  const loadingState = document.getElementById('loading-state') as HTMLDivElement;
+  const userInfo = document.getElementById('user-info') as HTMLDivElement;
+  const alreadyVoted = document.getElementById('already-voted') as HTMLDivElement;
+  const votingClosed = document.getElementById('voting-closed') as HTMLDivElement;
+  const votingSection = document.getElementById('voting-section') as HTMLDivElement;
+  const candidatesGrid = document.getElementById('candidates-grid') as HTMLDivElement;
+  const submitBtn = document.getElementById('submit-vote') as HTMLButtonElement;
+  const selectedInfo = document.getElementById('selected-info') as HTMLParagraphElement;
+  const logoutBtn = document.getElementById('logout-btn') as HTMLButtonElement;
+  const voterNik = document.getElementById('voter-nik') as HTMLSpanElement;
+
+  let selectedCandidateId: number | null = null;
+  let selectedCandidateName: string = '';
+
+  function showAlert(message: string, type: 'error' | 'success' | 'info') {
+    alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+  }
+
+  function hideLoading() {
+    loadingState.style.display = 'none';
+  }
+
+  async function init() {
+    try {
+      // Check auth
+      const authResponse = await fetch('/api/auth/me');
+      const authData = await authResponse.json();
+
+      if (!authData.logged_in) {
+        window.location.href = '/';
+        return;
+      }
+
+      // Show user info
+      voterNik.textContent = authData.voter.nik;
+      userInfo.style.display = 'flex';
+
+      // Check if already voted
+      if (authData.voter.has_voted) {
+        hideLoading();
+        alreadyVoted.style.display = 'block';
+        return;
+      }
+
+      // Check election status
+      const statusResponse = await fetch('/api/voter/status');
+      const statusData = await statusResponse.json();
+
+      hideLoading();
+
+      if (!statusData.can_vote) {
+        votingClosed.style.display = 'block';
+        return;
+      }
+
+      // Load candidates and show voting
+      await loadCandidates();
+      votingSection.style.display = 'block';
+
+    } catch (error) {
+      hideLoading();
+      showAlert('gagal load data, pastiin backend jalan', 'error');
+      console.error('Init error:', error);
+    }
+  }
+
+  async function loadCandidates() {
+    const response = await fetch('/api/voter/candidates');
+    const data = await response.json();
+
+    if (!data.candidates || data.candidates.length === 0) {
+      candidatesGrid.innerHTML = '<p style="color: var(--mono-500); flex: 1;">belum ada kandidat nih...</p>';
+      return;
+    }
+
+    candidatesGrid.innerHTML = data.candidates.map((c: any) => `
+      <div class="candidate-card" data-id="${c.id}" data-name="${c.nama}">
+        <span class="selected-badge">dipilih</span>
+        <div class="candidate-photo-wrap">
+          <div class="candidate-number">No. ${c.nomor_urut}</div>
+          ${c.foto ? `<img src="${c.foto}" alt="${c.nama}">` : '<span class="photo-placeholder">👤</span>'}
+        </div>
+        <div class="candidate-info">
+          <div class="candidate-name">${c.nama}</div>
+          <div class="candidate-desc">"${c.deskripsi || '-'}"</div>
+        </div>
+      </div>
+    `).join('');
+
+    // Add click handlers
+    document.querySelectorAll('.candidate-card').forEach(card => {
+      card.addEventListener('click', () => {
+        // Remove previous selection
+        document.querySelectorAll('.candidate-card').forEach(c => c.classList.remove('selected'));
+
+        // Select this card
+        card.classList.add('selected');
+        const el = card as HTMLElement;
+        selectedCandidateId = parseInt(el.dataset.id || '0');
+        selectedCandidateName = el.dataset.name || '';
+
+        // Update UI
+        submitBtn.disabled = false;
+        selectedInfo.textContent = `pilihan: ${selectedCandidateName}`;
+        selectedInfo.classList.add('has-selection');
+      });
+    });
+  }
+
+  // Submit vote
+  submitBtn.addEventListener('click', async () => {
+    if (!selectedCandidateId) {
+      showAlert('pilih kandidat dulu dong!', 'error');
+      return;
+    }
+
+    if (!confirm(`yakin pilih ${selectedCandidateName}? gabisa diubah lagi lho!`)) {
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'mengenkripsi...';
+
+    try {
+      const response = await fetch('/api/voter/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ candidate_id: selectedCandidateId })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        showAlert('suara berhasil dikirim!', 'success');
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      } else {
+        showAlert(data.error || 'gagal kirim suara', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'kirim suara';
+      }
+    } catch (error) {
+      showAlert('error pas kirim suara', 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'kirim suara';
+      console.error('Vote error:', error);
+    }
+  });
+
+  // Logout
+  logoutBtn.addEventListener('click', async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/';
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  });
+
+  // Init
+  init();
+</script>

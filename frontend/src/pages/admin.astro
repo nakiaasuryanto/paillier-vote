@@ -1,0 +1,2175 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="admin — paillier.vote">
+  <!-- Toast container fixed di pojok atas -->
+  <div id="toast-container"></div>
+
+  <div class="admin-container">
+
+    <!-- Main layout: sidebar kiri + wizard kanan -->
+    <div class="main-layout">
+      <!-- Sidebar kiri -->
+      <aside class="sidebar">
+        <div class="sidebar-card thesis-sim">
+          <div class="card-header">
+            <span class="card-icon">📚</span>
+            <div>
+              <h4>Simulasi Bab 4</h4>
+              <span class="card-meta">p=7, q=11, n=77</span>
+            </div>
+          </div>
+          <button id="btn-thesis-sim" class="btn btn-sm">Run Simulasi</button>
+        </div>
+        <div class="sidebar-card danger-zone">
+          <div class="card-header">
+            <span class="card-icon">⚠️</span>
+            <div>
+              <h4>Reset Data</h4>
+              <span class="card-meta">Hapus semua</span>
+            </div>
+          </div>
+          <button id="btn-reset" class="btn btn-sm btn-danger">Reset</button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="main-content">
+        <!-- Progress bar with stats -->
+        <div class="wizard-progress">
+          <div class="progress-row">
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="progress-stats">
+              <span class="stat-item"><strong id="total-voters">-</strong> voters</span>
+              <span class="stat-item"><strong id="voted-count">-</strong> voted</span>
+              <span class="stat-item"><strong id="participation-rate">-</strong>%</span>
+              <span class="badge" id="election-status">-</span>
+            </div>
+          </div>
+          <div class="progress-steps">
+            <button class="progress-step active" data-step="1"><span class="step-num">1</span> Kandidat</button>
+            <button class="progress-step" data-step="2"><span class="step-num">2</span> Keys</button>
+            <button class="progress-step" data-step="3"><span class="step-num">3</span> Voting</button>
+            <button class="progress-step" data-step="4"><span class="step-num">4</span> Hasil</button>
+          </div>
+        </div>
+
+        <!-- Wizard slides container -->
+        <div class="wizard-container">
+          <div class="wizard-slides" id="wizard-slides">
+
+        <!-- Slide 1: Kandidat -->
+        <div class="wizard-slide active" data-slide="1">
+          <div class="slide-content">
+            <div class="slide-header">
+              <div class="slide-title">
+                <h2>Input Kandidat</h2>
+                <p>Tambahin calon-calon yang mau ikut pemira</p>
+              </div>
+            </div>
+
+            <div class="candidates-section">
+              <div id="candidates-list" class="candidate-cards"></div>
+            </div>
+
+            <div class="slide-actions">
+              <button id="btn-load-dummy" class="btn btn-outline">Load data dummy</button>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div></div>
+            <button class="btn btn-primary btn-next" data-next="2">Lanjut ke Generate Keys →</button>
+          </div>
+        </div>
+
+        <!-- Slide 2: Generate Keys -->
+        <div class="wizard-slide" data-slide="2">
+          <div class="slide-content">
+            <div class="slide-header">
+              <div class="slide-title">
+                <h2>Generate Encryption Keys</h2>
+                <p>Bikin keypair Paillier untuk enkripsi suara</p>
+              </div>
+            </div>
+
+            <div class="key-info-box">
+              <div class="key-visual">
+                <div class="key-icon">🔑</div>
+                <div class="key-details">
+                  <h4>Paillier Cryptosystem</h4>
+                  <p>Homomorphic encryption yang memungkinkan perhitungan pada data terenkripsi</p>
+                </div>
+              </div>
+              <div class="key-specs">
+                <div class="spec-item">
+                  <span class="spec-value">2048</span>
+                  <span class="spec-label">bit key size</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-value">n, g</span>
+                  <span class="spec-label">public key</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-value">λ, μ</span>
+                  <span class="spec-label">private key</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-center">
+              <button id="btn-keygen" class="btn btn-primary btn-large">
+                <span class="btn-icon">⚡</span>
+                Generate Keys
+              </button>
+              <div id="keys-status" class="keys-status" style="display: none;">
+                <span class="status-badge success">✓ Keys ready</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <button class="btn btn-outline btn-prev" data-prev="1">← Kembali</button>
+            <button class="btn btn-primary btn-next" data-next="3">Lanjut ke Buka Voting →</button>
+          </div>
+        </div>
+
+        <!-- Slide 3: Voting -->
+        <div class="wizard-slide" data-slide="3">
+          <div class="slide-content">
+            <div class="slide-header">
+              <div class="slide-title">
+                <h2>Buka Voting</h2>
+                <p>Setelah dibuka, semua voter terdaftar bisa mulai voting</p>
+              </div>
+            </div>
+
+            <div class="voting-status-box" id="voting-status-box">
+              <div class="status-visual">
+                <div class="status-icon" id="voting-status-icon">⏳</div>
+                <div class="status-text">
+                  <h4 id="voting-status-title">Voting belum dibuka</h4>
+                  <p id="voting-status-desc">Klik tombol di bawah untuk membuka voting</p>
+                </div>
+              </div>
+              <div class="live-stats" id="live-stats" style="display: none;">
+                <div class="live-stat">
+                  <span class="live-value" id="live-voted">0</span>
+                  <span class="live-label">sudah vote</span>
+                </div>
+                <div class="live-stat">
+                  <span class="live-value" id="live-remaining">0</span>
+                  <span class="live-label">belum vote</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-center">
+              <button id="btn-open" class="btn btn-success btn-large">
+                <span class="btn-icon">🚀</span>
+                Buka Voting Sekarang
+              </button>
+              <button id="btn-close" class="btn btn-warning btn-large" style="display: none;">
+                <span class="btn-icon">🔒</span>
+                Tutup Voting
+              </button>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <button class="btn btn-outline btn-prev" data-prev="2">← Kembali</button>
+            <button class="btn btn-primary btn-next" data-next="4">Lanjut ke Hasil →</button>
+          </div>
+        </div>
+
+        <!-- Slide 4: Hasil -->
+        <div class="wizard-slide" data-slide="4">
+          <div class="slide-content">
+            <div class="slide-header">
+              <div class="slide-title">
+                <h2>Hitung & Dekripsi Hasil</h2>
+                <p>Hitung suara secara homomorfik, lalu decrypt untuk lihat hasilnya</p>
+              </div>
+            </div>
+
+            <div class="tally-info">
+              <code>E(a) · E(b) mod n² = E(a + b)</code>
+              <p>Perkalian ciphertext = penjumlahan plaintext, tanpa dekripsi!</p>
+            </div>
+
+            <div class="action-buttons">
+              <button id="btn-tally" class="btn btn-primary" disabled>
+                <span class="btn-icon">🧮</span>
+                Hitung Suara
+              </button>
+              <button id="btn-decrypt" class="btn btn-danger" disabled>
+                <span class="btn-icon">🔓</span>
+                Decrypt Hasil
+              </button>
+            </div>
+
+            <div id="crypto-console" class="crypto-console" style="display: none;"></div>
+            <div id="results-container" style="display: none;"></div>
+          </div>
+
+          <div class="slide-footer">
+            <button class="btn btn-outline btn-prev" data-prev="3">← Kembali</button>
+            <div></div>
+          </div>
+        </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thesis Results -->
+    <div id="thesis-results" class="thesis-results" style="display: none;"></div>
+  </div>
+
+  <!-- Modal for Add/Edit Candidate -->
+  <div id="candidate-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Tambah Kandidat</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-candidate-id" value="">
+
+        <div class="form-group">
+          <label>Foto Kandidat</label>
+          <div class="photo-upload">
+            <div class="photo-preview" id="photo-preview">
+              <span>📷</span>
+            </div>
+            <input type="file" id="candidate-photo" accept="image/*" style="display: none;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-upload-photo">Upload Foto</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nomor Urut</label>
+            <input type="number" id="candidate-number" placeholder="1" min="1">
+          </div>
+          <div class="form-group" style="flex: 2;">
+            <label>Nama Lengkap</label>
+            <input type="text" id="candidate-name" placeholder="Nama kandidat">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Visi Misi</label>
+          <textarea id="candidate-desc" rows="3" placeholder="Visi misi singkat..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="modal-cancel">Batal</button>
+        <button class="btn btn-primary" id="btn-save-candidate">Simpan</button>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* === MONOCHROME PALETTE === */
+  :root {
+    --mono-50: #fafafa;
+    --mono-100: #f4f4f5;
+    --mono-200: #e4e4e7;
+    --mono-300: #d4d4d8;
+    --mono-400: #a1a1aa;
+    --mono-500: #71717a;
+    --mono-600: #52525b;
+    --mono-700: #3f3f46;
+    --mono-800: #27272a;
+    --mono-900: #18181b;
+  }
+
+  /* Toast notifications */
+  #toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .toast {
+    background: white;
+    border: 1px solid var(--mono-200);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    pointer-events: auto;
+    animation: slideIn 0.3s ease;
+    max-width: 320px;
+  }
+
+  .toast.toast-success {
+    border-left: 3px solid #10b981;
+    color: #047857;
+  }
+
+  .toast.toast-error {
+    border-left: 3px solid #ef4444;
+    color: #dc2626;
+  }
+
+  .toast.toast-info {
+    border-left: 3px solid var(--mono-500);
+    color: var(--mono-700);
+  }
+
+  .toast.fade-out {
+    animation: slideOut 0.3s ease forwards;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideOut {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  .admin-container {
+    max-width: 100%;
+  }
+
+  /* Main layout */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* Sidebar - redesigned */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .sidebar-card {
+    background: var(--mono-50);
+    border: 1px solid var(--mono-200);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: all 0.2s ease;
+  }
+
+  .sidebar-card:hover {
+    border-color: var(--mono-400);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .card-header h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--mono-800);
+  }
+
+  .card-meta {
+    font-size: 0.75rem;
+    color: var(--mono-500);
+  }
+
+  .btn-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    width: 100%;
+    background: var(--mono-900);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+
+  .btn-sm:hover {
+    background: var(--mono-700);
+  }
+
+  .btn-sm.btn-danger {
+    background: #ef4444;
+  }
+
+  .btn-sm.btn-danger:hover {
+    background: #dc2626;
+  }
+
+  /* Main content */
+  .main-content {
+    min-width: 0;
+  }
+
+  /* Progress bar */
+  .wizard-progress {
+    margin-bottom: 1rem;
+    background: var(--mono-50);
+    border: 1px solid var(--mono-200);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: var(--mono-200);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-stats {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--mono-500);
+    flex-shrink: 0;
+  }
+
+  .progress-stats .stat-item {
+    white-space: nowrap;
+  }
+
+  .progress-stats strong {
+    color: var(--mono-900);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .progress-stats .badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    background: var(--mono-900);
+    color: white;
+    font-weight: 600;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--mono-900);
+    border-radius: 2px;
+    width: 25%;
+    transition: width 0.4s ease;
+  }
+
+  .progress-steps {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-step {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--mono-500);
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .progress-step:hover {
+    background: var(--mono-100);
+  }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--mono-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .progress-step.active {
+    color: var(--mono-900);
+    font-weight: 600;
+  }
+
+  .progress-step.active .step-num {
+    background: var(--mono-900);
+    color: white;
+  }
+
+  .progress-step.done .step-num {
+    background: var(--mono-700);
+    color: white;
+  }
+
+  /* Wizard container */
+  .wizard-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wizard-slides {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .wizard-slide {
+    min-width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+  }
+
+  .wizard-slide.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .slide-content {
+    background: var(--mono-50);
+    border: 1px solid var(--mono-200);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--mono-200);
+  }
+
+  .slide-title h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--mono-900);
+  }
+
+  .slide-title p {
+    color: var(--mono-500);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  /* Candidates section - flex wrap, fit content */
+  .candidates-section {
+    margin: 0 -0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .candidate-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  /* Add candidate card - matches flex card size */
+  .add-candidate-card {
+    flex: 1 1 360px;
+    max-width: 480px;
+    min-height: 160px;
+    background: var(--mono-50);
+    border: 2px dashed var(--mono-300);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .add-candidate-card:hover {
+    border-color: var(--mono-500);
+    background: var(--mono-100);
+  }
+
+  .add-candidate-card .add-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--mono-200);
+    color: var(--mono-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .add-candidate-card span {
+    font-size: 0.85rem;
+    color: var(--mono-600);
+    font-weight: 500;
+  }
+
+  .slide-actions {
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--mono-200);
+  }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--mono-200);
+  }
+
+  .modal-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .modal-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--mono-100);
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--mono-600);
+  }
+
+  .modal-close:hover {
+    background: var(--mono-200);
+  }
+
+  .modal-body {
+    padding: 1.25rem;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--mono-200);
+  }
+
+  /* Photo upload */
+  .photo-upload {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .photo-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--mono-100);
+    border: 2px dashed var(--mono-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--mono-700);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--mono-300);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: border-color 0.15s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--mono-500);
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--mono-900);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--mono-700);
+  }
+
+  .btn-outline {
+    background: white;
+    border: 1px solid var(--mono-300);
+    color: var(--mono-700);
+  }
+
+  .btn-outline:hover {
+    background: var(--mono-100);
+    border-color: var(--mono-400);
+  }
+
+  .btn-success {
+    background: #10b981;
+    color: white;
+  }
+
+  .btn-success:hover {
+    background: #059669;
+  }
+
+  .btn-warning {
+    background: #f59e0b;
+    color: white;
+  }
+
+  .btn-warning:hover {
+    background: #d97706;
+  }
+
+  .btn-danger {
+    background: #ef4444;
+    color: white;
+  }
+
+  .btn-danger:hover {
+    background: #dc2626;
+  }
+
+  .btn-large {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-icon {
+    margin-right: 0.4rem;
+  }
+
+  /* Step 2: Keys */
+  .key-info-box {
+    background: var(--mono-100);
+    border: 1px solid var(--mono-200);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .key-visual {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .key-icon {
+    font-size: 2rem;
+  }
+
+  .key-details h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--mono-900);
+  }
+
+  .key-details p {
+    color: var(--mono-500);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .key-specs {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .spec-item {
+    text-align: center;
+    background: white;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--mono-200);
+  }
+
+  .spec-value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--mono-900);
+    font-family: 'SF Mono', Monaco, monospace;
+  }
+
+  .spec-label {
+    font-size: 0.7rem;
+    color: var(--mono-500);
+    text-transform: uppercase;
+  }
+
+  .action-center {
+    text-align: center;
+  }
+
+  .keys-status {
+    margin-top: 0.75rem;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .status-badge.success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #047857;
+  }
+
+  /* Step 3: Voting */
+  .voting-status-box {
+    background: var(--mono-100);
+    border: 1px solid var(--mono-200);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .status-visual {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .status-icon {
+    font-size: 2rem;
+  }
+
+  .status-text h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--mono-900);
+  }
+
+  .status-text p {
+    color: var(--mono-500);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .live-stats {
+    display: flex;
+    gap: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--mono-200);
+  }
+
+  .live-stat {
+    text-align: center;
+  }
+
+  .live-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--mono-900);
+  }
+
+  .live-label {
+    font-size: 0.8rem;
+    color: var(--mono-500);
+  }
+
+  .voting-status-box.open {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  .voting-status-box.closed {
+    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+
+  /* Step 4: Hasil */
+  .tally-info {
+    background: var(--mono-100);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--mono-200);
+  }
+
+  .tally-info code {
+    font-size: 1rem;
+    color: var(--mono-800);
+    font-weight: 600;
+  }
+
+  .tally-info p {
+    color: var(--mono-500);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0;
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .main-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      flex-direction: row;
+      order: 2;
+      position: static;
+    }
+
+    .sidebar-card {
+      flex: 1;
+    }
+
+    .main-content {
+      order: 1;
+    }
+
+    .progress-row {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .progress-stats {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .form-row {
+      flex-direction: column;
+    }
+
+    .slide-header {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+  }
+</style>
+
+<style is:global>
+  /* Crypto console & results - rendered via innerHTML */
+  .crypto-console {
+    background: #111113;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.75rem;
+    color: #d1d5db;
+    overflow-x: auto;
+  }
+
+  .ct-box-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #e8f4ff;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ct-tag {
+    background: rgba(110, 231, 183, 0.12);
+    color: #6ee7b7;
+    padding: 0.1rem 0.4rem;
+    border-radius: 9999px;
+    font-size: 0.6rem;
+  }
+
+  .ct-sep {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 0.75rem 0;
+  }
+
+  .ct-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 0.6rem;
+    align-items: baseline;
+    margin-bottom: 0.35rem;
+  }
+
+  .ct-label {
+    font-size: 0.65rem;
+    color: #9ca3af;
+    white-space: nowrap;
+  }
+
+  .ct-val {
+    font-size: 0.65rem;
+    color: #6ee7b7;
+    word-break: break-all;
+    line-height: 1.4;
+  }
+
+  .ct-val.ct-out {
+    color: #e8f4ff;
+  }
+
+  /* Results */
+  #results-container {
+    margin-top: 1rem;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--mono-100);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-item.winner {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  .result-num {
+    width: 40px;
+    height: 40px;
+    background: var(--mono-900);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .result-item.winner .result-num {
+    background: #10b981;
+  }
+
+  .result-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .result-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--mono-900);
+  }
+
+  .result-bar {
+    height: 6px;
+    background: var(--mono-200);
+    border-radius: 3px;
+    margin-top: 0.4rem;
+    overflow: hidden;
+  }
+
+  .result-bar-fill {
+    height: 100%;
+    background: var(--mono-700);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .result-item.winner .result-bar-fill {
+    background: #10b981;
+  }
+
+  .result-votes {
+    text-align: right;
+  }
+
+  .result-votes .count {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--mono-900);
+  }
+
+  .result-item.winner .result-votes .count {
+    color: #10b981;
+  }
+
+  .result-votes .label {
+    font-size: 0.75rem;
+    color: var(--mono-500);
+  }
+
+  /* Thesis results */
+  .thesis-results {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .ts-card {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 1rem;
+    padding: 2rem;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+  }
+
+  .ts-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+  }
+
+  .ts-card-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .ts-card-title h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .ts-card-title p {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin: 0;
+  }
+
+  .ts-badge {
+    background: rgba(167, 139, 250, 0.2);
+    color: #c4b5fd;
+    padding: 0.4rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: 'SF Mono', Monaco, monospace;
+  }
+
+  .ts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+
+  .ts-stat {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(167, 139, 250, 0.1);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .ts-stat-label {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .ts-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #a78bfa;
+    font-family: 'SF Mono', Monaco, monospace;
+  }
+
+  .ts-stat-value.highlight {
+    color: #6ee7b7;
+  }
+
+  .ts-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.8rem;
+  }
+
+  .ts-table th {
+    background: rgba(167, 139, 250, 0.15);
+    color: #c4b5fd;
+    font-weight: 600;
+    padding: 0.75rem;
+    text-align: center;
+    border-bottom: 2px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .ts-table th:first-child { border-radius: 0.5rem 0 0 0; text-align: left; }
+  .ts-table th:last-child { border-radius: 0 0.5rem 0 0; }
+
+  .ts-table td {
+    padding: 0.65rem 0.75rem;
+    text-align: center;
+    color: #d1d5db;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+  }
+
+  .ts-table td:first-child { text-align: left; color: #9ca3af; }
+  .ts-table .ts-highlight { color: #6ee7b7; font-weight: 600; }
+
+  .ts-tally-grid, .ts-decrypt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .ts-tally-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(167, 139, 250, 0.15);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .ts-tally-label { font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.4rem; }
+  .ts-tally-value { font-family: 'SF Mono', Monaco, monospace; font-size: 0.9rem; color: #a78bfa; word-break: break-all; }
+
+  .ts-decrypt-item {
+    background: linear-gradient(135deg, rgba(110, 231, 183, 0.1) 0%, rgba(167, 139, 250, 0.1) 100%);
+    border: 1px solid rgba(110, 231, 183, 0.2);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .ts-decrypt-kandidat { font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.4rem; }
+  .ts-decrypt-votes { font-size: 2.5rem; font-weight: 700; color: #6ee7b7; font-family: 'SF Mono', Monaco, monospace; }
+  .ts-decrypt-label { font-size: 0.8rem; color: #9ca3af; margin-top: 0.25rem; }
+
+  .ts-verify-card {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+    border: 2px solid #10b981;
+  }
+
+  .ts-verify-card .ts-card-icon {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  }
+
+  .ts-verify-result {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .ts-verify-icon { font-size: 4rem; }
+  .ts-verify-text h4 { font-size: 1.5rem; font-weight: 700; color: #6ee7b7; margin: 0 0 0.4rem 0; }
+  .ts-verify-text p { font-size: 0.9rem; color: #d1fae5; margin: 0; }
+
+  .ts-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  .ts-compare-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .ts-compare-label { font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.4rem; }
+  .ts-compare-values { font-family: 'SF Mono', Monaco, monospace; font-size: 1.25rem; font-weight: 600; color: #6ee7b7; }
+  .ts-compare-equals { font-size: 2rem; color: #6ee7b7; }
+</style>
+
+<script>
+  // === State ===
+  let currentSlide = 1;
+  let electionStatus = 'setup';
+  let opInFlight = false;
+  let editingCandidateId: number | null = null;
+
+  // === DOM Elements ===
+  const toastContainer = document.getElementById('toast-container') as HTMLDivElement;
+  const wizardSlides = document.getElementById('wizard-slides') as HTMLDivElement;
+  const progressFill = document.getElementById('progress-fill') as HTMLDivElement;
+  const progressSteps = document.querySelectorAll('.progress-step');
+  const candidatesList = document.getElementById('candidates-list') as HTMLDivElement;
+  const cryptoConsole = document.getElementById('crypto-console') as HTMLDivElement;
+  const resultsContainer = document.getElementById('results-container') as HTMLDivElement;
+  const thesisResults = document.getElementById('thesis-results') as HTMLDivElement;
+
+  // Modal elements
+  const modal = document.getElementById('candidate-modal') as HTMLDivElement;
+  const modalTitle = document.getElementById('modal-title') as HTMLHeadingElement;
+  const modalClose = document.getElementById('modal-close') as HTMLButtonElement;
+  const modalCancel = document.getElementById('modal-cancel') as HTMLButtonElement;
+  const photoPreview = document.getElementById('photo-preview') as HTMLDivElement;
+  const photoInput = document.getElementById('candidate-photo') as HTMLInputElement;
+  const btnUploadPhoto = document.getElementById('btn-upload-photo') as HTMLButtonElement;
+  const btnSaveCandidate = document.getElementById('btn-save-candidate') as HTMLButtonElement;
+
+  // === Wizard Navigation ===
+  function goToSlide(n: number) {
+    currentSlide = n;
+    const offset = (n - 1) * 100;
+    wizardSlides.style.transform = `translateX(-${offset}%)`;
+
+    document.querySelectorAll('.wizard-slide').forEach((slide, i) => {
+      slide.classList.toggle('active', i + 1 === n);
+    });
+
+    progressFill.style.width = `${n * 25}%`;
+    progressSteps.forEach((step, i) => {
+      const idx = i + 1;
+      step.classList.toggle('active', idx === n);
+      step.classList.toggle('done', idx < n);
+    });
+  }
+
+  progressSteps.forEach(step => {
+    step.addEventListener('click', () => {
+      const stepNum = parseInt((step as HTMLElement).dataset.step || '1');
+      goToSlide(stepNum);
+    });
+  });
+
+  document.querySelectorAll('.btn-next').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = parseInt((btn as HTMLElement).dataset.next || '1');
+      goToSlide(next);
+    });
+  });
+
+  document.querySelectorAll('.btn-prev').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const prev = parseInt((btn as HTMLElement).dataset.prev || '1');
+      goToSlide(prev);
+    });
+  });
+
+
+  // === Toast ===
+  function showAlert(message: string, type: 'error' | 'success' | 'info') {
+    const icons: Record<string, string> = {
+      success: '✓',
+      error: '✗',
+      info: 'ℹ'
+    };
+
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `<span>${icons[type]}</span> ${message}`;
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('fade-out');
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+  // === Modal Functions ===
+  function openModal(candidate: any = null) {
+    editingCandidateId = candidate?.id || null;
+    modalTitle.textContent = candidate ? 'Edit Kandidat' : 'Tambah Kandidat';
+
+    (document.getElementById('edit-candidate-id') as HTMLInputElement).value = candidate?.id || '';
+    (document.getElementById('candidate-number') as HTMLInputElement).value = candidate?.nomor_urut || '';
+    (document.getElementById('candidate-name') as HTMLInputElement).value = candidate?.nama || '';
+    (document.getElementById('candidate-desc') as HTMLTextAreaElement).value = candidate?.deskripsi || '';
+
+    photoPreview.innerHTML = candidate?.foto
+      ? `<img src="${candidate.foto}" alt="foto">`
+      : '<span>📷</span>';
+
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    modal.style.display = 'none';
+    editingCandidateId = null;
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalCancel.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  btnUploadPhoto.addEventListener('click', () => photoInput.click());
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        photoPreview.innerHTML = `<img src="${e.target?.result}" alt="preview">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // === Crypto Console ===
+  function ctOf(s: string): string {
+    try { return JSON.parse(s).ciphertext; } catch { return String(s); }
+  }
+
+  function ctParse(encryptedTally: any): string[] {
+    if (!Array.isArray(encryptedTally)) return [];
+    return encryptedTally.map(ctOf);
+  }
+
+  function ctShort(s: string): string {
+    return s.length > 50 ? `${s.slice(0, 28)}…${s.slice(-14)} (${s.length} digit)` : s;
+  }
+
+  function ctTiny(s: string): string {
+    return s.length > 30 ? `${s.slice(0, 16)}…${s.slice(-8)}` : s;
+  }
+
+  async function renderConsole(encryptedTally: any, results: any[] | null, totalVotes?: number) {
+    const cts = ctParse(encryptedTally);
+    if (!cts.length) {
+      cryptoConsole.style.display = 'none';
+      return;
+    }
+
+    let ballotCount = 0;
+    let ballotRows = '';
+    try {
+      const res = await fetch('/api/admin/ballots');
+      const bdata = await res.json();
+      ballotCount = bdata.count || 0;
+      if (bdata.ballots?.length) {
+        ballotRows = bdata.ballots.map((b: any, i: number) => {
+          const vec = b.encrypted_vote.map((s: string) => ctTiny(ctOf(s))).join(' · ');
+          return `<div class="ct-row"><span class="ct-label">v<sub>${i + 1}</sub>:</span><span class="ct-val">${vec}</span></div>`;
+        }).join('');
+      }
+    } catch {}
+
+    let html = '';
+    if (ballotRows) {
+      html += `
+        <div class="ct-box-title">📮 ballot box — ${ballotCount} suara <span class="ct-tag">ANONIM</span></div>
+        ${ballotRows}
+        <div class="ct-sep"></div>`;
+    }
+
+    html += `
+      <div class="ct-box-title">🧮 E(total) per kandidat <span class="ct-tag">TERENKRIPSI</span></div>
+      ${cts.map((c: string, i: number) => `
+        <div class="ct-row">
+          <span class="ct-label">E(total)<sub>${i + 1}</sub>:</span>
+          <span class="ct-val">${ctShort(c)}</span>
+        </div>`).join('')}`;
+
+    if (results && results.length) {
+      html += `
+        <div class="ct-sep"></div>
+        <div class="ct-box-title">🔑 Hasil Dekripsi</div>
+        ${results.map((r: any) => `
+          <div class="ct-row">
+            <span class="ct-label">${r.nama}:</span>
+            <span class="ct-val ct-out">${r.votes} suara</span>
+          </div>`).join('')}`;
+    }
+
+    cryptoConsole.innerHTML = html;
+    cryptoConsole.style.display = 'block';
+  }
+
+  // === Load Data ===
+  async function loadStats() {
+    try {
+      const response = await fetch('/api/admin/stats');
+      const data = await response.json();
+
+      (document.getElementById('total-voters') as HTMLElement).textContent = data.total_voters;
+      (document.getElementById('voted-count') as HTMLElement).textContent = data.voted;
+      (document.getElementById('participation-rate') as HTMLElement).textContent = data.participation_rate;
+
+      const statusEl = document.getElementById('election-status') as HTMLElement;
+      const prevStatus = electionStatus;
+      electionStatus = data.election_status;
+
+      // Reload candidates if status changed from/to setup (to update edit permissions)
+      if (prevStatus !== electionStatus && (prevStatus === 'setup' || electionStatus === 'setup')) {
+        loadCandidates();
+      }
+
+      const statusConfig: Record<string, { text: string }> = {
+        'setup': { text: 'setup' },
+        'open': { text: 'voting' },
+        'closed': { text: 'closed' },
+        'tallied': { text: 'selesai' }
+      };
+
+      const config = statusConfig[data.election_status] || statusConfig['setup'];
+      statusEl.textContent = config.text;
+
+      if (data.has_keys) {
+        (document.getElementById('keys-status') as HTMLElement).style.display = 'block';
+      }
+
+      updateVotingStatus(data);
+      updateButtonStates(data);
+
+    } catch (error) {
+      console.error('Failed to load stats:', error);
+    }
+  }
+
+  function updateVotingStatus(data: any) {
+    const box = document.getElementById('voting-status-box') as HTMLElement;
+    const icon = document.getElementById('voting-status-icon') as HTMLElement;
+    const title = document.getElementById('voting-status-title') as HTMLElement;
+    const desc = document.getElementById('voting-status-desc') as HTMLElement;
+    const liveStats = document.getElementById('live-stats') as HTMLElement;
+    const btnOpen = document.getElementById('btn-open') as HTMLButtonElement;
+    const btnClose = document.getElementById('btn-close') as HTMLButtonElement;
+
+    box.className = 'voting-status-box';
+
+    if (data.election_status === 'open') {
+      box.classList.add('open');
+      icon.textContent = '🟢';
+      title.textContent = 'Voting sedang berjalan';
+      desc.textContent = 'Voter bisa memberikan suara mereka sekarang';
+      liveStats.style.display = 'flex';
+      (document.getElementById('live-voted') as HTMLElement).textContent = data.voted;
+      (document.getElementById('live-remaining') as HTMLElement).textContent = data.total_voters - data.voted;
+      btnOpen.style.display = 'none';
+      btnClose.style.display = 'inline-flex';
+    } else if (data.election_status === 'closed' || data.election_status === 'tallied') {
+      box.classList.add('closed');
+      icon.textContent = '🔒';
+      title.textContent = 'Voting sudah ditutup';
+      desc.textContent = 'Lanjut ke step berikutnya untuk melihat hasil';
+      liveStats.style.display = 'none';
+      btnOpen.style.display = 'none';
+      btnClose.style.display = 'none';
+    } else {
+      icon.textContent = '⏳';
+      title.textContent = 'Voting belum dibuka';
+      desc.textContent = 'Klik tombol di bawah untuk membuka voting';
+      liveStats.style.display = 'none';
+      btnOpen.style.display = 'inline-flex';
+      btnClose.style.display = 'none';
+    }
+  }
+
+  function updateButtonStates(data: any) {
+    const st = data.election_status;
+    const btnKeygen = document.getElementById('btn-keygen') as HTMLButtonElement;
+    const btnOpen = document.getElementById('btn-open') as HTMLButtonElement;
+    const btnClose = document.getElementById('btn-close') as HTMLButtonElement;
+    const btnTally = document.getElementById('btn-tally') as HTMLButtonElement;
+    const btnDecrypt = document.getElementById('btn-decrypt') as HTMLButtonElement;
+
+    btnKeygen.disabled = opInFlight || data.has_keys;
+    btnOpen.disabled = opInFlight || !data.has_keys || st !== 'setup';
+    btnClose.disabled = opInFlight || st !== 'open';
+    btnTally.disabled = opInFlight || st !== 'closed' || data.has_tally;
+    btnDecrypt.disabled = opInFlight || !data.has_tally || st === 'tallied';
+  }
+
+  async function loadCandidates() {
+    try {
+      const response = await fetch('/api/voter/candidates');
+      const data = await response.json();
+
+      const canEdit = electionStatus === 'setup';
+      let cardsHtml = '';
+
+      if (data.candidates && data.candidates.length > 0) {
+        cardsHtml = data.candidates.map((c: any) => `
+          <div class="candidate-card ${!canEdit ? 'readonly' : ''}" data-id="${c.id}" data-candidate='${JSON.stringify(c).replace(/'/g, "&#39;")}'>
+            ${canEdit ? `<button class="candidate-delete" data-id="${c.id}" title="hapus">×</button>` : ''}
+            <div class="candidate-photo-wrap">
+              <div class="candidate-number">No. ${c.nomor_urut}</div>
+              ${c.foto ? `<img src="${c.foto}" alt="${c.nama}">` : '<span class="photo-placeholder">👤</span>'}
+            </div>
+            <div class="candidate-info">
+              <div class="candidate-name">${c.nama}</div>
+              <div class="candidate-desc">"${c.deskripsi || '-'}"</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Add the "add candidate" card only if voting not started
+      if (canEdit) {
+        cardsHtml += `
+          <div class="add-candidate-card" id="add-candidate-btn">
+            <div class="add-icon">+</div>
+            <span>Tambah Kandidat</span>
+          </div>
+        `;
+      }
+
+      candidatesList.innerHTML = cardsHtml;
+
+      if (canEdit) {
+        // Add click handler for add button
+        document.getElementById('add-candidate-btn')?.addEventListener('click', () => openModal());
+
+        // Add click handlers for candidate cards (for editing)
+        document.querySelectorAll('.candidate-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            const target = e.target as HTMLElement;
+            if (target.classList.contains('candidate-delete')) return;
+
+            const candidateData = JSON.parse((card as HTMLElement).dataset.candidate || '{}');
+            openModal(candidateData);
+          });
+        });
+      }
+
+    } catch (error) {
+      console.error('Failed to load candidates:', error);
+    }
+  }
+
+  // Delete candidate
+  candidatesList.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement;
+    if (!target.classList.contains('candidate-delete')) return;
+    e.stopPropagation();
+
+    const id = parseInt(target.dataset.id || '0');
+    if (!confirm('Hapus kandidat ini?')) return;
+
+    try {
+      const response = await fetch(`/api/admin/delete-candidate/${id}`, { method: 'DELETE' });
+      const data = await response.json();
+      if (data.success) loadCandidates();
+      else showAlert(data.error || 'Gagal hapus', 'error');
+    } catch {
+      showAlert('Error', 'error');
+    }
+  });
+
+  // Save candidate (add or update)
+  btnSaveCandidate.addEventListener('click', async () => {
+    const number = (document.getElementById('candidate-number') as HTMLInputElement).value;
+    const name = (document.getElementById('candidate-name') as HTMLInputElement).value.trim();
+    const desc = (document.getElementById('candidate-desc') as HTMLTextAreaElement).value.trim();
+
+    // Get foto from preview (if uploaded)
+    const photoImg = photoPreview.querySelector('img');
+    const foto = photoImg ? photoImg.src : null;
+
+    if (!number || !name) {
+      showAlert('Isi nomor urut dan nama!', 'error');
+      return;
+    }
+
+    try {
+      const endpoint = editingCandidateId
+        ? `/api/admin/update-candidate/${editingCandidateId}`
+        : '/api/admin/add-candidate';
+
+      const method = editingCandidateId ? 'PUT' : 'POST';
+
+      const response = await fetch(endpoint, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nomor_urut: parseInt(number), nama: name, deskripsi: desc, foto })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showAlert(editingCandidateId ? 'Kandidat diupdate!' : 'Kandidat ditambahkan!', 'success');
+        closeModal();
+        loadCandidates();
+      } else {
+        showAlert(data.error || 'Gagal', 'error');
+      }
+    } catch {
+      showAlert('Error', 'error');
+    }
+  });
+
+  async function loadResults() {
+    try {
+      const response = await fetch('/api/admin/results');
+      const data = await response.json();
+
+      if (data.encrypted_tally) {
+        renderConsole(
+          data.encrypted_tally,
+          data.status === 'tallied' && data.results ? data.results : null
+        );
+      }
+
+      if (data.status === 'tallied' && data.results) {
+        resultsContainer.style.display = 'block';
+        const maxVotes = Math.max(...data.results.map((r: any) => r.votes));
+        const totalVotes = data.results.reduce((sum: number, r: any) => sum + r.votes, 0);
+
+        resultsContainer.innerHTML = data.results.map((result: any) => {
+          const pct = totalVotes > 0 ? (result.votes / totalVotes * 100).toFixed(1) : 0;
+          const isWinner = result.votes === maxVotes && maxVotes > 0;
+          return `
+            <div class="result-item ${isWinner ? 'winner' : ''}">
+              <div class="result-num">${result.nomor_urut}</div>
+              <div class="result-info">
+                <div class="result-name">${result.nama} ${isWinner ? '👑' : ''}</div>
+                <div class="result-bar"><div class="result-bar-fill" style="width: ${pct}%"></div></div>
+              </div>
+              <div class="result-votes">
+                <div class="count">${result.votes}</div>
+                <div class="label">suara (${pct}%)</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    } catch (error) {
+      console.error('Failed to load results:', error);
+    }
+  }
+
+  // === Button Actions ===
+  document.getElementById('btn-load-dummy')?.addEventListener('click', async () => {
+    try {
+      await fetch('/api/admin/seed-candidates', { method: 'POST' });
+      await fetch('/api/admin/seed-voters', { method: 'POST' });
+      showAlert('Data dummy loaded!', 'success');
+      loadCandidates();
+      loadStats();
+    } catch {
+      showAlert('Gagal load dummy', 'error');
+    }
+  });
+
+  document.getElementById('btn-keygen')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btn-keygen') as HTMLButtonElement;
+    opInFlight = true;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-icon">⏳</span> Generating...';
+
+    try {
+      const response = await fetch('/api/admin/keygen', { method: 'POST' });
+      const data = await response.json();
+      if (data.success) {
+        showAlert('Keys generated!', 'success');
+        loadStats();
+      } else {
+        showAlert(data.error, 'error');
+      }
+    } catch {
+      showAlert('Gagal generate keys', 'error');
+    } finally {
+      opInFlight = false;
+      btn.innerHTML = '<span class="btn-icon">⚡</span> Generate Keys';
+      loadStats();
+    }
+  });
+
+  document.getElementById('btn-open')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btn-open') as HTMLButtonElement;
+    opInFlight = true;
+    btn.disabled = true;
+
+    try {
+      const response = await fetch('/api/admin/open-voting', { method: 'POST' });
+      const data = await response.json();
+      if (data.success) {
+        showAlert('Voting dibuka!', 'success');
+      } else {
+        showAlert(data.error, 'error');
+      }
+    } catch {
+      showAlert('Gagal membuka voting', 'error');
+    } finally {
+      opInFlight = false;
+      loadStats();
+    }
+  });
+
+  document.getElementById('btn-close')?.addEventListener('click', async () => {
+    if (!confirm('Tutup voting? Tidak bisa dibuka lagi!')) return;
+    const btn = document.getElementById('btn-close') as HTMLButtonElement;
+    opInFlight = true;
+    btn.disabled = true;
+
+    try {
+      const response = await fetch('/api/admin/close-voting', { method: 'POST' });
+      const data = await response.json();
+      if (data.success) {
+        showAlert('Voting ditutup!', 'success');
+        goToSlide(4);
+      } else {
+        showAlert(data.error, 'error');
+      }
+    } catch {
+      showAlert('Gagal menutup voting', 'error');
+    } finally {
+      opInFlight = false;
+      loadStats();
+    }
+  });
+
+  document.getElementById('btn-tally')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btn-tally') as HTMLButtonElement;
+    opInFlight = true;
+    btn.disabled = true;
+
+    try {
+      const response = await fetch('/api/admin/tally', { method: 'POST' });
+      const data = await response.json();
+      if (data.success) {
+        showAlert(`${data.total_votes} suara di-tally!`, 'success');
+        renderConsole(data.encrypted_tally, null, data.total_votes);
+      } else {
+        showAlert(data.error, 'error');
+      }
+    } catch {
+      showAlert('Gagal tally', 'error');
+    } finally {
+      opInFlight = false;
+      loadStats();
+    }
+  });
+
+  document.getElementById('btn-decrypt')?.addEventListener('click', async () => {
+    if (!confirm('Decrypt hasil? Ini akan reveal pemenangnya!')) return;
+    const btn = document.getElementById('btn-decrypt') as HTMLButtonElement;
+    opInFlight = true;
+    btn.disabled = true;
+
+    try {
+      const response = await fetch('/api/admin/decrypt', { method: 'POST' });
+      const data = await response.json();
+      if (data.success) {
+        renderConsole(data.encrypted_tally, data.results);
+        showAlert('Hasil di-decrypt!', 'success');
+        loadResults();
+      } else {
+        showAlert(data.error, 'error');
+      }
+    } catch {
+      showAlert('Gagal decrypt', 'error');
+    } finally {
+      opInFlight = false;
+      loadStats();
+    }
+  });
+
+  document.getElementById('btn-reset')?.addEventListener('click', async () => {
+    if (!confirm('RESET SEMUA DATA?')) return;
+    if (!confirm('Yakin?')) return;
+
+    try {
+      const response = await fetch('/api/admin/reset', { method: 'POST' });
+      const data = await response.json();
+      if (data.success) {
+        showAlert('Data di-reset', 'success');
+        resultsContainer.style.display = 'none';
+        resultsContainer.innerHTML = '';
+        cryptoConsole.style.display = 'none';
+        cryptoConsole.innerHTML = '';
+        thesisResults.style.display = 'none';
+        goToSlide(1);
+        loadCandidates();
+        loadStats();
+      }
+    } catch {
+      showAlert('Gagal reset', 'error');
+    }
+  });
+
+  // === Thesis Simulation ===
+  document.getElementById('btn-thesis-sim')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btn-thesis-sim') as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = 'Loading...';
+    thesisResults.style.display = 'flex';
+    thesisResults.innerHTML = '<div class="ts-card"><div class="ts-card-header"><div class="ts-card-icon">⏳</div><div class="ts-card-title"><h3>Memproses...</h3></div></div></div>';
+
+    try {
+      const response = await fetch('/api/admin/simulation/thesis', { method: 'POST' });
+      const data = await response.json();
+
+      if (data.success) {
+        renderThesisResult(data);
+        showAlert('Simulasi berhasil!', 'success');
+        loadStats();
+        loadCandidates();
+        loadResults();
+      } else {
+        thesisResults.innerHTML = `<div class="ts-card"><div class="ts-card-header"><div class="ts-card-icon">❌</div><div class="ts-card-title"><h3>Gagal</h3><p>${data.error}</p></div></div></div>`;
+      }
+    } catch (error) {
+      thesisResults.innerHTML = `<div class="ts-card"><div class="ts-card-header"><div class="ts-card-icon">❌</div><div class="ts-card-title"><h3>Error</h3></div></div></div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Run Simulasi';
+    }
+  });
+
+  function renderThesisResult(data: any) {
+    const kp = data.key_params;
+    const enc = data.encryption;
+    const tally = data.tally;
+    const dec = data.decryption;
+
+    thesisResults.innerHTML = `
+      <div class="ts-card">
+        <div class="ts-card-header">
+          <div class="ts-card-icon">🔑</div>
+          <div class="ts-card-title"><h3>Pembangkitan Kunci</h3><p>Persamaan (2.1)-(2.4)</p></div>
+          <span class="ts-badge">STEP 1</span>
+        </div>
+        <div class="ts-grid">
+          <div class="ts-stat"><div class="ts-stat-label">p</div><div class="ts-stat-value">${kp.p}</div></div>
+          <div class="ts-stat"><div class="ts-stat-label">q</div><div class="ts-stat-value">${kp.q}</div></div>
+          <div class="ts-stat"><div class="ts-stat-label">n</div><div class="ts-stat-value highlight">${kp.n}</div></div>
+          <div class="ts-stat"><div class="ts-stat-label">g</div><div class="ts-stat-value highlight">${kp.g}</div></div>
+          <div class="ts-stat"><div class="ts-stat-label">λ</div><div class="ts-stat-value">${kp.lambda}</div></div>
+          <div class="ts-stat"><div class="ts-stat-label">μ</div><div class="ts-stat-value">${kp.mu}</div></div>
+        </div>
+      </div>
+
+      <div class="ts-card">
+        <div class="ts-card-header">
+          <div class="ts-card-icon">🗳️</div>
+          <div class="ts-card-title"><h3>Enkripsi Suara</h3><p>C = g^m · r^n mod n²</p></div>
+          <span class="ts-badge">STEP 2</span>
+        </div>
+        <div class="ts-table-wrap">
+          <table class="ts-table">
+            <thead><tr><th>Pemilih</th><th>Pilihan</th><th>c₁</th><th>c₂</th><th>c₃</th></tr></thead>
+            <tbody>
+              ${enc.map((v: any) => `
+                <tr>
+                  <td>${v.voter}</td><td>Kandidat ${v.choice}</td>
+                  ${v.ciphertexts.map((c: any) => `<td class="${c.m === 1 ? 'ts-highlight' : ''}">${c.c}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ts-card">
+        <div class="ts-card-header">
+          <div class="ts-card-icon">🧮</div>
+          <div class="ts-card-title"><h3>Tally Homomorfik</h3><p>T = Π c mod n²</p></div>
+          <span class="ts-badge">STEP 3</span>
+        </div>
+        <div class="ts-tally-grid">
+          ${tally.map((t: any) => `
+            <div class="ts-tally-item">
+              <div class="ts-tally-label">T${t.kandidat}</div>
+              <div class="ts-tally-value">${t.T}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="ts-card">
+        <div class="ts-card-header">
+          <div class="ts-card-icon">🔓</div>
+          <div class="ts-card-title"><h3>Dekripsi</h3><p>m = L(C^λ) · μ mod n</p></div>
+          <span class="ts-badge">STEP 4</span>
+        </div>
+        <div class="ts-decrypt-grid">
+          ${dec.map((d: any) => `
+            <div class="ts-decrypt-item">
+              <div class="ts-decrypt-kandidat">Kandidat ${d.kandidat}</div>
+              <div class="ts-decrypt-votes">${d.result}</div>
+              <div class="ts-decrypt-label">suara</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="ts-card ts-verify-card">
+        <div class="ts-card-header">
+          <div class="ts-card-icon">✅</div>
+          <div class="ts-card-title"><h3>Verifikasi</h3></div>
+        </div>
+        <div class="ts-compare-grid">
+          <div class="ts-compare-box">
+            <div class="ts-compare-label">Hasil Dekripsi</div>
+            <div class="ts-compare-values">[${data.results.join(', ')}]</div>
+          </div>
+          <div class="ts-compare-equals">=</div>
+          <div class="ts-compare-box">
+            <div class="ts-compare-label">Ground Truth</div>
+            <div class="ts-compare-values">[${data.ground_truth.join(', ')}]</div>
+          </div>
+        </div>
+        <div class="ts-verify-result">
+          <div class="ts-verify-icon">${data.verified ? '✓' : '✗'}</div>
+          <div class="ts-verify-text">
+            <h4>${data.verified ? 'VERIFIED' : 'GAGAL'}</h4>
+            <p>${data.verified ? 'Hasil sesuai perhitungan manual' : 'Tidak cocok'}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // === Init ===
+  // Load stats first to get electionStatus, then load candidates
+  loadStats().then(() => {
+    loadCandidates();
+    loadResults();
+  });
+  setInterval(loadStats, 10000);
+</script>

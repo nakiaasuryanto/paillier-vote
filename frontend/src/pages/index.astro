@@ -1,0 +1,333 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="login — paillier.vote">
+  <div class="login-container">
+    <div class="login-hero">
+      <div class="hero-badge">secured by homomorphic encryption</div>
+      <h1>vote dengan aman</h1>
+      <p class="subtitle">
+        suaramu dienkripsi, privasi terjaga. <br/>
+        gabisa diintip sama siapapun, termasuk admin!
+      </p>
+    </div>
+
+    <div class="card login-card">
+      <h2>masuk untuk voting</h2>
+
+      <div id="alert-container"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="nik">NIK kamu</label>
+          <input
+            type="text"
+            id="nik"
+            name="nik"
+            placeholder="contoh: 3201010101900001"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="masukin password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+          masuk
+        </button>
+      </form>
+
+      <div class="divider">
+        <span>info testing</span>
+      </div>
+
+      <div class="info-box">
+        <p>buat testing, pake salah satu dari 10 NIK ini:</p>
+        <div class="test-accounts">
+          <div class="nik-grid">
+            <span class="nik-chip">3201010101900001</span>
+            <span class="nik-chip">3201010101900002</span>
+            <span class="nik-chip">3201010101900003</span>
+            <span class="nik-chip">3201010101900004</span>
+            <span class="nik-chip">3201010101900005</span>
+            <span class="nik-chip">3201010101900006</span>
+            <span class="nik-chip">3201010101900007</span>
+            <span class="nik-chip">3201010101900008</span>
+            <span class="nik-chip">3201010101900009</span>
+            <span class="nik-chip">3201010101900010</span>
+          </div>
+          <code>password semua akun: pass123</code>
+        </div>
+        <p class="note">akun cuma 10 ini — NIK lain tidak terdaftar</p>
+      </div>
+    </div>
+
+    <div class="crypto-features">
+      <div class="feature">
+        <span class="feature-icon">🔒</span>
+        <span>end-to-end encrypted</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🧮</span>
+        <span>homomorphic tally</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">👁️‍🗨️</span>
+        <span>zero knowledge</span>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .login-container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding-top: 1rem;
+  }
+
+  .login-hero {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .login-hero h1 {
+    color: var(--mono-900);
+    font-size: 1.75rem;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--mono-100);
+    border: 1px solid var(--mono-200);
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: var(--mono-600);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .login-card {
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .login-card h2 {
+    text-align: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+  }
+
+  .btn-full {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 1.25rem 0;
+    color: var(--mono-500);
+    font-size: 0.75rem;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--mono-200);
+  }
+
+  .divider span {
+    padding: 0 0.75rem;
+  }
+
+  .info-box {
+    background: var(--mono-100);
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .info-box p {
+    color: var(--mono-600);
+    margin-bottom: 0.5rem;
+  }
+
+  .test-accounts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+
+  .nik-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.35rem;
+  }
+
+  .nik-chip {
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.65rem;
+    background: white;
+    border: 1px solid var(--mono-200);
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    color: var(--mono-700);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .nik-chip:hover {
+    background: var(--mono-200);
+    border-color: var(--mono-400);
+  }
+
+  .nik-chip:active {
+    transform: scale(0.97);
+  }
+
+  @media (max-width: 420px) {
+    .nik-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .test-accounts code {
+    background: var(--mono-900);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.75rem;
+    display: inline-block;
+  }
+
+  .info-box .note {
+    font-size: 0.7rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    color: var(--mono-500);
+  }
+
+  .crypto-features {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--mono-600);
+    font-size: 0.75rem;
+    background: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--mono-200);
+  }
+
+  .feature-icon {
+    font-size: 0.9rem;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('login-form') as HTMLFormElement;
+  const alertContainer = document.getElementById('alert-container') as HTMLDivElement;
+  const loginBtn = document.getElementById('login-btn') as HTMLButtonElement;
+  const nikInput = document.getElementById('nik') as HTMLInputElement;
+  const passwordInput = document.getElementById('password') as HTMLInputElement;
+
+  // Click NIK chip to auto-fill
+  document.querySelectorAll('.nik-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      nikInput.value = chip.textContent?.trim() || '';
+      passwordInput.value = 'pass123';
+      nikInput.focus();
+      showAlert('NIK & password terisi otomatis, langsung login aja!', 'info');
+    });
+  });
+
+  // Check if already logged in
+  async function checkAuth() {
+    try {
+      const response = await fetch('/api/auth/me');
+      const data = await response.json();
+
+      if (data.logged_in) {
+        window.location.href = '/vote';
+      }
+    } catch (error) {
+      console.error('Auth check failed:', error);
+    }
+  }
+
+  checkAuth();
+
+  function showAlert(message: string, type: 'error' | 'success' | 'info') {
+    alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nik = (document.getElementById('nik') as HTMLInputElement).value.trim();
+    const password = (document.getElementById('password') as HTMLInputElement).value.trim();
+
+    if (!nik || !password) {
+      showAlert('NIK dan password wajib diisi dong!', 'error');
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'loading...';
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ nik, password })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        showAlert('berhasil login! redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = '/vote';
+        }, 1000);
+      } else {
+        showAlert(data.error || 'login gagal nih', 'error');
+      }
+    } catch (error) {
+      showAlert('error, pastiin backend jalan ya', 'error');
+      console.error('Login error:', error);
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'masuk';
+    }
+  });
+</script>

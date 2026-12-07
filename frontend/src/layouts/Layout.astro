@@ -1,0 +1,590 @@
+---
+interface Props {
+  title: string;
+  hideNav?: boolean;
+}
+
+const { title, hideNav = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="paillier.vote — E-Voting Aman Pakai Enkripsi Homomorphic" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>{title}</title>
+  </head>
+  <body>
+    {!hideNav && (
+      <header>
+        <nav>
+          <a href="/" class="logo">paillier<span>.vote</span></a>
+          <div class="nav-links">
+            <a href="/vote">vote</a>
+            <a href="/admin">admin</a>
+          </div>
+        </nav>
+      </header>
+    )}
+    <main class:list={[{ 'no-nav': hideNav }]}>
+      <slot />
+    </main>
+    <footer>
+      <p>dibangun pake <span class="highlight">paillier homomorphic encryption</span></p>
+      <p class="small">poc untuk skripsi — bukan sistem produksi ya bestie</p>
+    </footer>
+    <script>
+      // Highlight active nav link
+      const path = window.location.pathname;
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === path) {
+          link.classList.add('active');
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* === MONOCHROME PALETTE === */
+  :root {
+    --mono-50: #fafafa;
+    --mono-100: #f4f4f5;
+    --mono-200: #e4e4e7;
+    --mono-300: #d4d4d8;
+    --mono-400: #a1a1aa;
+    --mono-500: #71717a;
+    --mono-600: #52525b;
+    --mono-700: #3f3f46;
+    --mono-800: #27272a;
+    --mono-900: #18181b;
+
+    --bg: var(--mono-50);
+    --bg-card: #ffffff;
+    --text: var(--mono-900);
+    --text-light: var(--mono-500);
+    --border: var(--mono-200);
+    --border-light: var(--mono-100);
+
+    --success: #10b981;
+    --success-light: rgba(16, 185, 129, 0.1);
+    --danger: #ef4444;
+    --danger-light: rgba(239, 68, 68, 0.1);
+    --warning: #f59e0b;
+    --warning-light: rgba(245, 158, 11, 0.1);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  header {
+    background: var(--bg-card);
+    padding: 0.75rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    color: var(--mono-900);
+  }
+
+  .logo span {
+    color: var(--mono-500);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+
+  .nav-links a:hover {
+    color: var(--mono-900);
+    background: var(--mono-100);
+  }
+
+  .nav-links a.active {
+    color: var(--mono-900);
+    background: var(--mono-200);
+    font-weight: 600;
+  }
+
+  main {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  main.no-nav {
+    padding-top: 2rem;
+  }
+
+  footer {
+    background: var(--bg-card);
+    text-align: center;
+    padding: 1.25rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 0.8rem;
+  }
+
+  footer .highlight {
+    color: var(--mono-900);
+    font-weight: 600;
+  }
+
+  footer .small {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    opacity: 0.7;
+  }
+
+  /* Common Components */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--mono-900);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--mono-700);
+  }
+
+  .btn-primary:disabled {
+    background: var(--mono-300);
+    color: var(--mono-500);
+    cursor: not-allowed;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: white;
+  }
+
+  .btn-success:hover {
+    background: #059669;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: white;
+  }
+
+  .btn-danger:hover {
+    background: #dc2626;
+  }
+
+  .btn-warning {
+    background: var(--warning);
+    color: white;
+  }
+
+  .btn-warning:hover {
+    background: #d97706;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--mono-300);
+    color: var(--mono-700);
+  }
+
+  .btn-outline:hover {
+    background: var(--mono-100);
+    border-color: var(--mono-400);
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    color: var(--text);
+    font-size: 0.85rem;
+  }
+
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--mono-300);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+
+  .form-group input::placeholder, .form-group textarea::placeholder {
+    color: var(--mono-400);
+  }
+
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--mono-500);
+  }
+
+  .alert {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .alert-error {
+    background: var(--danger-light);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #dc2626;
+  }
+
+  .alert-success {
+    background: var(--success-light);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #059669;
+  }
+
+  .alert-info {
+    background: var(--mono-100);
+    border: 1px solid var(--mono-200);
+    color: var(--mono-700);
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .subtitle {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* =====================================================
+     Candidate cards — dipakai bersama halaman /vote dan
+     preview step 1 /admin supaya tampilannya identik.
+     ===================================================== */
+  .carousel-wrap {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .candidate-cards {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 0.5rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mono-300) transparent;
+  }
+
+  .candidate-cards::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .candidate-cards::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .candidate-cards::-webkit-scrollbar-thumb {
+    background: var(--mono-300);
+    border-radius: 9999px;
+  }
+
+  /* Candidate card - horizontal layout, flex to fill width */
+  .candidate-card {
+    background: var(--bg-card);
+    border: 1px solid var(--mono-200);
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    flex: 1 1 360px;
+    max-width: 480px;
+    min-height: 160px;
+  }
+
+  .candidate-card:hover {
+    border-color: var(--mono-400);
+  }
+
+  .candidate-card.selected {
+    border-color: var(--mono-900);
+    border-width: 2px;
+  }
+
+  .candidate-card.readonly {
+    cursor: default;
+  }
+
+  .candidate-card.readonly:hover {
+    border-color: var(--mono-200);
+  }
+
+  .candidate-photo-wrap {
+    width: 140px;
+    min-height: 160px;
+    background: var(--mono-200);
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .candidate-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .candidate-photo-wrap .photo-placeholder {
+    font-size: 3rem;
+    color: var(--mono-400);
+  }
+
+  .candidate-number {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    background: var(--mono-900);
+    color: white;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .candidate-info {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .candidate-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .candidate-desc {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .candidate-action {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--mono-600);
+    font-weight: 500;
+  }
+
+  .selected-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--success);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: none;
+    z-index: 2;
+  }
+
+  .candidate-card.selected .selected-badge {
+    display: block;
+  }
+
+  .candidate-delete {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 24px;
+    height: 24px;
+    background: var(--danger);
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .candidate-card:hover .candidate-delete {
+    display: flex;
+  }
+
+  @media (max-width: 640px) {
+    .candidate-card {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+  }
+
+  .text-center { text-align: center; }
+  .mt-4 { margin-top: 1rem; }
+  .mb-4 { margin-bottom: 1rem; }
+
+  /* Smooth page transitions */
+  main {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Better focus states */
+  *:focus-visible {
+    outline: 2px solid var(--mono-500);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  button:focus-visible {
+    outline: none;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--mono-300);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--mono-400);
+  }
+
+  ::selection {
+    background: var(--mono-200);
+    color: var(--text);
+  }
+</style>
