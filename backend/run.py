@@ -10,6 +10,7 @@ Usage:
     flask seed                   # Seed dummy data
 """
 
+import os
 import click
 from app import create_app, db
 from app.models import Voter, Candidate, Vote, ElectionKey
@@ -78,5 +79,7 @@ def drop_db():
 
 
 if __name__ == '__main__':
-    # Port 5001: port 5000 di macOS dipakai AirPlay Receiver (ControlCenter)
-    app.run(debug=True, port=5001)
+    # Naxxway injects PORT env var, fallback to 5001 for local dev
+    port = int(os.environ.get('PORT', 5001))
+    debug = os.environ.get('FLASK_DEBUG', 'true').lower() == 'true'
+    app.run(host='0.0.0.0', port=port, debug=debug)
