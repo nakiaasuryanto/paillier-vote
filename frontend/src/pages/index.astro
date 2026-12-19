@@ -253,6 +253,9 @@ import Layout from '../layouts/Layout.astro';
 </style>
 
 <script>
+  // API helper - prepend base URL for production
+  const api = (path: string) => `${(window as any).API_BASE || ''}${path}`;
+
   const form = document.getElementById('login-form') as HTMLFormElement;
   const alertContainer = document.getElementById('alert-container') as HTMLDivElement;
   const loginBtn = document.getElementById('login-btn') as HTMLButtonElement;
@@ -272,7 +275,7 @@ import Layout from '../layouts/Layout.astro';
   // Check if already logged in
   async function checkAuth() {
     try {
-      const response = await fetch('/api/auth/me');
+      const response = await fetch(api('/api/auth/me'));
       const data = await response.json();
 
       if (data.logged_in) {
@@ -304,7 +307,7 @@ import Layout from '../layouts/Layout.astro';
     loginBtn.textContent = 'loading...';
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(api('/api/auth/login'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

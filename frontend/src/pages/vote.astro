@@ -297,6 +297,9 @@ import Layout from '../layouts/Layout.astro';
 </style>
 
 <script>
+  // API helper - prepend base URL for production
+  const api = (path: string) => `${(window as any).API_BASE || ''}${path}`;
+
   const alertContainer = document.getElementById('alert-container') as HTMLDivElement;
   const loadingState = document.getElementById('loading-state') as HTMLDivElement;
   const userInfo = document.getElementById('user-info') as HTMLDivElement;
@@ -323,7 +326,7 @@ import Layout from '../layouts/Layout.astro';
   async function init() {
     try {
       // Check auth
-      const authResponse = await fetch('/api/auth/me');
+      const authResponse = await fetch(api('/api/auth/me'));
       const authData = await authResponse.json();
 
       if (!authData.logged_in) {
@@ -343,7 +346,7 @@ import Layout from '../layouts/Layout.astro';
       }
 
       // Check election status
-      const statusResponse = await fetch('/api/voter/status');
+      const statusResponse = await fetch(api('/api/voter/status'));
       const statusData = await statusResponse.json();
 
       hideLoading();
@@ -365,7 +368,7 @@ import Layout from '../layouts/Layout.astro';
   }
 
   async function loadCandidates() {
-    const response = await fetch('/api/voter/candidates');
+    const response = await fetch(api('/api/voter/candidates'));
     const data = await response.json();
 
     if (!data.candidates || data.candidates.length === 0) {
@@ -422,7 +425,7 @@ import Layout from '../layouts/Layout.astro';
     submitBtn.textContent = 'mengenkripsi...';
 
     try {
-      const response = await fetch('/api/voter/vote', {
+      const response = await fetch(api('/api/voter/vote'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ candidate_id: selectedCandidateId })
@@ -451,7 +454,7 @@ import Layout from '../layouts/Layout.astro';
   // Logout
   logoutBtn.addEventListener('click', async () => {
     try {
-      await fetch('/api/auth/logout', { method: 'POST' });
+      await fetch(api('/api/auth/logout'), { method: 'POST' });
       window.location.href = '/';
     } catch (error) {
       console.error('Logout error:', error);

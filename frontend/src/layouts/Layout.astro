@@ -5,12 +5,19 @@ interface Props {
 }
 
 const { title, hideNav = false } = Astro.props;
+
+// API base URL - kosong untuk dev (pakai proxy), full URL untuk production
+const apiBase = import.meta.env.PUBLIC_API_URL || '';
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline define:vars={{ apiBase }}>
+      // Global API base URL untuk semua fetch calls
+      window.API_BASE = apiBase;
+    </script>
     <meta name="description" content="paillier.vote — E-Voting Aman Pakai Enkripsi Homomorphic" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
