@@ -581,6 +581,31 @@ def reset_election():
     })
 
 
+@bp.route('/init-db', methods=['POST'])
+def init_database():
+    """
+    Inisialisasi database - drop semua tabel dan buat ulang.
+    HANYA UNTUK PoC/DEVELOPMENT - JANGAN PAKAI DI PRODUKSI SEBENARNYA.
+
+    Response:
+        { "success": true, "message": "..." }
+    """
+    try:
+        # Drop all tables and recreate
+        db.drop_all()
+        db.create_all()
+
+        return jsonify({
+            'success': True,
+            'message': 'Database berhasil di-inisialisasi ulang'
+        })
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+
 @bp.route('/add-candidate', methods=['POST'])
 def add_candidate():
     """
