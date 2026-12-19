@@ -1,0 +1,9 @@
+{
+  "deploy": {
+    "postDeploy": [
+      "curl -s -X POST http://localhost:5000/api/admin/init-db",
+      "curl -s -X POST http://localhost:5000/api/admin/seed-candidates",
+      "curl -s -X POST http://localhost:5000/api/admin/seed-voters"
+    ]
+  }
+}
