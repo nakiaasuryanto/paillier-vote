@@ -34,6 +34,7 @@ from app.crypto import (
     serialize_encrypted_vote
 )
 from app.crypto import paillier_native as native
+from app.crypto import calculation_steps
 
 bp = Blueprint('admin', __name__)
 
@@ -528,20 +529,21 @@ def seed_voters():
 
     # Dummy voters (NIK format: 16 digit)
     voters_data = [
-        {'nik': '3201010101900001', 'password': 'pass123'},
-        {'nik': '3201010101900002', 'password': 'pass123'},
-        {'nik': '3201010101900003', 'password': 'pass123'},
-        {'nik': '3201010101900004', 'password': 'pass123'},
-        {'nik': '3201010101900005', 'password': 'pass123'},
-        {'nik': '3201010101900006', 'password': 'pass123'},
-        {'nik': '3201010101900007', 'password': 'pass123'},
-        {'nik': '3201010101900008', 'password': 'pass123'},
-        {'nik': '3201010101900009', 'password': 'pass123'},
-        {'nik': '3201010101900010', 'password': 'pass123'},
+        '3201010101900001',
+        '3201010101900002',
+        '3201010101900003',
+        '3201010101900004',
+        '3201010101900005',
+        '3201010101900006',
+        '3201010101900007',
+        '3201010101900008',
+        '3201010101900009',
+        '3201010101900010',
     ]
 
-    for data in voters_data:
-        voter = Voter(**data)
+    for nik in voters_data:
+        voter = Voter(nik=nik)
+        voter.set_password('pass123')
         db.session.add(voter)
 
     db.session.commit()
@@ -772,7 +774,9 @@ def run_thesis_simulation():
 
     # 3. Setup voters (10 pemilih)
     for i in range(10):
-        db.session.add(Voter(nik=f'320101010190000{i+1}', password='thesis'))
+        voter = Voter(nik=f'320101010190000{i+1}')
+        voter.set_password('thesis')
+        db.session.add(voter)
 
     db.session.commit()
 
@@ -828,9 +832,8 @@ def run_thesis_simulation():
         encryption_details.append(voter_details)
         all_encrypted_votes.append(voter_ciphertexts)
 
-        # Simpan vote ke database
+        # Simpan vote ke database (tanpa voter_id untuk menjaga anonimitas)
         vote = Vote(
-            voter_id=voter.id,
             encrypted_vote=serialize_encrypted_vote(voter_ciphertexts)
         )
         db.session.add(vote)
@@ -927,4 +930,32 @@ def run_thesis_simulation():
         'results': results,
         'ground_truth': ground_truth,
         'verified': results == ground_truth
+    })
+
+
+@bp.route('/simulation/thesis-detailed', methods=['POST'])
+def run_thesis_simulation_detailed():
+    """
+    Jalankan simulasi Bab 4 skripsi dengan LANGKAH PERHITUNGAN LENGKAP.
+
+    Menampilkan setiap langkah sesuai langkah.md:
+    - Algoritma Euclidean untuk gcd
+    - Algoritma Euclidean diperluas untuk invers modular
+    - Ekspansi binomial untuk (1+n)^m mod n²
+    - CRT untuk perpangkatan modular
+
+    Response berisi detail lengkap setiap operasi matematika.
+    """
+    # Gunakan parameter thesis yang sama
+    result = calculation_steps.full_simulation_steps(
+        p=_THESIS_P,
+        q=_THESIS_Q,
+        choices=_THESIS_CHOICES,
+        r_values=_THESIS_R_VALUES
+    )
+
+    return jsonify({
+        'success': True,
+        'message': 'Simulasi dengan langkah perhitungan lengkap',
+        **result
     })

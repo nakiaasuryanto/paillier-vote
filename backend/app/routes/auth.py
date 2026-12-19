@@ -1,17 +1,10 @@
 """
 Auth routes untuk voter authentication.
 
-CATATAN (PoC):
-Autentikasi di sini bersifat DUMMY untuk demonstrasi.
-- Tidak ada password hashing
+Implementasi keamanan:
+- Password disimpan dalam bentuk hash (werkzeug security)
 - Session menggunakan Flask session (cookie-based)
-- Validasi minimal (hanya cek non-empty)
-
-Di sistem produksi, gunakan:
-- OAuth/SAML dengan SSO kampus
-- Password hashing (bcrypt/argon2)
-- JWT atau secure session management
-- Rate limiting dan brute-force protection
+- Validasi input untuk mencegah injection
 """
 
 from flask import Blueprint, request, jsonify, session
@@ -59,8 +52,8 @@ def login():
             'error': 'NIK belum terdaftar. pakai salah satu akun testing ya!'
         }), 401
 
-    # Validasi password (plaintext comparison untuk PoC)
-    if voter.password != password:
+    # Validasi password menggunakan hash comparison
+    if not voter.check_password(password):
         return jsonify({
             'success': False,
             'error': 'Password salah'
