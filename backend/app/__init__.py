@@ -38,7 +38,16 @@ def create_app(config_name=None):
     # Initialize extensions
     db.init_app(app)
     migrate.init_app(app, db)
-    CORS(app, supports_credentials=True)
+
+    # CORS - allow frontend origins with credentials
+    CORS(app,
+         supports_credentials=True,
+         origins=[
+             'http://localhost:4321',
+             'http://127.0.0.1:4321',
+             'https://paillier-vote.nakiasuryanto.com',
+             'https://paillier.vote',
+         ])
 
     # Register blueprints
     from .routes import auth, voter, admin

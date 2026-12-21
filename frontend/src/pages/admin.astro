@@ -1437,6 +1437,8 @@ import Layout from '../layouts/Layout.astro';
 <script>
   // API helper - prepend base URL for production
   const api = (path: string) => `${(window as any).API_BASE || ''}${path}`;
+  const apiFetch = (path: string, opts?: RequestInit) =>
+    fetch(api(path), { ...opts, credentials: 'include' });
 
   // === State ===
   let currentSlide = 1;
@@ -1591,7 +1593,7 @@ import Layout from '../layouts/Layout.astro';
     let ballotCount = 0;
     let ballotRows = '';
     try {
-      const res = await fetch(api('/api/admin/ballots'));
+      const res = await apiFetch('/api/admin/ballots');
       const bdata = await res.json();
       ballotCount = bdata.count || 0;
       if (bdata.ballots?.length) {
@@ -1636,7 +1638,7 @@ import Layout from '../layouts/Layout.astro';
   // === Load Data ===
   async function loadStats() {
     try {
-      const response = await fetch(api('/api/admin/stats'));
+      const response = await apiFetch('/api/admin/stats');
       const data = await response.json();
 
       (document.getElementById('total-voters') as HTMLElement).textContent = data.total_voters;
@@ -1730,7 +1732,7 @@ import Layout from '../layouts/Layout.astro';
 
   async function loadCandidates() {
     try {
-      const response = await fetch(api('/api/voter/candidates'));
+      const response = await apiFetch('/api/voter/candidates');
       const data = await response.json();
 
       const canEdit = electionStatus === 'setup';
@@ -1795,7 +1797,7 @@ import Layout from '../layouts/Layout.astro';
     if (!confirm('Hapus kandidat ini?')) return;
 
     try {
-      const response = await fetch(api(`/api/admin/delete-candidate/${id}`), { method: 'DELETE' });
+      const response = await apiFetch(`/api/admin/delete-candidate/${id}`, { method: 'DELETE' });
       const data = await response.json();
       if (data.success) loadCandidates();
       else showAlert(data.error || 'Gagal hapus', 'error');
@@ -1847,7 +1849,7 @@ import Layout from '../layouts/Layout.astro';
 
   async function loadResults() {
     try {
-      const response = await fetch(api('/api/admin/results'));
+      const response = await apiFetch('/api/admin/results');
       const data = await response.json();
 
       if (data.encrypted_tally) {
@@ -1888,8 +1890,8 @@ import Layout from '../layouts/Layout.astro';
   // === Button Actions ===
   document.getElementById('btn-load-dummy')?.addEventListener('click', async () => {
     try {
-      await fetch(api('/api/admin/seed-candidates'), { method: 'POST' });
-      await fetch(api('/api/admin/seed-voters'), { method: 'POST' });
+      await apiFetch('/api/admin/seed-candidates', { method: 'POST' });
+      await apiFetch('/api/admin/seed-voters', { method: 'POST' });
       showAlert('Data dummy loaded!', 'success');
       loadCandidates();
       loadStats();
@@ -1905,7 +1907,7 @@ import Layout from '../layouts/Layout.astro';
     btn.innerHTML = '<span class="btn-icon">⏳</span> Generating...';
 
     try {
-      const response = await fetch(api('/api/admin/keygen'), { method: 'POST' });
+      const response = await apiFetch('/api/admin/keygen', { method: 'POST' });
       const data = await response.json();
       if (data.success) {
         showAlert('Keys generated!', 'success');
@@ -1928,7 +1930,7 @@ import Layout from '../layouts/Layout.astro';
     btn.disabled = true;
 
     try {
-      const response = await fetch(api('/api/admin/open-voting'), { method: 'POST' });
+      const response = await apiFetch('/api/admin/open-voting', { method: 'POST' });
       const data = await response.json();
       if (data.success) {
         showAlert('Voting dibuka!', 'success');
@@ -1950,7 +1952,7 @@ import Layout from '../layouts/Layout.astro';
     btn.disabled = true;
 
     try {
-      const response = await fetch(api('/api/admin/close-voting'), { method: 'POST' });
+      const response = await apiFetch('/api/admin/close-voting', { method: 'POST' });
       const data = await response.json();
       if (data.success) {
         showAlert('Voting ditutup!', 'success');
@@ -1972,7 +1974,7 @@ import Layout from '../layouts/Layout.astro';
     btn.disabled = true;
 
     try {
-      const response = await fetch(api('/api/admin/tally'), { method: 'POST' });
+      const response = await apiFetch('/api/admin/tally', { method: 'POST' });
       const data = await response.json();
       if (data.success) {
         showAlert(`${data.total_votes} suara di-tally!`, 'success');
@@ -1995,7 +1997,7 @@ import Layout from '../layouts/Layout.astro';
     btn.disabled = true;
 
     try {
-      const response = await fetch(api('/api/admin/decrypt'), { method: 'POST' });
+      const response = await apiFetch('/api/admin/decrypt', { method: 'POST' });
       const data = await response.json();
       if (data.success) {
         renderConsole(data.encrypted_tally, data.results);
@@ -2017,7 +2019,7 @@ import Layout from '../layouts/Layout.astro';
     if (!confirm('Yakin?')) return;
 
     try {
-      const response = await fetch(api('/api/admin/reset'), { method: 'POST' });
+      const response = await apiFetch('/api/admin/reset', { method: 'POST' });
       const data = await response.json();
       if (data.success) {
         showAlert('Data di-reset', 'success');
@@ -2044,7 +2046,7 @@ import Layout from '../layouts/Layout.astro';
     thesisResults.innerHTML = '<div class="ts-card"><div class="ts-card-header"><div class="ts-card-icon">⏳</div><div class="ts-card-title"><h3>Memproses...</h3></div></div></div>';
 
     try {
-      const response = await fetch(api('/api/admin/simulation/thesis'), { method: 'POST' });
+      const response = await apiFetch('/api/admin/simulation/thesis', { method: 'POST' });
       const data = await response.json();
 
       if (data.success) {
