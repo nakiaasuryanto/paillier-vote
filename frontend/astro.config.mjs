@@ -5,6 +5,9 @@ export default defineConfig({
   // Output static files (default mode)
   output: 'static',
 
+  // Disable dev toolbar
+  devToolbar: { enabled: false },
+
   // Development server config
   server: {
     port: 4321,
