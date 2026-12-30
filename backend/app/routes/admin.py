@@ -538,7 +538,7 @@ def seed_candidates():
 
     Candidate.query.delete()
 
-    photos_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), '..', '.candidates')
+    photos_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), '..', 'frontend', 'public', 'candidates')
 
     def load_photo(filename):
         try:
