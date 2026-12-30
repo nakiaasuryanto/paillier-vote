@@ -2651,13 +2651,13 @@ import Layout from '../layouts/Layout.astro';
         return;
       }
 
-      // If tallied but not announced yet, show closed state
-      if (status === 'tallied') {
-        showState('tallied');
+      // If closed or tallied but not announced yet, show closed state
+      if (status === 'closed' || status === 'tallied') {
+        showState('closed');
         return;
       }
 
-      // If voter has already voted but results not announced yet
+      // If voter has already voted but results not announced yet (and voting still open)
       if (hasVoted) {
         showState('open'); // Need open state to show stepper
         stepPilih.classList.add('hidden');
