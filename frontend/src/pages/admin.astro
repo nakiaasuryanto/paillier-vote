@@ -6505,7 +6505,7 @@ import '../styles/tokens.css';
       flow4.textContent = 'Proses';
       return;
     }
-    if (electionStatus === 'tallied') {
+    if (electionStatus === 'tallied' || electionStatus === 'announced') {
       flow4.classList.add('done');
       flow4.textContent = 'Selesai';
     }
