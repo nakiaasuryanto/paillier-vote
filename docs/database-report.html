@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dokumentasi Database - Paillier E-Voting</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 15mm;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: white;
+    }
+    .page {
+      page-break-after: always;
+      min-height: 257mm;
+      padding: 0;
+    }
+    .page:last-child {
+      page-break-after: avoid;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #18181b;
+      margin-bottom: 25px;
+    }
+    .header h1 {
+      font-size: 22pt;
+      font-weight: 700;
+      color: #18181b;
+      margin-bottom: 5px;
+    }
+    .header .subtitle {
+      font-size: 12pt;
+      color: #52525b;
+    }
+    .header .date {
+      font-size: 10pt;
+      color: #71717a;
+      margin-top: 8px;
+    }
+
+    /* Section */
+    h2 {
+      font-size: 14pt;
+      font-weight: 600;
+      color: #18181b;
+      margin: 25px 0 15px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e4e4e7;
+    }
+    h3 {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #3f3f46;
+      margin: 20px 0 10px 0;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #d4d4d8;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: #f4f4f5;
+      font-weight: 600;
+      color: #18181b;
+    }
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+    .type {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 9pt;
+      color: #7c3aed;
+    }
+    .constraint {
+      font-size: 9pt;
+      color: #059669;
+    }
+    .pk {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 8pt;
+      font-weight: 600;
+    }
+    .unique {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 8pt;
+      font-weight: 600;
+    }
+    .notnull {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 8pt;
+      font-weight: 600;
+    }
+
+    /* Info box */
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin: 15px 0;
+    }
+    .info-box p {
+      margin: 5px 0;
+      font-size: 10pt;
+    }
+    .info-box strong {
+      color: #334155;
+    }
+
+    /* Data section */
+    .data-card {
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+    .data-card h4 {
+      font-size: 11pt;
+      font-weight: 600;
+      color: #18181b;
+      margin-bottom: 10px;
+    }
+
+    /* Results */
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #e4e4e7;
+    }
+    .result-item:last-child {
+      border-bottom: none;
+    }
+    .result-name {
+      font-weight: 500;
+    }
+    .result-votes {
+      font-weight: 700;
+      color: #18181b;
+    }
+    .winner {
+      background: #dcfce7;
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+
+    /* Code block */
+    .code {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 9pt;
+      background: #f4f4f5;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid #e4e4e7;
+      font-size: 9pt;
+      color: #71717a;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page 1: Schema Documentation -->
+<div class="page">
+  <div class="header">
+    <h1>Dokumentasi Database</h1>
+    <div class="subtitle">Sistem E-Voting dengan Paillier Homomorphic Encryption</div>
+    <div class="date">Dibuat: 24 Desember 2026 | PostgreSQL 16.16</div>
+  </div>
+
+  <h2>1. Skema Database</h2>
+
+  <div class="info-box">
+    <p><strong>Database:</strong> paillier_vote</p>
+    <p><strong>Owner:</strong> paillier_vote_user</p>
+    <p><strong>Jumlah Tabel:</strong> 4 tabel</p>
+  </div>
+
+  <h3>1.1 Tabel <span class="code">voters</span></h3>
+  <p style="margin-bottom: 10px; color: #52525b;">Menyimpan data pemilih yang terdaftar dalam sistem.</p>
+  <table>
+    <tr>
+      <th>Kolom</th>
+      <th>Tipe Data</th>
+      <th>Constraint</th>
+      <th>Keterangan</th>
+    </tr>
+    <tr>
+      <td>id</td>
+      <td class="type">INTEGER</td>
+      <td><span class="pk">PRIMARY KEY</span></td>
+      <td>ID unik pemilih (auto increment)</td>
+    </tr>
+    <tr>
+      <td>nik</td>
+      <td class="type">VARCHAR(20)</td>
+      <td><span class="unique">UNIQUE</span> <span class="notnull">NOT NULL</span></td>
+      <td>Nomor Induk Kependudukan</td>
+    </tr>
+    <tr>
+      <td>password_hash</td>
+      <td class="type">VARCHAR(256)</td>
+      <td><span class="notnull">NOT NULL</span></td>
+      <td>Hash password (scrypt)</td>
+    </tr>
+    <tr>
+      <td>has_voted</td>
+      <td class="type">BOOLEAN</td>
+      <td><span class="notnull">NOT NULL</span></td>
+      <td>Status sudah memilih</td>
+    </tr>
+    <tr>
+      <td>created_at</td>
+      <td class="type">TIMESTAMP</td>
+      <td>-</td>
+      <td>Waktu registrasi</td>
+    </tr>
+  </table>
+
+  <h3>1.2 Tabel <span class="code">candidates</span></h3>
+  <p style="margin-bottom: 10px; color: #52525b;">Menyimpan data kandidat yang dapat dipilih.</p>
+  <table>
+    <tr>
+      <th>Kolom</th>
+      <th>Tipe Data</th>
+      <th>Constraint</th>
+      <th>Keterangan</th>
+    </tr>
+    <tr>
+      <td>id</td>
+      <td class="type">INTEGER</td>
+      <td><span class="pk">PRIMARY KEY</span></td>
+      <td>ID unik kandidat</td>
+    </tr>
+    <tr>
+      <td>nama</td>
+      <td class="type">VARCHAR(100)</td>
+      <td><span class="notnull">NOT NULL</span></td>
+      <td>Nama lengkap kandidat</td>
+    </tr>
+    <tr>
+      <td>deskripsi</td>
+      <td class="type">TEXT</td>
+      <td>-</td>
+      <td>Visi misi kandidat</td>
+    </tr>
+    <tr>
+      <td>nomor_urut</td>
+      <td class="type">INTEGER</td>
+      <td><span class="unique">UNIQUE</span> <span class="notnull">NOT NULL</span></td>
+      <td>Nomor urut di surat suara</td>
+    </tr>
+    <tr>
+      <td>foto</td>
+      <td class="type">TEXT</td>
+      <td>-</td>
+      <td>URL foto kandidat</td>
+    </tr>
+  </table>
+
+  <h3>1.3 Tabel <span class="code">votes</span></h3>
+  <p style="margin-bottom: 10px; color: #52525b;">Menyimpan suara terenkripsi. <strong>Tidak ada referensi ke pemilih</strong> untuk menjaga anonimitas.</p>
+  <table>
+    <tr>
+      <th>Kolom</th>
+      <th>Tipe Data</th>
+      <th>Constraint</th>
+      <th>Keterangan</th>
+    </tr>
+    <tr>
+      <td>id</td>
+      <td class="type">INTEGER</td>
+      <td><span class="pk">PRIMARY KEY</span></td>
+      <td>ID unik suara</td>
+    </tr>
+    <tr>
+      <td>encrypted_vote</td>
+      <td class="type">JSON</td>
+      <td><span class="notnull">NOT NULL</span></td>
+      <td>Vektor ciphertext Paillier</td>
+    </tr>
+    <tr>
+      <td>created_at</td>
+      <td class="type">TIMESTAMP</td>
+      <td>-</td>
+      <td>Waktu suara dikirim</td>
+    </tr>
+  </table>
+
+  <h3>1.4 Tabel <span class="code">election_keys</span></h3>
+  <p style="margin-bottom: 10px; color: #52525b;">Menyimpan kunci Paillier dan status pemilihan.</p>
+  <table>
+    <tr>
+      <th>Kolom</th>
+      <th>Tipe Data</th>
+      <th>Constraint</th>
+      <th>Keterangan</th>
+    </tr>
+    <tr>
+      <td>id</td>
+      <td class="type">INTEGER</td>
+      <td><span class="pk">PRIMARY KEY</span></td>
+      <td>ID sesi pemilihan</td>
+    </tr>
+    <tr>
+      <td>public_key</td>
+      <td class="type">TEXT</td>
+      <td>-</td>
+      <td>Kunci publik (n, g) JSON</td>
+    </tr>
+    <tr>
+      <td>private_key</td>
+      <td class="type">TEXT</td>
+      <td>-</td>
+      <td>Kunci privat (p, q, g) JSON</td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td class="type">VARCHAR(20)</td>
+      <td><span class="notnull">NOT NULL</span></td>
+      <td>setup | open | closed | tallied</td>
+    </tr>
+    <tr>
+      <td>tally_result</td>
+      <td class="type">JSON</td>
+      <td>-</td>
+      <td>Hasil perhitungan suara</td>
+    </tr>
+    <tr>
+      <td>created_at</td>
+      <td class="type">TIMESTAMP</td>
+      <td>-</td>
+      <td>Waktu kunci dibuat</td>
+    </tr>
+    <tr>
+      <td>opened_at</td>
+      <td class="type">TIMESTAMP</td>
+      <td>-</td>
+      <td>Waktu voting dibuka</td>
+    </tr>
+    <tr>
+      <td>closed_at</td>
+      <td class="type">TIMESTAMP</td>
+      <td>-</td>
+      <td>Waktu voting ditutup</td>
+    </tr>
+    <tr>
+      <td>tallied_at</td>
+      <td class="type">TIMESTAMP</td>
+      <td>-</td>
+      <td>Waktu hasil dihitung</td>
+    </tr>
+  </table>
+</div>
+
+<!-- Page 2: Data Report -->
+<div class="page">
+  <h2>2. Data Pemilihan</h2>
+
+  <div class="info-box">
+    <p><strong>Tanggal Pemilihan:</strong> 23 Desember 2026</p>
+    <p><strong>Status:</strong> Selesai (Tallied)</p>
+    <p><strong>Total Pemilih Terdaftar:</strong> 10 orang</p>
+    <p><strong>Total Suara Masuk:</strong> 10 suara</p>
+    <p><strong>Partisipasi:</strong> 100%</p>
+  </div>
+
+  <h3>2.1 Daftar Kandidat</h3>
+  <table>
+    <tr>
+      <th style="width: 60px;">No. Urut</th>
+      <th>Nama Kandidat</th>
+      <th>Visi Misi</th>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">1</td>
+      <td><strong>Ahmad Fauzi Rahman</strong></td>
+      <td>Calon Ketua BEM dengan visi "Fakultas Bersatu untuk Kemajuan". Fokus pada peningkatan kesejahteraan mahasiswa dan digitalisasi layanan.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">2</td>
+      <td><strong>Siti Nurhaliza Putri</strong></td>
+      <td>Calon Ketua BEM dengan visi "Suara Mahasiswa, Aksi Nyata". Fokus pada advokasi hak mahasiswa dan pengembangan soft skills.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">3</td>
+      <td><strong>Budi Santoso Wijaya</strong></td>
+      <td>Calon Ketua BEM dengan visi "Inovasi Tanpa Batas". Fokus pada entrepreneurship mahasiswa dan kolaborasi industri.</td>
+    </tr>
+  </table>
+
+  <h3>2.2 Daftar Pemilih Terdaftar</h3>
+  <table>
+    <tr>
+      <th style="width: 50px;">No</th>
+      <th>NIK</th>
+      <th style="width: 100px;">Status</th>
+      <th>Waktu Registrasi</th>
+    </tr>
+    <tr><td>1</td><td>3201010101900001</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>2</td><td>3201010101900002</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>3</td><td>3201010101900003</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>4</td><td>3201010101900004</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>5</td><td>3201010101900005</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>6</td><td>3201010101900006</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>7</td><td>3201010101900007</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>8</td><td>3201010101900008</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>9</td><td>3201010101900009</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+    <tr><td>10</td><td>3201010101900010</td><td>Terdaftar</td><td>23 Des 2026, 10:36</td></tr>
+  </table>
+
+  <h3>2.3 Hasil Pemilihan</h3>
+
+  <div class="data-card">
+    <h4>Parameter Kunci Paillier</h4>
+    <table>
+      <tr>
+        <th>Parameter</th>
+        <th>Nilai</th>
+        <th>Keterangan</th>
+      </tr>
+      <tr>
+        <td>p</td>
+        <td class="code">7</td>
+        <td>Bilangan prima pertama</td>
+      </tr>
+      <tr>
+        <td>q</td>
+        <td class="code">11</td>
+        <td>Bilangan prima kedua</td>
+      </tr>
+      <tr>
+        <td>n</td>
+        <td class="code">77</td>
+        <td>n = p × q</td>
+      </tr>
+      <tr>
+        <td>g</td>
+        <td class="code">78</td>
+        <td>g = n + 1</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="data-card">
+    <h4>Encrypted Tally (Ciphertext Agregat)</h4>
+    <table>
+      <tr>
+        <th>Kandidat</th>
+        <th>Ciphertext T<sub>j</sub></th>
+      </tr>
+      <tr>
+        <td>Kandidat 1</td>
+        <td class="code">3436</td>
+      </tr>
+      <tr>
+        <td>Kandidat 2</td>
+        <td class="code">5697</td>
+      </tr>
+      <tr>
+        <td>Kandidat 3</td>
+        <td class="code">3964</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="data-card winner">
+    <h4>Hasil Akhir Dekripsi</h4>
+    <div class="result-item">
+      <span class="result-name">1. Ahmad Fauzi Rahman</span>
+      <span class="result-votes">5 suara (50%)</span>
+    </div>
+    <div class="result-item">
+      <span class="result-name">2. Siti Nurhaliza Putri</span>
+      <span class="result-votes">3 suara (30%)</span>
+    </div>
+    <div class="result-item">
+      <span class="result-name">3. Budi Santoso Wijaya</span>
+      <span class="result-votes">2 suara (20%)</span>
+    </div>
+    <p style="margin-top: 15px; font-weight: 600; color: #059669;">
+      Pemenang: Ahmad Fauzi Rahman dengan 5 suara (50%)
+    </p>
+  </div>
+
+  <div class="footer">
+    <p>Dokumen ini di-generate dari backup database PostgreSQL</p>
+    <p>Sistem E-Voting dengan Paillier Homomorphic Encryption — Proof of Concept untuk Skripsi</p>
+  </div>
+</div>
+
+</body>
+</html>

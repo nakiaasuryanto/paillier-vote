@@ -65,8 +65,12 @@ def seed_data():
             voter = Voter(nik=f'320101010190{i:04d}', password='pass123')
             db.session.add(voter)
 
+        # Seed admin voter
+        admin = Voter(nik='admin', password='admin123', is_admin=True)
+        db.session.add(admin)
+
         db.session.commit()
-        click.echo('Seeded 3 candidates and 10 voters.')
+        click.echo('Seeded 3 candidates, 10 voters, and 1 admin.')
 
 
 @app.cli.command('drop-db')

@@ -2,467 +2,2687 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="voting — paillier.vote">
-  <div class="voting-container">
-    <div id="alert-container"></div>
+<Layout title="Pilih Kandidat — paillier.vote by nakiasuryanto" hideNav={true}>
+  <div class="vote-page">
+    <!-- HEADER -->
+    <header class="vote-header">
+      <a href="/" class="logo">
+        <img src="/Favicon.png" alt="Logo" width="32" height="32" />
+        <span>paillier.vote</span>
+      </a>
 
-    <!-- Header -->
-    <div class="voting-header">
-      <div class="user-info card" id="user-info" style="display: none;">
-        <div class="user-avatar">👤</div>
-        <div class="user-details">
-          <span class="user-nik" id="voter-nik">-</span>
-          <span class="user-status">voter terdaftar</span>
+      <div class="stepper">
+        <div class="step active" id="step-1"><span class="step-num"><span>1</span></span><span class="step-label">Pilih</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step-2"><span class="step-num"><span>2</span></span><span class="step-label">Tinjau</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step-3"><span class="step-num"><span>3</span></span><span class="step-label">Terkirim</span></div>
+      </div>
+
+      <div class="user-info">
+        <span class="username-display" id="username-display">User ····••••</span>
+        <button class="btn-keluar" id="btn-keluar">Keluar</button>
+      </div>
+    </header>
+
+    <!-- STEP 1: PILIH KANDIDAT -->
+    <main class="step-content" id="step-pilih">
+      <div class="page-title">
+        <h1>Pilih kandidat</h1>
+        <span class="subtitle">Bisa diganti sebelum dikirim.</span>
+      </div>
+
+      <div class="candidates-grid" id="candidates-grid">
+        <!-- Candidates loaded via JS -->
+      </div>
+    </main>
+
+    <!-- STEP 2: TINJAU - Figma node 2001-3075 -->
+    <main class="step-content step-tinjau hidden" id="step-tinjau">
+      <div class="review-layout">
+        <div class="review-left">
+          <div class="review-card-left">
+            <div class="review-top">
+              <h1>Tinjau pilihan</h1>
+
+              <div class="visi-section">
+                <h3>Visi</h3>
+                <p id="review-visi">-</p>
+              </div>
+
+              <div class="misi-section">
+                <h3>Misi</h3>
+                <ol id="review-misi">
+                  <li>-</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="review-bottom">
+              <p class="confirm-text">Pilihan tidak bisa diubah setelah dikirim.</p>
+
+              <div class="review-actions">
+                <button class="btn-kirim" id="btn-kirim">Kirim suara</button>
+                <button class="btn-ganti" id="btn-ganti">Ganti pilihan</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <button id="logout-btn" class="btn btn-outline btn-small">logout</button>
-      </div>
-    </div>
 
-    <!-- Loading State -->
-    <div id="loading-state" class="loading-state">
-      <div class="spinner"></div>
-      <p>loading...</p>
-    </div>
-
-    <!-- Already Voted -->
-    <div id="already-voted" class="card success-card" style="display: none;">
-      <div class="success-icon">✓</div>
-      <h1>suara kamu sudah masuk!</h1>
-      <p class="success-desc">
-        makasih udah berpartisipasi. suaramu udah dienkripsi pake
-        <strong>paillier homomorphic encryption</strong> dan gabisa
-        diintip sama siapapun.
-      </p>
-      <div class="crypto-note">
-        <code>suaramu = [E(0), E(1), E(0), ...]</code>
-        <p>one-hot vector yang dienkripsi per elemen</p>
-      </div>
-    </div>
-
-    <!-- Voting Closed -->
-    <div id="voting-closed" class="card info-card" style="display: none;">
-      <div class="info-icon">🔒</div>
-      <h1>voting belum dibuka</h1>
-      <p>sabar ya, voting belum dimulai atau udah ditutup. cek lagi nanti!</p>
-    </div>
-
-    <!-- Voting Section -->
-    <div id="voting-section" style="display: none;">
-      <div class="section-header">
-        <h1>pilih kandidat</h1>
-        <p class="subtitle">klik kandidat pilihanmu, terus pencet tombol vote</p>
-      </div>
-
-      <div id="candidates-grid" class="candidate-cards"></div>
-
-      <div class="vote-action card">
-        <div class="action-info">
-          <p id="selected-info">belum pilih kandidat</p>
+        <div class="review-right">
+          <div class="review-card" id="review-card">
+            <!-- Filled by JS -->
+          </div>
         </div>
-        <button id="submit-vote" class="btn btn-primary btn-large" disabled>
-          kirim suara
-        </button>
       </div>
+    </main>
 
-      <div class="encryption-info">
-        <div class="info-badge">suara akan dienkripsi sebelum dikirim</div>
-        <p>
-          pake <strong>paillier homomorphic encryption</strong> —
-          admin gabisa tau kamu pilih siapa!
-        </p>
+    <!-- STEP 3: TERKIRIM - Figma node 2001-3178 -->
+    <main class="step-content step-success hidden" id="step-terkirim">
+      <div class="success-split">
+        <!-- Left: Ballot box illustration -->
+        <div class="success-left">
+          <img src="/assets/elements/Suara terkirim.png" alt="" class="ballot-img" />
+        </div>
+
+        <!-- Right: Success content - white card 560px -->
+        <div class="success-right">
+          <div class="success-card">
+            <div class="success-text">
+              <h1>Suara terkirim</h1>
+              <p class="success-desc">Hasil diumumkan setelah voting ditutup.</p>
+            </div>
+
+            <div class="code-card">
+              <label>Kode bukti</label>
+              <div class="code-row">
+                <code id="vote-code">-</code>
+                <button class="btn-copy" id="btn-copy">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                  Salin
+                </button>
+              </div>
+              <span class="code-hint">Simpan untuk mengecek suaramu nanti.</span>
+            </div>
+
+            <button class="btn-keluar-final" id="btn-keluar-final">Selesai</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- STATE: VOTING NOT OPEN -->
+    <main class="step-content state-page hidden" id="state-not-open">
+      <div class="state-split">
+        <div class="state-card-left">
+          <h1>Voting belum dibuka</h1>
+          <p class="state-desc" id="open-time">Dibuka 23 Desember 2027, 08.00</p>
+          <button class="btn-state-back" id="btn-back-notopen">Kembali</button>
+        </div>
+        <div class="state-illust-right">
+          <img src="/assets/elements/Vote belum dibuka.png" alt="" class="ballot-img" />
+        </div>
+      </div>
+    </main>
+
+    <!-- STATE: VOTING CLOSED -->
+    <main class="step-content state-page hidden" id="state-closed">
+      <div class="state-split">
+        <div class="state-card-left">
+          <h1>Voting sudah ditutup</h1>
+          <p class="state-desc">Hasil muncul di halaman ini.</p>
+          <button class="btn-state-back" id="btn-back-closed">Kembali</button>
+        </div>
+        <div class="state-illust-right">
+          <img src="/assets/elements/Vote sudah ditutup.png" alt="" class="ballot-img" />
+        </div>
+      </div>
+    </main>
+
+    <!-- STATE: RESULTS ANNOUNCED -->
+    <main class="step-content state-page hidden" id="state-results">
+      <div class="results-split">
+        <!-- Left: Winner card - photo top, text bottom -->
+        <div class="winner-card" id="winner-card">
+          <div class="winner-photo" id="winner-portrait">
+            <!-- Photo filled by JS -->
+          </div>
+          <div class="winner-info">
+            <span class="winner-label">Kandidat terpilih</span>
+            <div class="winner-name-row">
+              <span class="winner-number" id="winner-number">1</span>
+              <h1 class="winner-name" id="winner-name">Nama Pemenang</h1>
+            </div>
+            <span class="winner-votes" id="winner-votes">dari 50 suara</span>
+          </div>
+        </div>
+
+        <!-- Right: Results table -->
+        <div class="results-card">
+          <h2>Perolehan suara</h2>
+          <div class="results-list" id="results-list">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="verify-section">
+            <h3>Cek suaramu</h3>
+            <div class="verify-row">
+              <label>Kode bukti</label>
+              <div class="verify-input-row">
+                <input type="text" id="verify-code" placeholder="XXXX-XXXX" />
+                <button class="btn-verify" id="btn-verify">Cek</button>
+              </div>
+            </div>
+            <p class="verify-result hidden" id="verify-result"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM ACTION BAR -->
+    <div class="action-bar" id="action-bar">
+      <div class="selection-display" id="selection-display">
+        <span class="no-selection">Belum ada pilihan</span>
+      </div>
+      <button class="btn-tinjau" id="btn-tinjau" disabled>Tinjau pilihan</button>
+    </div>
+
+    <!-- P4: LOADING STATE - Full card with vertical stripes -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-stripes">
+        <div class="loading-content">
+          <h2>Mengirim suara</h2>
+          <div class="loading-progress">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <p class="loading-hint">Jangan tutup halaman ini</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISI MISI MODAL - simplified without photo -->
+    <div class="visi-modal-overlay" id="visi-modal">
+      <div class="visi-modal-panel simple">
+        <!-- Header with close -->
+        <div class="visi-panel-header">
+          <div class="visi-panel-title">
+            <span class="visi-panel-num" id="visi-modal-num">1</span>
+            <h2 class="visi-panel-name" id="visi-modal-name">Nama Kandidat</h2>
+          </div>
+          <button class="visi-panel-close" id="visi-modal-close">&times;</button>
+        </div>
+
+        <!-- Content -->
+        <div class="visi-panel-content">
+          <!-- Visi -->
+          <div class="visi-panel-section" id="visi-section">
+            <h4>VISI</h4>
+            <p id="visi-modal-visi">-</p>
+          </div>
+
+          <!-- Misi -->
+          <div class="visi-panel-section" id="misi-section">
+            <h4>MISI</h4>
+            <ol id="visi-modal-misi">
+              <li>-</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Footer buttons -->
+        <div class="visi-panel-footer">
+          <button class="btn-pilih-modal" id="btn-pilih-modal">Pilih kandidat ini</button>
+          <button class="btn-tutup-modal" id="btn-tutup-modal">Tutup</button>
+        </div>
       </div>
     </div>
   </div>
 </Layout>
 
 <style>
-  .voting-container {
-    max-width: 800px;
-    margin: 0 auto;
-  }
+  /* ==========================================
+     VOTE PAGE - PIXEL PERFECT FROM FIGMA
+     Viewport: 1440x900, NO SCROLL
+     ========================================== */
 
-  .voting-header {
-    margin-bottom: 1.5rem;
-  }
-
-  .user-info {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
-  }
-
-  .user-avatar {
-    width: 40px;
-    height: 40px;
-    background: var(--mono-900);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-  }
-
-  .user-details {
-    flex: 1;
+  .vote-page {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    background: var(--bg-page, #f1f1f1);
     display: flex;
     flex-direction: column;
   }
 
-  .user-nik {
-    font-weight: 600;
-    color: var(--mono-900);
-    font-size: 0.9rem;
-  }
-
-  .user-status {
-    font-size: 0.75rem;
-    color: var(--mono-500);
-  }
-
-  .btn-small {
-    padding: 0.4rem 0.75rem;
-    font-size: 0.8rem;
-  }
-
-  /* Loading */
-  .loading-state {
-    text-align: center;
-    padding: 3rem 2rem;
-  }
-
-  .spinner {
-    width: 32px;
-    height: 32px;
-    border: 3px solid var(--mono-200);
-    border-top-color: var(--mono-900);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 0.75rem;
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  /* Success Card */
-  .success-card {
-    text-align: center;
-    padding: 2.5rem 2rem;
-    border-radius: 12px;
-  }
-
-  .success-icon {
-    width: 64px;
-    height: 64px;
-    background: var(--success);
-    border-radius: 16px;
+  /* === HEADER - 88px === */
+  .vote-header {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    color: white;
-    margin: 0 auto 1.25rem;
-  }
-
-  .success-card h1 {
-    color: var(--mono-900);
-    font-size: 1.5rem;
-  }
-
-  .success-desc {
-    color: var(--mono-600);
-    max-width: 400px;
-    margin: 0.75rem auto;
-    font-size: 0.9rem;
-  }
-
-  .crypto-note {
-    background: var(--mono-100);
-    padding: 1rem;
-    border-radius: 8px;
-    margin-top: 1.25rem;
-    display: inline-block;
-  }
-
-  .crypto-note code {
-    color: var(--mono-800);
-    font-size: 0.85rem;
-  }
-
-  .crypto-note p {
-    font-size: 0.75rem;
-    color: var(--mono-500);
-    margin-top: 0.35rem;
-  }
-
-  /* Info Card */
-  .info-card {
-    text-align: center;
-    padding: 2.5rem 2rem;
-    border-radius: 12px;
-  }
-
-  .info-icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .info-card p {
-    color: var(--mono-600);
-    margin-top: 0.75rem;
-  }
-
-  /* Section Header */
-  .section-header {
-    margin-bottom: 1.5rem;
-  }
-
-  .section-header h1 {
-    color: var(--mono-900);
-    font-size: 1.5rem;
-  }
-
-  /* Candidate cards - flex wrap centered */
-  .candidate-cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-  }
-
-  /* Vote Action */
-  .vote-action {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 1rem 1.25rem;
-    gap: 1rem;
-    border-radius: 10px;
-    margin-top: 1rem;
+    align-items: center;
+    padding: 0 var(--space-40, 40px);
+    height: 88px;
+    flex-shrink: 0;
+    background: transparent;
   }
 
-  .action-info p {
-    color: var(--mono-500);
-    margin: 0;
-    font-size: 0.9rem;
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #161616;
+    text-decoration: none;
   }
 
-  .action-info p.has-selection {
-    color: var(--success);
+  /* Stepper */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .stepper.hidden {
+    display: none;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #E6E6E6;
+    color: #8A8A8A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
     font-weight: 600;
   }
 
-  .btn-large {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.95rem;
+  .step.active .step-num {
+    background: #161616;
+    color: #FFFFFF;
   }
 
-  /* Encryption Info */
-  .encryption-info {
-    text-align: center;
-    margin-top: 1.5rem;
-    padding: 1.25rem;
+  .step.done .step-num {
+    background: #161616;
+    color: #FFFFFF;
   }
 
-  .encryption-info .info-badge {
-    display: inline-block;
-    background: var(--mono-100);
-    border: 1px solid var(--mono-200);
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    color: var(--mono-700);
-    margin-bottom: 0.5rem;
+  .step.done .step-num::after {
+    content: "✓";
+    font-size: 14px;
+  }
+
+  .step.done .step-num span {
+    display: none;
+  }
+
+  .step-label {
+    font-size: 15px;
+    color: #8A8A8A;
+  }
+
+  .step.active .step-label {
+    color: #161616;
     font-weight: 500;
   }
 
-  .encryption-info p {
-    color: var(--mono-500);
-    font-size: 0.85rem;
+  .step-line {
+    width: 48px;
+    height: 1px;
+    background: #E6E6E6;
+    margin: 0 12px;
+  }
+
+  /* User info */
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .username-display {
+    font-size: 14px;
+    color: #5C5C5C;
+  }
+
+  .btn-keluar {
+    padding: 8px 20px;
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #D9D9D9;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-keluar:hover {
+    background: #F7F7F7;
+    border-color: #B8B8B8;
+  }
+
+  /* === MAIN CONTENT === */
+  .step-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 40px 32px;
+    min-height: 0; /* Allow flex shrink */
+    justify-content: space-between;
+  }
+
+  .step-content.hidden {
+    display: none !important;
+  }
+
+  .page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .page-title h1 {
+    font-size: 40px;
+    font-weight: 600;
+    color: #161616;
+    margin: 0;
+    letter-spacing: -0.032em;
+    line-height: 1.12;
+  }
+
+  .page-title .subtitle {
+    font-size: 16px;
+    color: #5C5C5C;
+    letter-spacing: -0.006em;
+  }
+
+  /* === CANDIDATES GRID === */
+  .candidates-grid {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    align-items: flex-start;
+    padding-top: 8px;
+  }
+
+  /* === CANDIDATE CARDS === */
+  :global(.cand-card) {
+    flex: 1;
+    max-width: 442px;
+    height: 536px;
+    background: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 28px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(.cand-card) + :global(.cand-card) {
+    margin-left: 16px;
+  }
+
+  :global(.cand-card:hover) {
+    border-color: #CCCCCC;
+  }
+
+  :global(.cand-card.selected) {
+    border: 2px dashed #161616;
+    background: #FFDC7D;
+  }
+
+  /* Top section with number and portrait */
+  :global(.cand-top) {
+    position: relative;
+    height: 300px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  /* Number badge - small card at top-left */
+  :global(.cand-number) {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: #161616;
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 3;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* Portrait photo - full area */
+  :global(.cand-photo) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+
+  /* Real candidate photos - fill the frame */
+  :global(.cand-photo img.candidate-photo) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Placeholder SVG - centered */
+  :global(.cand-photo img.candidate-placeholder) {
+    width: 70%;
+    height: 80%;
+    object-fit: contain;
+  }
+
+  /* Bottom section with info */
+  :global(.cand-bottom) {
+    padding: 20px 24px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #D9D9D9;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  :global(.cand-card.selected .cand-bottom) {
+    border-top-color: rgba(0,0,0,0.08);
+  }
+
+  :global(.cand-name) {
+    font-size: 28px;
+    font-weight: 600;
+    color: #161616;
+    letter-spacing: -0.024em;
+    line-height: 1.22;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.cand-subtitle) {
+    font-size: 14px;
+    color: #5C5C5C;
+    letter-spacing: -0.003em;
+    line-height: 1.5;
+  }
+
+  :global(.cand-desc) {
+    font-size: 16px;
+    color: #161616;
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+    margin-top: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.cand-footer) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  :global(.btn-visi) {
+    font-size: 16px;
+    font-weight: 600;
+    color: #161616;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    letter-spacing: -0.008em;
+  }
+
+  :global(.btn-pilih) {
+    padding: 0 16px;
+    height: 40px;
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #8A8A8A;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: -0.004em;
+  }
+
+  :global(.btn-pilih:hover) {
+    background: #F7F7F7;
+  }
+
+  :global(.btn-dipilih) {
+    padding: 12px 24px;
+    background: #161616;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* === ACTION BAR === */
+  .action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 28px;
+    padding-right: 16px;
+    height: 88px;
+    background: #FFFFFF;
+    border-radius: 28px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .action-bar.hidden {
+    display: none;
+  }
+
+  .selection-display {
+    display: flex;
+    align-items: center;
+  }
+
+  :global(.no-selection) {
+    font-size: 17px;
+    font-weight: 600;
+    color: #5C5C5C;
+    letter-spacing: -0.01em;
+  }
+
+  :global(.selection-badge) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  :global(.selected-num) {
+    width: 32px;
+    height: 32px;
+    background: #FFDC7D;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #161616;
+  }
+
+  :global(.selected-name) {
+    font-size: 16px;
+    font-weight: 500;
+    color: #161616;
+  }
+
+  .btn-tinjau {
+    padding: 0 28px;
+    height: 56px;
+    background: #E6E6E6;
+    color: #5C5C5C;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: not-allowed;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    letter-spacing: -0.008em;
+  }
+
+  .btn-tinjau:not(:disabled) {
+    background: #161616;
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+
+  .btn-tinjau:not(:disabled):hover {
+    background: #2B2B2B;
+  }
+
+  /* === REVIEW STEP - Figma node 2001-3075 === */
+  .step-tinjau:not(.hidden) {
+    padding: 8px 40px 40px;
+  }
+
+  .review-layout {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .review-left {
+    flex: 0 0 560px;
+    display: flex;
+  }
+
+  .review-card-left {
+    background: #FFFFFF;
+    border-radius: 28px;
+    padding: 32px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .review-top {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .review-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .review-card-left h1 {
+    font-size: 40px;
+    font-weight: 600;
+    color: #161616;
+    margin: 0;
+    letter-spacing: -0.032em;
+    line-height: 1.12;
+  }
+
+  .visi-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .misi-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .visi-section h3, .misi-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5C5C5C;
+    letter-spacing: -0.004em;
+    margin: 0 0 6px 0;
+    text-transform: none;
+  }
+
+  .visi-section p {
+    font-size: 21px;
+    font-weight: 600;
+    color: #161616;
+    line-height: 1.3;
+    margin: 0;
+    letter-spacing: -0.016em;
+  }
+
+  .misi-section ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .misi-section li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #161616;
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+  }
+
+  .misi-section li::before {
+    content: counter(list-item);
+    counter-increment: list-item;
+    min-width: 16px;
+    color: #5C5C5C;
+    flex-shrink: 0;
+  }
+
+  .misi-section ol {
+    counter-reset: list-item;
+  }
+
+  .confirm-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: #5C5C5C;
+    margin: 0;
+    letter-spacing: -0.003em;
+    line-height: 1.5;
+  }
+
+  .review-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-kirim {
+    padding: 0 28px;
+    height: 56px;
+    background: #161616;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: -0.008em;
+  }
+
+  .btn-kirim:hover {
+    background: #2B2B2B;
+  }
+
+  .btn-ganti {
+    padding: 0 28px;
+    height: 56px;
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #8A8A8A;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: -0.008em;
+  }
+
+  .btn-ganti:hover {
+    background: #F7F7F7;
+  }
+
+  .review-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+  }
+
+  :global(.review-card) {
+    background: linear-gradient(38.5deg, #FFF6D9 13.4%, #FFE392 50%, #FFE392 86.6%);
+    border-radius: 28px;
+    padding: 28px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Vertical stripes overlay - 56px wide strips */
+  :global(.review-card::before) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 56px,
+      rgba(255,255,255,0.12) 56px,
+      rgba(255,255,255,0.34) 56px,
+      rgba(255,255,255,0.12) 61px,
+      transparent 68px,
+      rgba(0,0,0,0.13) 112px
+    );
+    opacity: 0.37;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  :global(.review-card > *) {
+    position: relative;
+    z-index: 1;
+  }
+
+  :global(.review-card .rc-number) {
+    font-size: 160px;
+    font-weight: 800;
+    line-height: 0.86;
+    color: #161616;
+    letter-spacing: -0.06em;
+    text-align: left;
+  }
+
+  :global(.review-card .rc-photo) {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    z-index: 2;
+    overflow: hidden;
+    border-radius: 0 28px 28px 0;
+  }
+
+  :global(.review-card .rc-photo img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  :global(.review-card .rc-info) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  :global(.review-card .rc-name) {
+    font-size: 52px;
+    font-weight: 600;
+    color: #161616;
+    text-align: left;
+    line-height: 1.06;
+    letter-spacing: -0.038em;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(.review-card .rc-name span) {
+    display: block;
+  }
+
+  :global(.review-card .rc-subtitle) {
+    font-size: 16px;
+    font-weight: 400;
+    color: #5C4700;
+    text-align: left;
+    letter-spacing: -0.006em;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* === P5: SUCCESS STEP - Figma node 2001-3178 === */
+  .step-success:not(.hidden) {
+    padding: 8px 40px 40px;
+    display: flex;
+    align-items: stretch;
+    background: #F1F1F1;
+  }
+
+  .success-split {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 16px;
+  }
+
+  .success-left {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    position: relative;
+  }
+
+  .success-left .ballot-img {
+    height: 100%;
+    width: auto;
+  }
+
+  .success-right {
+    flex: 1;
+    display: flex;
+  }
+
+  .success-card {
+    background: #FFFFFF;
+    border-radius: 28px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  /* Centered state - for returning voters who already voted */
+  .success-card.centered {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .success-card.centered .success-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .success-card h1 {
+    font-size: 40px;
+    font-weight: 600;
+    color: #161616;
+    margin: 0;
+    letter-spacing: -0.032em;
+    line-height: 1.12;
+  }
+
+  .success-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .success-desc {
+    font-size: 17px;
+    font-weight: 400;
+    color: #5C5C5C;
+    margin: 0;
+    letter-spacing: -0.006em;
+    line-height: 1.55;
+  }
+
+  .code-card {
+    background: #F7F7F7;
+    border: none;
+    border-radius: 20px;
+    padding: 24px;
+  }
+
+  .code-card.hidden {
+    display: none;
+  }
+
+  .code-card label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5C5C5C;
+    display: block;
+    margin-bottom: 8px;
+    text-transform: none;
+    letter-spacing: -0.004em;
+    line-height: 1.4;
+  }
+
+  .code-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .code-row code {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #161616;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .btn-copy {
+    padding: 0 20px;
+    height: 48px;
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #8A8A8A;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    letter-spacing: -0.008em;
+  }
+
+  .btn-copy:hover {
+    background: #F7F7F7;
+  }
+
+  .btn-copy svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .code-hint {
+    font-size: 14px;
+    font-weight: 400;
+    color: #5C5C5C;
+    display: block;
+    letter-spacing: -0.003em;
+    line-height: 1.5;
+  }
+
+  .btn-keluar-final {
+    width: 100%;
+    height: 56px;
+    padding: 0 28px;
+    background: #161616;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: -0.008em;
+  }
+
+  .btn-keluar-final:hover {
+    background: #2B2B2B;
+  }
+
+  @media (max-width: 900px) {
+    .step-success:not(.hidden) {
+      padding: 16px 20px 20px;
+    }
+    .success-split {
+      flex-direction: column;
+      gap: 16px;
+    }
+    .success-left {
+      flex: none;
+      min-height: 180px;
+      max-height: 180px;
+    }
+    .success-left .ballot-img {
+      height: 160px;
+      width: auto;
+    }
+    .success-right {
+      flex: none;
+      width: 100%;
+    }
+    .success-card {
+      padding: 24px;
+      gap: 24px;
+    }
+    .success-card h1 {
+      font-size: 32px;
+    }
+    .code-row code {
+      font-size: 28px;
+    }
   }
 
   @media (max-width: 640px) {
-    .vote-action {
-      flex-direction: column;
-      text-align: center;
+    /* Terkirim page - header absolute, center content in full viewport */
+    .vote-page:has(.step-success:not(.hidden)) .vote-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: #F1F1F1;
     }
 
-    .btn-large {
+    .vote-page:has(.step-success:not(.hidden)) {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .step-success:not(.hidden) {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .success-split {
+      flex-direction: column;
+      gap: 12px;
+      max-width: 360px;
+      width: 100%;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+    .success-left {
+      min-height: auto;
+      max-height: none;
+      display: flex;
+      justify-content: center;
+    }
+    .success-left .ballot-img {
+      height: 120px;
+    }
+    .success-card {
+      padding: 20px;
+      gap: 16px;
+    }
+    .success-card h1 {
+      font-size: 24px;
+    }
+    .success-desc {
+      font-size: 14px;
+    }
+    .code-card {
+      padding: 12px;
+    }
+    .code-row code {
+      font-size: 20px;
+    }
+    .btn-keluar-final {
+      height: 44px;
+      font-size: 14px;
+    }
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 1200px) {
+    .candidates-grid {
+      gap: 12px;
+    }
+    :global(.cand-card) {
+      width: 320px;
+    }
+    :global(.cand-number) {
+      font-size: 28px;
+      padding: 6px 14px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .candidates-grid {
+      flex-wrap: wrap;
+      justify-content: center;
+      overflow-y: auto;
+      padding-bottom: 20px;
+    }
+    :global(.cand-card) {
+      width: 300px;
+      min-height: 420px;
+    }
+    :global(.cand-top) {
+      height: 260px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .vote-header {
+      padding: 0 20px;
+      flex-wrap: wrap;
+      height: auto;
+      padding: 16px 20px;
+      gap: 16px;
+    }
+
+    .stepper {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .step-content {
+      padding: 0 20px;
+      padding-bottom: 100px;
+      overflow-y: auto;
+    }
+
+    .page-title {
+      margin-top: 16px;
+    }
+
+    .candidates-grid {
+      flex-direction: column;
+      align-items: center;
+      padding-top: 0;
+    }
+
+    :global(.cand-card) {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    :global(.cand-top) {
+      height: 240px;
+    }
+
+    :global(.cand-number) {
+      font-size: 24px;
+      padding: 6px 12px;
+    }
+
+    .action-bar {
+      left: 20px;
+      right: 20px;
+      border-radius: 20px;
+      height: 72px;
+    }
+
+    .step-tinjau:not(.hidden) {
+      padding: 16px 20px 20px;
+    }
+
+    .review-layout {
+      flex-direction: column-reverse;
+      gap: 16px;
+    }
+
+    .review-left {
+      flex: none;
       width: 100%;
     }
+
+    .review-right {
+      flex: none;
+      width: 100%;
+      min-height: 300px;
+    }
+
+    :global(.review-card .rc-number) {
+      font-size: 100px;
+    }
+
+    :global(.review-card .rc-name) {
+      font-size: 32px;
+    }
+
+    :global(.review-card .rc-photo) {
+      width: 50%;
+    }
+  }
+
+  /* === VISI MISI MODAL - Figma node 2001-2963 exact === */
+  .visi-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .visi-modal-overlay.show {
+    display: flex;
+  }
+
+  .visi-modal-panel {
+    background: #FFFFFF;
+    width: 600px;
+    max-width: 100%;
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+    border-radius: 28px;
+  }
+
+  /* Simplified modal - header with name and close */
+  .visi-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    border-bottom: 1px solid #E6E6E6;
+    flex-shrink: 0;
+  }
+
+  .visi-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .visi-panel-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: #161616;
+    background: #F5F5F5;
+    padding: 8px 16px;
+    border-radius: 12px;
+    line-height: 1;
+  }
+
+  .visi-panel-name {
+    font-size: 24px;
+    font-weight: 600;
+    color: #161616;
+    margin: 0;
+    letter-spacing: -0.024em;
+    line-height: 1.2;
+  }
+
+  .visi-panel-close {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #E6E6E6;
+    background: #FFFFFF;
+    border-radius: 50%;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .visi-panel-close:hover {
+    background: #F5F5F5;
+  }
+
+  /* Content section */
+  .visi-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .visi-panel-section {
+    flex-shrink: 0;
+  }
+
+  .visi-panel-section.hidden {
+    display: none;
+  }
+
+  .visi-panel-section h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #8A8A8A;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 12px;
+  }
+
+  .visi-panel-section p {
+    font-size: 21px;
+    font-weight: 600;
+    color: #161616;
+    line-height: 1.4;
+    margin: 0;
+    letter-spacing: -0.012em;
+  }
+
+  /* Misi list - flex layout with number + text */
+  .visi-panel-section ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .visi-panel-section li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+    color: #161616;
+    line-height: 1.5;
+  }
+
+  .visi-panel-section li::before {
+    content: counter(list-item);
+    counter-increment: list-item;
+    min-width: 24px;
+    height: 24px;
+    background: #F7F7F7;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5C5C5C;
+    flex-shrink: 0;
+  }
+
+  .visi-panel-section ol {
+    counter-reset: list-item;
+  }
+
+  .visi-panel-footer {
+    margin-top: auto;
+    padding: 24px 32px 32px;
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .btn-pilih-modal {
+    flex: 1;
+    padding: 16px 24px;
+    background: #161616;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: -0.008em;
+  }
+
+  .btn-pilih-modal:hover {
+    background: #2B2B2B;
+  }
+
+  .btn-tutup-modal {
+    padding: 16px 28px;
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #D9D9D9;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: -0.008em;
+  }
+
+  .btn-tutup-modal:hover {
+    background: #F7F7F7;
+  }
+
+  @media (max-width: 700px) {
+    .visi-modal-overlay {
+      padding: 0;
+      align-items: flex-end;
+    }
+    .visi-modal-panel {
+      width: 100%;
+      max-height: 90vh;
+      border-radius: 28px 28px 0 0;
+    }
+    .visi-panel-top {
+      height: 240px;
+    }
+    .visi-panel-num {
+      font-size: 120px;
+    }
+    .visi-panel-photo {
+      width: 50%;
+      height: 100%;
+    }
+    .visi-panel-info,
+    .visi-panel-section,
+    .visi-panel-footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+
+  /* === P4: LOADING OVERLAY - Full window stripes from Figma === */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: url('/assets/elements/Gambar mengirim.png') center center;
+    background-size: cover;
+  }
+
+  .loading-overlay.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .loading-stripes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .loading-content {
+    text-align: center;
+    z-index: 1;
+    position: relative;
+  }
+
+  .loading-content h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #161616;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .loading-progress {
+    width: 320px;
+    height: 4px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto 20px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: #161616;
+    width: 0%;
+    transition: width 0.3s ease-out;
+    border-radius: 2px;
+  }
+
+  .loading-hint {
+    font-size: 15px;
+    color: #8A8A8A;
+    margin: 0;
+  }
+
+  /* === STATE PAGES (Not Open / Closed) === */
+  .state-page:not(.hidden) {
+    padding: 20px;
+    padding-top: 0;
+    display: flex;
+    background: #F1F1F1;
+  }
+
+  .state-split {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 20px;
+  }
+
+  .state-card-left {
+    flex: 0 0 400px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .state-card-left h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #161616;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .state-desc {
+    font-size: 15px;
+    color: #8A8A8A;
+    margin: 0;
+  }
+
+  .btn-state-back {
+    align-self: flex-start;
+    padding: 14px 28px;
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #D9D9D9;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: auto;
+  }
+
+  .btn-state-back:hover {
+    background: #F7F7F7;
+  }
+
+  .state-illust-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8E8E8;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .state-illust-right .ballot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* === RESULTS PAGE === */
+  .results-split {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 16px;
+  }
+
+  .winner-card {
+    flex: 0 0 480px;
+    background: #FFFFFF;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .winner-photo {
+    height: 55%;
+    background: linear-gradient(180deg, #FFDC7D 0%, #FFE9A8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .winner-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(255,255,255,0.2) 40px,
+      rgba(255,255,255,0.2) 46px
+    );
+    pointer-events: none;
+  }
+
+  .winner-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .winner-photo svg {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+  }
+
+  .winner-info {
+    flex: 1;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .winner-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #8A8A8A;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .winner-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .winner-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #161616;
+    background: #FFDC7D;
+    padding: 8px 20px;
+    border-radius: 14px;
+    line-height: 1;
+  }
+
+  .winner-name {
+    font-size: 32px;
+    font-weight: 700;
+    color: #161616;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .winner-votes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  :global(.votes-pct) {
+    font-size: 48px;
+    font-weight: 700;
+    color: #161616;
+    line-height: 1;
+  }
+
+  :global(.votes-detail) {
+    font-size: 15px;
+    color: #8A8A8A;
+  }
+
+  .no-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .no-photo-placeholder span {
+    font-size: 120px;
+    font-weight: 800;
+    color: rgba(0,0,0,0.15);
+  }
+
+  .results-card {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 28px;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .results-card h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #161616;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .results-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  :global(.result-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px;
+    background: #F7F7F7;
+    border-radius: 16px;
+  }
+
+  :global(.result-row-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  :global(.result-rank) {
+    font-size: 15px;
+    font-weight: 600;
+    color: #8A8A8A;
+    margin-right: 12px;
+  }
+
+  :global(.result-name) {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+    color: #161616;
+  }
+
+  :global(.result-votes) {
+    font-size: 15px;
+    font-weight: 600;
+    color: #161616;
+  }
+
+  :global(.result-bar-wrap) {
+    width: 100%;
+    height: 10px;
+    background: #E6E6E6;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  :global(.result-bar) {
+    height: 100%;
+    background: #161616;
+    border-radius: 5px;
+    transition: width 0.5s ease-out;
+  }
+
+  :global(.result-row.winner) {
+    background: linear-gradient(135deg, #FFF6D9 0%, #FFE9A8 100%);
+  }
+
+  :global(.result-row.winner .result-bar) {
+    background: #161616;
+  }
+
+  @media (max-width: 1024px) {
+    .results-split {
+      flex-direction: column;
+    }
+    .winner-card {
+      flex: none;
+      width: 100%;
+      max-height: 400px;
+    }
+    .winner-photo {
+      height: 240px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .winner-card {
+      max-height: 320px;
+    }
+    .winner-photo {
+      height: 180px;
+    }
+    .winner-info {
+      padding: 16px 20px;
+    }
+    .winner-number {
+      font-size: 32px;
+      padding: 6px 14px;
+    }
+    .winner-name {
+      font-size: 22px;
+    }
+    .results-card {
+      padding: 20px;
+    }
+    .results-card h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    :global(.result-row) {
+      padding: 12px 16px;
+      gap: 8px;
+    }
+    :global(.result-name) {
+      font-size: 15px;
+    }
+  }
+
+  .verify-section {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid #EEEEEE;
+  }
+
+  .verify-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #161616;
+    margin: 0 0 12px;
+  }
+
+  .verify-row label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #8A8A8A;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .verify-input-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .verify-input-row input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #D9D9D9;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: ui-monospace, monospace;
+  }
+
+  .verify-input-row input:focus {
+    outline: none;
+    border-color: #161616;
+  }
+
+  .btn-verify {
+    padding: 12px 24px;
+    background: #161616;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .btn-verify:hover {
+    background: #2B2B2B;
+  }
+
+  .verify-result {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .verify-result.success {
+    background: #E8F5E9;
+    color: #2E7D32;
+  }
+
+  .verify-result.error {
+    background: #FFEBEE;
+    color: #C62828;
   }
 </style>
 
 <script>
-  // API helper - prepend base URL for production
   const api = (path: string) => `${(window as any).API_BASE || ''}${path}`;
   const apiFetch = (path: string, opts?: RequestInit) =>
     fetch(api(path), { ...opts, credentials: 'include' });
 
-  const alertContainer = document.getElementById('alert-container') as HTMLDivElement;
-  const loadingState = document.getElementById('loading-state') as HTMLDivElement;
-  const userInfo = document.getElementById('user-info') as HTMLDivElement;
-  const alreadyVoted = document.getElementById('already-voted') as HTMLDivElement;
-  const votingClosed = document.getElementById('voting-closed') as HTMLDivElement;
-  const votingSection = document.getElementById('voting-section') as HTMLDivElement;
+  // Elements
   const candidatesGrid = document.getElementById('candidates-grid') as HTMLDivElement;
-  const submitBtn = document.getElementById('submit-vote') as HTMLButtonElement;
-  const selectedInfo = document.getElementById('selected-info') as HTMLParagraphElement;
-  const logoutBtn = document.getElementById('logout-btn') as HTMLButtonElement;
-  const voterNik = document.getElementById('voter-nik') as HTMLSpanElement;
+  const selectionDisplay = document.getElementById('selection-display') as HTMLDivElement;
+  const btnTinjau = document.getElementById('btn-tinjau') as HTMLButtonElement;
+  const actionBar = document.getElementById('action-bar') as HTMLDivElement;
+  const usernameDisplay = document.getElementById('username-display') as HTMLSpanElement;
 
-  let selectedCandidateId: number | null = null;
-  let selectedCandidateName: string = '';
+  // Steps
+  const stepPilih = document.getElementById('step-pilih') as HTMLElement;
+  const stepTinjau = document.getElementById('step-tinjau') as HTMLElement;
+  const stepTerkirim = document.getElementById('step-terkirim') as HTMLElement;
+  const step1 = document.getElementById('step-1') as HTMLElement;
+  const step2 = document.getElementById('step-2') as HTMLElement;
+  const step3 = document.getElementById('step-3') as HTMLElement;
 
-  function showAlert(message: string, type: 'error' | 'success' | 'info') {
-    alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+  // Review elements
+  const reviewVisi = document.getElementById('review-visi') as HTMLParagraphElement;
+  const reviewMisi = document.getElementById('review-misi') as HTMLOListElement;
+  const reviewCard = document.getElementById('review-card') as HTMLDivElement;
+  const btnKirim = document.getElementById('btn-kirim') as HTMLButtonElement;
+  const btnGanti = document.getElementById('btn-ganti') as HTMLButtonElement;
+
+  // Success elements
+  const voteCode = document.getElementById('vote-code') as HTMLElement;
+  const btnCopy = document.getElementById('btn-copy') as HTMLButtonElement;
+  const btnKeluarFinal = document.getElementById('btn-keluar-final') as HTMLButtonElement;
+  const btnKeluar = document.getElementById('btn-keluar') as HTMLButtonElement;
+
+  // Modal elements
+  const visiModal = document.getElementById('visi-modal') as HTMLDivElement;
+  const visiModalNum = document.getElementById('visi-modal-num') as HTMLElement;
+  const visiModalName = document.getElementById('visi-modal-name') as HTMLElement;
+  const visiModalVisi = document.getElementById('visi-modal-visi') as HTMLElement;
+  const visiModalMisi = document.getElementById('visi-modal-misi') as HTMLOListElement;
+  const visiSection = document.getElementById('visi-section') as HTMLElement;
+  const misiSection = document.getElementById('misi-section') as HTMLElement;
+  const btnVisiModalClose = document.getElementById('visi-modal-close') as HTMLButtonElement;
+  const btnTutupModal = document.getElementById('btn-tutup-modal') as HTMLButtonElement;
+  const btnPilihModal = document.getElementById('btn-pilih-modal') as HTMLButtonElement;
+
+  let selectedCandidate: any = null;
+  let candidates: any[] = [];
+  let currentModalCandidate: any = null;
+
+  // ====== MODAL FUNCTIONS ======
+  function showVisiModal(candidate: any) {
+    if (!candidate) return;
+    currentModalCandidate = candidate;
+
+    // Get visi - hide section if empty
+    const visi = candidate.visi || '';
+
+    // Parse misi - split by newlines or numbered points
+    let misiPoints: string[] = [];
+    if (candidate.misi) {
+      misiPoints = candidate.misi.split(/\n/).filter((m: string) => m.trim()).map((m: string) => {
+        return m.trim().replace(/^\d+[\.\)]\s*/, '');
+      });
+    }
+
+    visiModalNum.textContent = candidate.nomor_urut || '1';
+    visiModalName.textContent = candidate.nama || 'Kandidat';
+
+    // Show/hide visi section based on content
+    if (visi) {
+      visiModalVisi.textContent = visi;
+      visiSection?.classList.remove('hidden');
+    } else {
+      visiSection?.classList.add('hidden');
+    }
+
+    // Show/hide misi section based on content
+    if (misiPoints.length > 0) {
+      visiModalMisi.innerHTML = misiPoints.map((m: string) => `<li>${m}</li>`).join('');
+      misiSection?.classList.remove('hidden');
+    } else {
+      misiSection?.classList.add('hidden');
+    }
+
+    visiModal.classList.add('show');
   }
 
-  function hideLoading() {
-    loadingState.style.display = 'none';
+  function hideVisiModal() {
+    visiModal.classList.remove('show');
+    currentModalCandidate = null;
   }
 
-  async function init() {
+  // Modal close events
+  btnVisiModalClose?.addEventListener('click', hideVisiModal);
+  btnTutupModal?.addEventListener('click', hideVisiModal);
+  visiModal?.addEventListener('click', (e) => {
+    if (e.target === visiModal) hideVisiModal();
+  });
+
+  // "Pilih kandidat ini" from modal
+  btnPilihModal?.addEventListener('click', () => {
+    if (!currentModalCandidate) return;
+
+    // Trigger selection of this candidate
+    const cardEl = document.querySelector(`.cand-card[data-id="${currentModalCandidate.id}"]`);
+    if (cardEl) {
+      // Deselect all
+      document.querySelectorAll('.cand-card').forEach(x => {
+        x.classList.remove('selected');
+        const btn = x.querySelector('.btn-pilih, .btn-dipilih');
+        if (btn) {
+          btn.className = 'btn-pilih';
+          btn.textContent = 'Pilih';
+        }
+      });
+
+      // Select this card
+      cardEl.classList.add('selected');
+      const btn = cardEl.querySelector('.btn-pilih');
+      if (btn) {
+        btn.className = 'btn-dipilih';
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Dipilih`;
+      }
+
+      selectedCandidate = {
+        id: currentModalCandidate.id,
+        nomor: currentModalCandidate.nomor_urut,
+        nama: currentModalCandidate.nama,
+        foto: currentModalCandidate.foto,
+        visi: currentModalCandidate.visi || 'Mewujudkan kampus yang inklusif dan berprestasi.',
+        misi: currentModalCandidate.misi || ['Meningkatkan kesejahteraan mahasiswa', 'Membangun komunikasi yang transparan', 'Mendorong inovasi dan kreativitas'],
+        subtitle: `Kandidat, angkatan 2023`
+      };
+      updateSelection();
+    }
+
+    hideVisiModal();
+  });
+
+  // Halftone SVG generator - realistic bust silhouette
+  function createHalftone(id: string): string {
+    // Generate halftone dots for a human bust
+    const dots: string[] = [];
+    const dotR = 3.2;
+    const spacing = 7;
+
+    // Hair region (top of head)
+    for (let y = 10; y < 55; y += spacing) {
+      for (let x = 55; x < 145; x += spacing) {
+        const dx = (x - 100) / 42;
+        const dy = (y - 35) / 28;
+        if (dx*dx + dy*dy < 1) {
+          dots.push(`<circle cx="${x}" cy="${y}" r="${dotR}"/>`);
+        }
+      }
+    }
+
+    // Face region (ellipse)
+    for (let y = 35; y < 110; y += spacing) {
+      for (let x = 55; x < 145; x += spacing) {
+        const dx = (x - 100) / 40;
+        const dy = (y - 72) / 42;
+        if (dx*dx + dy*dy < 1) {
+          dots.push(`<circle cx="${x}" cy="${y}" r="${dotR}"/>`);
+        }
+      }
+    }
+
+    // Neck region
+    for (let y = 105; y < 140; y += spacing) {
+      const neckWidth = 20 + (y - 105) * 1.2;
+      for (let x = 100 - neckWidth; x < 100 + neckWidth; x += spacing) {
+        dots.push(`<circle cx="${x}" cy="${y}" r="${dotR}"/>`);
+      }
+    }
+
+    // Shoulders and upper body
+    for (let y = 140; y < 280; y += spacing) {
+      // Wider shoulders that taper slightly
+      let baseWidth = 90;
+      if (y < 165) {
+        // Shoulder slope
+        const shoulderProgress = (y - 140) / 25;
+        baseWidth = 30 + shoulderProgress * 60;
+      }
+
+      for (let x = 100 - baseWidth; x < 100 + baseWidth; x += spacing) {
+        dots.push(`<circle cx="${x}" cy="${y}" r="${dotR}"/>`);
+      }
+    }
+
+    return `<svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#161616">
+        ${dots.join('')}
+      </g>
+    </svg>`;
+  }
+
+  // Check auth - returns { authed: boolean, hasVoted: boolean }
+  async function checkAuth(): Promise<{ authed: boolean; hasVoted: boolean }> {
     try {
-      // Check auth
-      const authResponse = await apiFetch('/api/auth/me');
-      const authData = await authResponse.json();
-
-      if (!authData.logged_in) {
+      const res = await apiFetch('/api/auth/me');
+      const data = await res.json();
+      if (!data.logged_in) {
         window.location.href = '/';
-        return;
+        return { authed: false, hasVoted: false };
       }
-
-      // Show user info
-      voterNik.textContent = authData.voter.nik;
-      userInfo.style.display = 'flex';
-
-      // Check if already voted
-      if (authData.voter.has_voted) {
-        hideLoading();
-        alreadyVoted.style.display = 'block';
-        return;
-      }
-
-      // Check election status
-      const statusResponse = await apiFetch('/api/voter/status');
-      const statusData = await statusResponse.json();
-
-      hideLoading();
-
-      if (!statusData.can_vote) {
-        votingClosed.style.display = 'block';
-        return;
-      }
-
-      // Load candidates and show voting
-      await loadCandidates();
-      votingSection.style.display = 'block';
-
-    } catch (error) {
-      hideLoading();
-      showAlert('gagal load data, pastiin backend jalan', 'error');
-      console.error('Init error:', error);
+      const username = data.voter?.username || '';
+      usernameDisplay.textContent = `User ····${username.slice(-4)}`;
+      return { authed: true, hasVoted: data.voter?.has_voted || false };
+    } catch {
+      window.location.href = '/';
+      return { authed: false, hasVoted: false };
     }
   }
 
+  // Load candidates
   async function loadCandidates() {
-    const response = await apiFetch('/api/voter/candidates');
-    const data = await response.json();
-
-    if (!data.candidates || data.candidates.length === 0) {
-      candidatesGrid.innerHTML = '<p style="color: var(--mono-500); flex: 1;">belum ada kandidat nih...</p>';
-      return;
+    try {
+      const res = await apiFetch('/api/voter/candidates');
+      const data = await res.json();
+      candidates = data.candidates || [];
+      renderCandidates();
+    } catch (err) {
+      console.error('Failed to load candidates:', err);
     }
+  }
 
-    candidatesGrid.innerHTML = data.candidates.map((c: any) => `
-      <div class="candidate-card" data-id="${c.id}" data-name="${c.nama}">
-        <span class="selected-badge">dipilih</span>
-        <div class="candidate-photo-wrap">
-          <div class="candidate-number">No. ${c.nomor_urut}</div>
-          ${c.foto ? `<img src="${c.foto}" alt="${c.nama}">` : '<span class="photo-placeholder">👤</span>'}
+  // Get portrait for candidate - use actual photo or fallback to SVG
+  function getCandidatePhoto(c: any): string {
+    if (c.foto) {
+      return `<img src="${c.foto}" alt="${c.nama}" class="candidate-photo" />`;
+    }
+    // Fallback to placeholder SVG
+    const potretNum = ((c.nomor_urut - 1) % 3) + 1;
+    return `<img src="/assets/figma/potret-${potretNum}.svg" alt="Kandidat ${c.nomor_urut}" class="candidate-placeholder" />`;
+  }
+
+  function renderCandidates() {
+    candidatesGrid.innerHTML = candidates.map((c: any) => `
+      <div class="cand-card" data-id="${c.id}" data-nomor="${c.nomor_urut}" data-nama="${c.nama}">
+        <div class="cand-top">
+          <span class="cand-number">${c.nomor_urut}</span>
+          <div class="cand-photo">${getCandidatePhoto(c)}</div>
         </div>
-        <div class="candidate-info">
-          <div class="candidate-name">${c.nama}</div>
-          <div class="candidate-desc">"${c.deskripsi || '-'}"</div>
+        <div class="cand-bottom">
+          <div class="cand-name">${c.nama}</div>
+          <div class="cand-subtitle">${c.jurusan || 'Kandidat'}, angkatan ${c.angkatan || '2023'}</div>
+          <div class="cand-desc">${c.deskripsi || ''}</div>
+          <div class="cand-footer">
+            <button type="button" class="btn-visi">Baca visi misi</button>
+            <button type="button" class="btn-pilih">Pilih</button>
+          </div>
         </div>
       </div>
     `).join('');
 
     // Add click handlers
-    document.querySelectorAll('.candidate-card').forEach(card => {
-      card.addEventListener('click', () => {
-        // Remove previous selection
-        document.querySelectorAll('.candidate-card').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.cand-card').forEach(card => {
+      const el = card as HTMLElement;
+      const id = parseInt(el.dataset.id || '0');
+      const nomor = parseInt(el.dataset.nomor || '0');
+      const nama = el.dataset.nama || '';
+      const c = candidates.find((x: any) => x.id === id);
 
-        // Select this card
+      card.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.classList.contains('btn-visi')) {
+          // Show visi misi modal
+          showVisiModal(c);
+          return;
+        }
+
+        // Deselect all
+        document.querySelectorAll('.cand-card').forEach(x => {
+          x.classList.remove('selected');
+          const btn = x.querySelector('.btn-pilih, .btn-dipilih');
+          if (btn) {
+            btn.className = 'btn-pilih';
+            btn.textContent = 'Pilih';
+          }
+        });
+
+        // Select this
         card.classList.add('selected');
-        const el = card as HTMLElement;
-        selectedCandidateId = parseInt(el.dataset.id || '0');
-        selectedCandidateName = el.dataset.name || '';
+        const btn = card.querySelector('.btn-pilih');
+        if (btn) {
+          btn.className = 'btn-dipilih';
+          btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Dipilih`;
+        }
 
-        // Update UI
-        submitBtn.disabled = false;
-        selectedInfo.textContent = `pilihan: ${selectedCandidateName}`;
-        selectedInfo.classList.add('has-selection');
+        selectedCandidate = {
+          id, nomor, nama,
+          foto: c?.foto,
+          visi: c?.visi || 'Mewujudkan kampus yang inklusif dan berprestasi.',
+          misi: c?.misi || ['Meningkatkan kesejahteraan mahasiswa', 'Membangun komunikasi yang transparan', 'Mendorong inovasi dan kreativitas'],
+          subtitle: `${c?.jurusan || 'Kandidat'}, angkatan ${c?.angkatan || '2023'}`
+        };
+        updateSelection();
       });
     });
   }
 
-  // Submit vote
-  submitBtn.addEventListener('click', async () => {
-    if (!selectedCandidateId) {
-      showAlert('pilih kandidat dulu dong!', 'error');
-      return;
+  function updateSelection() {
+    if (selectedCandidate) {
+      selectionDisplay.innerHTML = `
+        <div class="selection-badge">
+          <span class="selected-num">${selectedCandidate.nomor}</span>
+          <span class="selected-name">${selectedCandidate.nama}</span>
+        </div>
+      `;
+      btnTinjau.disabled = false;
+    } else {
+      selectionDisplay.innerHTML = `<span class="no-selection">Belum ada pilihan</span>`;
+      btnTinjau.disabled = true;
+    }
+  }
+
+  // Tinjau button
+  btnTinjau?.addEventListener('click', () => {
+    if (!selectedCandidate) return;
+
+    // Update review content
+    reviewVisi.textContent = selectedCandidate.visi;
+
+    // Parse misi - handle string with newlines or array
+    let misiList: string[] = [];
+    if (Array.isArray(selectedCandidate.misi)) {
+      misiList = selectedCandidate.misi;
+    } else if (typeof selectedCandidate.misi === 'string' && selectedCandidate.misi.trim()) {
+      // Split by newlines and clean up numbering
+      misiList = selectedCandidate.misi.split(/\n/).filter((m: string) => m.trim()).map((m: string) => {
+        return m.trim().replace(/^\d+[\.\)]\s*/, '');
+      });
     }
 
-    if (!confirm(`yakin pilih ${selectedCandidateName}? gabisa diubah lagi lho!`)) {
-      return;
+    if (misiList.length > 0) {
+      reviewMisi.innerHTML = misiList.map((m: string) => `<li>${m}</li>`).join('');
+    } else {
+      reviewMisi.innerHTML = '<li>-</li>';
     }
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'mengenkripsi...';
+    // Split name for multi-line display
+    const nameParts = selectedCandidate.nama.split(' ');
+    const nameHtml = nameParts.length > 1
+      ? nameParts.map((part: string) => `<span>${part}</span>`).join('')
+      : `<span>${selectedCandidate.nama}</span>`;
+
+    reviewCard.innerHTML = `
+      <div class="rc-number">${selectedCandidate.nomor}</div>
+      <div class="rc-photo">${selectedCandidate.foto ? `<img src="${selectedCandidate.foto}" alt="${selectedCandidate.nama}" />` : `<img src="/assets/figma/potret-${((selectedCandidate.nomor - 1) % 3) + 1}.svg" alt="Kandidat" />`}</div>
+      <div class="rc-info">
+        <div class="rc-name">${nameHtml}</div>
+        <div class="rc-subtitle">${selectedCandidate.subtitle}</div>
+      </div>
+    `;
+
+    // Switch steps
+    stepPilih.classList.add('hidden');
+    stepTinjau.classList.remove('hidden');
+    actionBar.classList.add('hidden');
+
+    // Mark step 1 as done, step 2 as active
+    step1.classList.remove('active');
+    step1.classList.add('done');
+    step2.classList.add('active');
+  });
+
+  // Ganti pilihan button
+  btnGanti?.addEventListener('click', () => {
+    stepTinjau.classList.add('hidden');
+    stepPilih.classList.remove('hidden');
+    actionBar.classList.remove('hidden');
+
+    // Restore step 1 as active, step 2 as inactive
+    step1.classList.remove('done');
+    step1.classList.add('active');
+    step2.classList.remove('active');
+  });
+
+  // Loading overlay elements
+  const loadingOverlay = document.getElementById('loading-overlay') as HTMLDivElement;
+  const progressBar = document.getElementById('progress-bar') as HTMLDivElement;
+
+  function showLoading() {
+    loadingOverlay.classList.add('show');
+    progressBar.style.width = '0%';
+  }
+
+  function updateLoadingProgress(percent: number) {
+    progressBar.style.width = `${percent}%`;
+  }
+
+  function hideLoading() {
+    loadingOverlay.classList.remove('show');
+  }
+
+  // Kirim suara button
+  btnKirim?.addEventListener('click', async () => {
+    if (!selectedCandidate) return;
+
+    btnKirim.disabled = true;
+    showLoading();
 
     try {
-      const response = await apiFetch('/api/voter/vote', {
+      // Animate progress: 0% -> 30% (encrypting)
+      updateLoadingProgress(30);
+      await new Promise(r => setTimeout(r, 600));
+
+      // 30% -> 60% (sending)
+      updateLoadingProgress(60);
+
+      const res = await apiFetch('/api/voter/vote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ candidate_id: selectedCandidateId })
+        body: JSON.stringify({ candidate_id: selectedCandidate.id })
       });
 
-      const data = await response.json();
+      // 60% -> 90% (processing)
+      updateLoadingProgress(90);
+      await new Promise(r => setTimeout(r, 400));
 
-      if (data.success) {
-        showAlert('suara berhasil dikirim!', 'success');
-        setTimeout(() => {
-          window.location.reload();
-        }, 1500);
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        // 100% done
+        updateLoadingProgress(100);
+        await new Promise(r => setTimeout(r, 300));
+
+        hideLoading();
+        voteCode.textContent = data.verification_code || 'VOTE-' + Date.now();
+
+        stepTinjau.classList.add('hidden');
+        stepTerkirim.classList.remove('hidden');
+
+        // Mark all steps as done with checkmarks
+        step1.classList.remove('active');
+        step1.classList.add('done');
+        step2.classList.remove('active');
+        step2.classList.add('done');
+        step3.classList.add('done');
       } else {
-        showAlert(data.error || 'gagal kirim suara', 'error');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'kirim suara';
+        hideLoading();
+        alert(data.error || 'Gagal mengirim suara. Status: ' + res.status);
+        btnKirim.disabled = false;
       }
-    } catch (error) {
-      showAlert('error pas kirim suara', 'error');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'kirim suara';
-      console.error('Vote error:', error);
+    } catch (err) {
+      hideLoading();
+      alert('Terjadi kesalahan jaringan');
+      console.error(err);
+      btnKirim.disabled = false;
     }
   });
 
-  // Logout
-  logoutBtn.addEventListener('click', async () => {
+  // Copy button
+  btnCopy?.addEventListener('click', () => {
+    navigator.clipboard.writeText(voteCode.textContent || '');
+    btnCopy.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Disalin!`;
+    setTimeout(() => {
+      btnCopy.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Salin`;
+    }, 2000);
+  });
+
+  // Logout buttons
+  async function logout() {
     try {
       await apiFetch('/api/auth/logout', { method: 'POST' });
-      window.location.href = '/';
-    } catch (error) {
-      console.error('Logout error:', error);
+    } catch {}
+    window.location.href = '/';
+  }
+
+  btnKeluar?.addEventListener('click', logout);
+  btnKeluarFinal?.addEventListener('click', logout);
+
+  // === STATE PAGES ===
+  const stateNotOpen = document.getElementById('state-not-open') as HTMLElement;
+  const stateClosed = document.getElementById('state-closed') as HTMLElement;
+  const stateResults = document.getElementById('state-results') as HTMLElement;
+  const stepper = document.querySelector('.stepper') as HTMLElement;
+
+  // Back buttons
+  document.getElementById('btn-back-notopen')?.addEventListener('click', logout);
+  document.getElementById('btn-back-closed')?.addEventListener('click', logout);
+
+  // Verify code
+  const verifyCodeInput = document.getElementById('verify-code') as HTMLInputElement;
+  const btnVerify = document.getElementById('btn-verify') as HTMLButtonElement;
+  const verifyResult = document.getElementById('verify-result') as HTMLElement;
+
+  btnVerify?.addEventListener('click', async () => {
+    const code = verifyCodeInput.value.trim();
+    if (!code) return;
+
+    try {
+      const res = await apiFetch(`/api/voter/verify?code=${encodeURIComponent(code)}`);
+      const data = await res.json();
+
+      verifyResult.classList.remove('hidden', 'success', 'error');
+      if (data.valid) {
+        verifyResult.classList.add('success');
+        verifyResult.textContent = `✓ Suara kamu tercatat di ballot box (ID: ${data.ballot_id})`;
+      } else {
+        verifyResult.classList.add('error');
+        verifyResult.textContent = data.error || 'Kode tidak ditemukan';
+      }
+    } catch {
+      verifyResult.classList.remove('hidden', 'success');
+      verifyResult.classList.add('error');
+      verifyResult.textContent = 'Gagal memverifikasi';
     }
   });
 
+  // Show appropriate state based on election status
+  function showState(state: 'setup' | 'open' | 'closed' | 'tallied' | 'announced') {
+    // Hide all
+    stepPilih.classList.add('hidden');
+    stepTinjau.classList.add('hidden');
+    stepTerkirim.classList.add('hidden');
+    stateNotOpen?.classList.add('hidden');
+    stateClosed?.classList.add('hidden');
+    stateResults?.classList.add('hidden');
+    actionBar?.classList.add('hidden');
+    stepper?.classList.remove('hidden');
+
+    if (state === 'setup') {
+      stateNotOpen?.classList.remove('hidden');
+      stepper?.classList.add('hidden');
+    } else if (state === 'open') {
+      stepPilih.classList.remove('hidden');
+      actionBar?.classList.remove('hidden');
+    } else if (state === 'closed' || state === 'tallied') {
+      // Closed or tallied but not announced yet - show "voting ditutup"
+      stateClosed?.classList.remove('hidden');
+      stepper?.classList.add('hidden');
+    } else if (state === 'announced') {
+      // Results announced - show results
+      stateResults?.classList.remove('hidden');
+      stepper?.classList.add('hidden');
+      loadResults();
+    }
+  }
+
+  // Load and display results
+  async function loadResults() {
+    try {
+      const res = await apiFetch('/api/admin/results');
+      const data = await res.json();
+
+      if (data.results && data.results.length > 0) {
+        // Sort by votes descending to find the winner
+        const sortedResults = [...data.results].sort((a: any, b: any) => b.votes - a.votes);
+        const winner = sortedResults[0];
+        const totalVotes = data.results.reduce((sum: number, r: any) => sum + r.votes, 0);
+
+        // Update winner card
+        const winnerName = document.getElementById('winner-name');
+        const winnerNumber = document.getElementById('winner-number');
+        const winnerVotes = document.getElementById('winner-votes');
+        const winnerPortrait = document.getElementById('winner-portrait');
+
+        if (winnerName) winnerName.textContent = winner.nama;
+        if (winnerNumber) winnerNumber.textContent = winner.nomor_urut || '1';
+        const winnerPct = totalVotes > 0 ? Math.round((winner.votes / totalVotes) * 100) : 0;
+        if (winnerVotes) winnerVotes.innerHTML = `<span class="votes-pct">${winnerPct}%</span><span class="votes-detail">${winner.votes} dari ${totalVotes} suara</span>`;
+        if (winnerPortrait) {
+          // Use actual photo, fallback to placeholder only if no photo
+          const winnerPhoto = winner.foto
+            ? `<img src="${winner.foto}" alt="${winner.nama}" />`
+            : `<div class="no-photo-placeholder"><span>${winner.nomor_urut || '?'}</span></div>`;
+          winnerPortrait.innerHTML = winnerPhoto;
+        }
+
+        // Update results list (sorted by votes)
+        const resultsList = document.getElementById('results-list');
+        if (resultsList) {
+          resultsList.innerHTML = sortedResults.map((r: any, i: number) => {
+            const pct = totalVotes > 0 ? Math.round((r.votes / totalVotes) * 100) : 0;
+            const isWinner = i === 0;
+            return `
+              <div class="result-row${isWinner ? ' winner' : ''}">
+                <div class="result-row-top">
+                  <span class="result-rank">${i + 1}.</span>
+                  <span class="result-name">${r.nama}</span>
+                  <span class="result-votes">${pct}% · ${r.votes} suara</span>
+                </div>
+                <div class="result-bar-wrap">
+                  <div class="result-bar" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    } catch (err) {
+      console.error('Failed to load results:', err);
+    }
+  }
+
+  // Check election status and show appropriate state
+  async function checkElectionStatus() {
+    try {
+      const res = await apiFetch('/api/voter/status');
+      const data = await res.json();
+      return data.status || 'setup';
+    } catch {
+      return 'setup';
+    }
+  }
+
   // Init
+  async function init() {
+    const { authed, hasVoted } = await checkAuth();
+    if (authed) {
+      const status = await checkElectionStatus();
+
+      // If election is announced, show results (regardless of hasVoted)
+      if (status === 'announced') {
+        showState('announced');
+        return;
+      }
+
+      // If tallied but not announced yet, show closed state
+      if (status === 'tallied') {
+        showState('tallied');
+        return;
+      }
+
+      // If voter has already voted but results not announced yet
+      if (hasVoted) {
+        showState('open'); // Need open state to show stepper
+        stepPilih.classList.add('hidden');
+        stepTerkirim.classList.remove('hidden');
+        actionBar?.classList.add('hidden');
+        // Mark all steps as done
+        step1.classList.remove('active');
+        step1.classList.add('done');
+        step2.classList.add('done');
+        step3.classList.add('done');
+        // Hide code-card since they can't copy again, center the content
+        const codeCard = document.querySelector('.code-card');
+        const successCard = document.querySelector('.success-card');
+        if (codeCard) codeCard.classList.add('hidden');
+        if (successCard) successCard.classList.add('centered');
+        return;
+      }
+
+      showState(status);
+
+      if (status === 'open') {
+        await loadCandidates();
+      }
+    }
+  }
+
   init();
 </script>

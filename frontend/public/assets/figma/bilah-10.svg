@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37.6667" height="772" viewBox="0 0 37.6667 772" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bilah 10" clip-path="url(#clip0_0_272)">
+<path id="Vector" d="M54.7 20.7L316.6 99.2C324.3 101.5 329.4 113.9 328 127L266.5 719.8C265.2 732.9 257.9 741.6 250.2 739.3L-11.7 660.8C-19.3 658.5 -24.5 646.1 -23.1 633L38.4 40.2C39.7 27.1 47.1 18.4 54.7 20.7Z" fill="url(#paint0_linear_0_272)"/>
+<path id="Vector_2" d="M70.1 177.6L270.6 237.7C280.8 240.8 287.6 257.4 285.8 274.8L259.7 526.9C257.9 544.3 248.1 555.9 237.9 552.8L37.4 492.8C27.2 489.7 20.4 473.1 22.2 455.7L48.3 203.6C50.1 186.2 59.9 174.5 70.1 177.6Z" fill="url(#paint1_linear_0_272)"/>
+<path id="Vector_3" d="M20.6 528.3L246.5 596.1C249.7 597 251.9 602.2 251.3 607.6C250.7 613.1 247.7 616.7 244.5 615.7L18.6 548C15.4 547.1 13.2 541.9 13.8 536.4C14.4 531 17.4 527.4 20.6 528.3Z" fill="#E6E6E6"/>
+<path id="Vector_4" d="M16.5 567.7L164.2 612C167.4 613 169.6 618.1 169 623.6C168.4 629 165.4 632.7 162.2 631.7L14.5 587.4C11.3 586.5 9.1 581.3 9.7 575.8C10.3 570.4 13.3 566.8 16.5 567.7Z" fill="#E6E6E6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_272" x1="7.62939e-06" y1="60" x2="7.62939e-06" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#E3E3E3"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_272" x1="-1.59095e-06" y1="60" x2="-1.59095e-06" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEBAF"/>
+<stop offset="1" stop-color="#FFDC7D"/>
+</linearGradient>
+<clipPath id="clip0_0_272">
+<rect width="37.6667" height="772" fill="white"/>
+</clipPath>
+</defs>
+</svg>

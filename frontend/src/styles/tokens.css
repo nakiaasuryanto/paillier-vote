@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Paillier E-Voting Design Tokens
+   Extracted from Figma — 2026-12-25
+   ========================================================================== */
+
+:root {
+  /* -------------------------------------------------------------------------
+     Colors
+     ------------------------------------------------------------------------- */
+
+  /* Text */
+  --text-primary: #161616;
+  --text-secondary: #5C5C5C;
+  --text-muted: #8A8A8A;
+  --text-disabled: #B8B8B8;
+  --text-inverse: #FFFFFF;
+
+  /* Background */
+  --bg-main: #F1F1F1;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F7F7F7;
+  --bg-input: #FFFFFF;
+  --bg-hover: #E6E6E6;
+
+  /* Primary (Blue) */
+  --primary: #234A85;
+  --primary-light: #E4EEFC;
+  --primary-hover: #B9D2F7;
+
+  /* Accent (Yellow/Gold) */
+  --accent: #FFDC7D;
+  --accent-light: #FFF6D9;
+  --accent-medium: #FFE392;
+  --accent-dark: #F3CE63;
+
+  /* Success (Green) */
+  --success: #1E6338;
+  --success-light: #B7E3C2;
+
+  /* Error (Red) */
+  --error: #8F231C;
+
+  /* Border */
+  --border: #E6E6E6;
+  --border-dark: #D9D9D9;
+  --border-input: #CFCFCF;
+
+  /* -------------------------------------------------------------------------
+     Typography
+     ------------------------------------------------------------------------- */
+
+  /* Font Family */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-accent: 'STIX Two Text', Georgia, serif;
+
+  /* Font Size */
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 15px;
+  --text-md: 16px;
+  --text-lg: 17px;
+  --text-xl: 19px;
+  --text-2xl: 22px;
+  --text-3xl: 28px;
+  --text-4xl: 30px;
+  --text-5xl: 40px;
+  --text-6xl: 68px;
+  --text-hero: 160px;
+
+  /* Font Weight */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Line Height */
+  --leading-tight: 120%;
+  --leading-normal: 150%;
+  --leading-relaxed: 160%;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: -0.006em;
+
+  /* -------------------------------------------------------------------------
+     Spacing
+     ------------------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* -------------------------------------------------------------------------
+     Border Radius
+     ------------------------------------------------------------------------- */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
+  --radius-full: 999px;
+
+  /* -------------------------------------------------------------------------
+     Shadows
+     ------------------------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  /* -------------------------------------------------------------------------
+     Transitions
+     ------------------------------------------------------------------------- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* -------------------------------------------------------------------------
+     Layout
+     ------------------------------------------------------------------------- */
+  --header-height: 88px;
+  --sidebar-width: 280px;
+  --container-max: 1440px;
+  --content-max: 864px;
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background: var(--bg-main);
+  letter-spacing: var(--tracking-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+/* Text Colors */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-disabled { color: var(--text-disabled); }
+.text-inverse { color: var(--text-inverse); }
+.text-accent { color: var(--primary); }
+.text-success { color: var(--success); }
+.text-error { color: var(--error); }
+
+/* Background Colors */
+.bg-main { background: var(--bg-main); }
+.bg-card { background: var(--bg-card); }
+.bg-subtle { background: var(--bg-subtle); }
+.bg-primary { background: var(--primary); }
+.bg-primary-light { background: var(--primary-light); }
+.bg-accent { background: var(--accent); }
+.bg-accent-light { background: var(--accent-light); }
+.bg-success-light { background: var(--success-light); }
+
+/* Text Size */
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-md { font-size: var(--text-md); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+.text-3xl { font-size: var(--text-3xl); }
+.text-4xl { font-size: var(--text-4xl); }
+.text-5xl { font-size: var(--text-5xl); }
+.text-6xl { font-size: var(--text-6xl); }
+
+/* Font Weight */
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+/* Border Radius */
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-2xl { border-radius: var(--radius-2xl); }
+.rounded-full { border-radius: var(--radius-full); }

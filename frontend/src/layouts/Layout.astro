@@ -20,10 +20,10 @@ const apiBase = import.meta.env.PUBLIC_API_URL || '';
     </script>
     <meta name="description" content="paillier.vote — E-Voting Aman Pakai Enkripsi Homomorphic" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/Favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <title>{title}</title>
   </head>
   <body>
@@ -38,13 +38,15 @@ const apiBase = import.meta.env.PUBLIC_API_URL || '';
         </nav>
       </header>
     )}
-    <main class:list={[{ 'no-nav': hideNav }]}>
+    <main class:list={[{ 'no-nav': hideNav, 'full-page': hideNav }]}>
       <slot />
     </main>
-    <footer>
-      <p>dibangun dengan <span class="highlight">Paillier Homomorphic Encryption</span></p>
-      <p class="small">proof of concept untuk skripsi — bukan sistem produksi</p>
-    </footer>
+    {!hideNav && (
+      <footer>
+        <p>dibangun dengan <span class="highlight">Paillier Homomorphic Encryption</span></p>
+        <p class="small">proof of concept untuk skripsi — bukan sistem produksi</p>
+      </footer>
+    )}
     <script>
       // Highlight active nav link
       const path = window.location.pathname;
@@ -94,7 +96,7 @@ const apiBase = import.meta.env.PUBLIC_API_URL || '';
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     line-height: 1.6;
     color: var(--text);
     background: var(--bg);
@@ -106,14 +108,12 @@ const apiBase = import.meta.env.PUBLIC_API_URL || '';
   }
 
   header {
-    background: var(--bg-card);
+    background: transparent;
     padding: 0.75rem 2rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
   }
 
   nav {
-    max-width: 1200px;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -160,13 +160,15 @@ const apiBase = import.meta.env.PUBLIC_API_URL || '';
   main {
     flex: 1;
     padding: 1.5rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
     width: 100%;
   }
 
   main.no-nav {
     padding-top: 2rem;
+  }
+
+  main.full-page {
+    padding: 0;
   }
 
   footer {

@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37.6667" height="772" viewBox="0 0 37.6667 772" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bilah 13" clip-path="url(#clip0_0_256)">
+<path id="Vector" d="M-11.7 20.7L250.1 99.2C257.8 101.5 262.9 113.9 261.6 127L200.1 719.8C198.7 732.9 191.4 741.6 183.7 739.3L-78.1 660.8C-85.8 658.5 -90.9 646.1 -89.6 633L-28.1 40.2C-26.7 27.1 -19.4 18.4 -11.7 20.7Z" fill="url(#paint0_linear_0_256)"/>
+<path id="Vector_2" d="M2.8 73.8L112.8 106.8C116.8 108 119.5 114.5 118.8 121.3C118.1 128.1 114.3 132.6 110.3 131.4L0.2 98.4C-3.8 97.2 -6.5 90.7 -5.7 83.9C-5 77.1 -1.2 72.6 2.8 73.8Z" fill="#2B2B2B"/>
+<path id="Vector_3" d="M-4.1 114.4L70.6 136.8C73.2 137.5 74.9 141.7 74.4 146C74 150.4 71.5 153.3 69 152.5L-5.8 130.1C-8.3 129.4 -10 125.2 -9.6 120.9C-9.1 116.5 -6.7 113.6 -4.1 114.4Z" fill="#CFCFCF"/>
+<path id="Vector_4" d="M3.6 177.6L204.1 237.7C214.3 240.8 221.2 257.4 219.4 274.8L193.2 526.9C191.4 544.3 181.6 555.9 171.4 552.8L-29 492.8C-39.3 489.7 -46.1 473.1 -44.3 455.7L-18.2 203.6C-16.4 186.2 -6.6 174.5 3.6 177.6Z" fill="url(#paint1_linear_0_256)"/>
+<path id="Vector_5" d="M23.2 361.8L63.3 464L161.1 317.2L142.4 281.2L68.9 391.7L46.6 335.1L23.2 361.8Z" fill="#121212"/>
+<path id="Vector_6" d="M-45.9 528.3L180.1 596.1C183.3 597 185.4 602.2 184.8 607.6C184.3 613.1 181.2 616.7 178 615.7L-47.9 548C-51.1 547.1 -53.2 541.9 -52.7 536.4C-52.1 531 -49.1 527.4 -45.9 528.3Z" fill="#E6E6E6"/>
+<path id="Vector_7" d="M-50 567.7L97.8 612C101 613 103.1 618.1 102.5 623.6C102 629 98.9 632.7 95.7 631.7L-52 587.4C-55.2 586.5 -57.3 581.3 -56.8 575.8C-56.2 570.4 -53.2 566.8 -50 567.7Z" fill="#E6E6E6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_256" x1="-5.68079e-06" y1="60" x2="-5.68079e-06" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#E3E3E3"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_256" x1="7.62939e-06" y1="60" x2="7.62939e-06" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEBAF"/>
+<stop offset="1" stop-color="#FFDC7D"/>
+</linearGradient>
+<clipPath id="clip0_0_256">
+<rect width="37.6667" height="772" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "astro": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
   }
 }

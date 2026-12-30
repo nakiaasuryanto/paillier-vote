@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Raw SQL Dump - Paillier E-Voting</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 8pt;
+      line-height: 1.4;
+      color: #1a1a1a;
+      background: white;
+    }
+    .header {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      text-align: center;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #18181b;
+      margin-bottom: 15px;
+    }
+    .header h1 {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #18181b;
+      margin-bottom: 5px;
+    }
+    .header .subtitle {
+      font-size: 10pt;
+      color: #52525b;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 7.5pt;
+      line-height: 1.35;
+    }
+    .comment {
+      color: #6b7280;
+    }
+    .keyword {
+      color: #7c3aed;
+      font-weight: bold;
+    }
+    .string {
+      color: #059669;
+    }
+    .number {
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>PostgreSQL Database Dump</h1>
+    <div class="subtitle">paillier_vote | Exported: 24 Desember 2026</div>
+  </div>
+<pre>
+<span class="comment">--
+-- PostgreSQL database dump
+--
+
+-- Dumped from database version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)</span>
+
+<span class="keyword">SET</span> statement_timeout = <span class="number">0</span>;
+<span class="keyword">SET</span> lock_timeout = <span class="number">0</span>;
+<span class="keyword">SET</span> idle_in_transaction_session_timeout = <span class="number">0</span>;
+<span class="keyword">SET</span> client_encoding = <span class="string">'UTF8'</span>;
+<span class="keyword">SET</span> standard_conforming_strings = on;
+<span class="keyword">SELECT</span> pg_catalog.set_config(<span class="string">'search_path'</span>, <span class="string">''</span>, false);
+<span class="keyword">SET</span> check_function_bodies = false;
+<span class="keyword">SET</span> xmloption = content;
+<span class="keyword">SET</span> client_min_messages = warning;
+<span class="keyword">SET</span> row_security = off;
+<span class="keyword">SET</span> default_tablespace = <span class="string">''</span>;
+<span class="keyword">SET</span> default_table_access_method = heap;
+
+<span class="comment">--
+-- Name: candidates; Type: TABLE; Schema: public; Owner: paillier_vote_user
+--</span>
+
+<span class="keyword">CREATE TABLE</span> public.candidates (
+    id <span class="keyword">integer NOT NULL</span>,
+    nama <span class="keyword">character varying</span>(<span class="number">100</span>) <span class="keyword">NOT NULL</span>,
+    deskripsi <span class="keyword">text</span>,
+    nomor_urut <span class="keyword">integer NOT NULL</span>,
+    foto <span class="keyword">text</span>
+);
+
+<span class="keyword">ALTER TABLE</span> public.candidates <span class="keyword">OWNER TO</span> paillier_vote_user;
+
+<span class="keyword">CREATE SEQUENCE</span> public.candidates_id_seq
+    <span class="keyword">AS integer</span>
+    <span class="keyword">START WITH</span> <span class="number">1</span>
+    <span class="keyword">INCREMENT BY</span> <span class="number">1</span>
+    <span class="keyword">NO MINVALUE</span>
+    <span class="keyword">NO MAXVALUE</span>
+    <span class="keyword">CACHE</span> <span class="number">1</span>;
+
+<span class="comment">--
+-- Name: election_keys; Type: TABLE; Schema: public; Owner: paillier_vote_user
+--</span>
+
+<span class="keyword">CREATE TABLE</span> public.election_keys (
+    id <span class="keyword">integer NOT NULL</span>,
+    public_key <span class="keyword">text</span>,
+    private_key <span class="keyword">text</span>,
+    status <span class="keyword">character varying</span>(<span class="number">20</span>) <span class="keyword">NOT NULL</span>,
+    tally_result <span class="keyword">json</span>,
+    created_at <span class="keyword">timestamp without time zone</span>,
+    opened_at <span class="keyword">timestamp without time zone</span>,
+    closed_at <span class="keyword">timestamp without time zone</span>,
+    tallied_at <span class="keyword">timestamp without time zone</span>
+);
+
+<span class="keyword">ALTER TABLE</span> public.election_keys <span class="keyword">OWNER TO</span> paillier_vote_user;
+
+<span class="comment">--
+-- Name: voters; Type: TABLE; Schema: public; Owner: paillier_vote_user
+--</span>
+
+<span class="keyword">CREATE TABLE</span> public.voters (
+    id <span class="keyword">integer NOT NULL</span>,
+    nik <span class="keyword">character varying</span>(<span class="number">20</span>) <span class="keyword">NOT NULL</span>,
+    password_hash <span class="keyword">character varying</span>(<span class="number">256</span>) <span class="keyword">NOT NULL</span>,
+    has_voted <span class="keyword">boolean NOT NULL</span>,
+    created_at <span class="keyword">timestamp without time zone</span>
+);
+
+<span class="keyword">ALTER TABLE</span> public.voters <span class="keyword">OWNER TO</span> paillier_vote_user;
+
+<span class="comment">--
+-- Name: votes; Type: TABLE; Schema: public; Owner: paillier_vote_user
+--</span>
+
+<span class="keyword">CREATE TABLE</span> public.votes (
+    id <span class="keyword">integer NOT NULL</span>,
+    encrypted_vote <span class="keyword">json NOT NULL</span>,
+    created_at <span class="keyword">timestamp without time zone</span>
+);
+
+<span class="keyword">ALTER TABLE</span> public.votes <span class="keyword">OWNER TO</span> paillier_vote_user;
+
+<span class="comment">--
+-- Data for Name: candidates; Type: TABLE DATA
+--</span>
+
+<span class="keyword">COPY</span> public.candidates (id, nama, deskripsi, nomor_urut, foto) <span class="keyword">FROM</span> stdin;
+<span class="number">8</span>	Ahmad Fauzi Rahman	Calon Ketua BEM dengan visi "Fakultas Bersatu untuk Kemajuan"...	<span class="number">1</span>	\N
+<span class="number">9</span>	Siti Nurhaliza Putri	Calon Ketua BEM dengan visi "Suara Mahasiswa, Aksi Nyata"...	<span class="number">2</span>	\N
+<span class="number">10</span>	Budi Santoso Wijaya	Calon Ketua BEM dengan visi "Inovasi Tanpa Batas"...	<span class="number">3</span>	\N
+\.
+
+<span class="comment">--
+-- Data for Name: election_keys; Type: TABLE DATA
+--</span>
+
+<span class="keyword">COPY</span> public.election_keys (id, public_key, private_key, status, tally_result, ...) <span class="keyword">FROM</span> stdin;
+<span class="number">3</span>	{<span class="string">"n": "77", "g": "78"</span>}	{<span class="string">"p": "7", "q": "11", "g": "78"</span>}	tallied	{<span class="string">"encrypted_tally": ["3436", "5697", "3964"], "results": [{"kandidat": 1, "votes": 5}, {"kandidat": 2, "votes": 3}, {"kandidat": 3, "votes": 2}]</span>}	2026-12-23 08:41:41	...
+\.
+
+<span class="comment">--
+-- Data for Name: voters; Type: TABLE DATA
+--</span>
+
+<span class="keyword">COPY</span> public.voters (id, nik, password_hash, has_voted, created_at) <span class="keyword">FROM</span> stdin;
+<span class="number">21</span>	3201010101900001	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">22</span>	3201010101900002	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">23</span>	3201010101900003	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">24</span>	3201010101900004	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">25</span>	3201010101900005	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">26</span>	3201010101900006	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">27</span>	3201010101900007	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">28</span>	3201010101900008	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">29</span>	3201010101900009	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+<span class="number">30</span>	3201010101900010	scrypt:32768:8:1$...	f	2026-12-23 10:36:04
+\.
+
+<span class="comment">--
+-- Primary Key Constraints
+--</span>
+
+<span class="keyword">ALTER TABLE ONLY</span> public.candidates
+    <span class="keyword">ADD CONSTRAINT</span> candidates_pkey <span class="keyword">PRIMARY KEY</span> (id);
+
+<span class="keyword">ALTER TABLE ONLY</span> public.candidates
+    <span class="keyword">ADD CONSTRAINT</span> candidates_nomor_urut_key <span class="keyword">UNIQUE</span> (nomor_urut);
+
+<span class="keyword">ALTER TABLE ONLY</span> public.election_keys
+    <span class="keyword">ADD CONSTRAINT</span> election_keys_pkey <span class="keyword">PRIMARY KEY</span> (id);
+
+<span class="keyword">ALTER TABLE ONLY</span> public.voters
+    <span class="keyword">ADD CONSTRAINT</span> voters_pkey <span class="keyword">PRIMARY KEY</span> (id);
+
+<span class="keyword">ALTER TABLE ONLY</span> public.votes
+    <span class="keyword">ADD CONSTRAINT</span> votes_pkey <span class="keyword">PRIMARY KEY</span> (id);
+
+<span class="comment">--
+-- Indexes
+--</span>
+
+<span class="keyword">CREATE UNIQUE INDEX</span> ix_voters_nik <span class="keyword">ON</span> public.voters <span class="keyword">USING</span> btree (nik);
+
+<span class="comment">--
+-- PostgreSQL database dump complete
+--</span>
+</pre>
+</body>
+</html>

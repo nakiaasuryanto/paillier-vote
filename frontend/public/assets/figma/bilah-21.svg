@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37.6667" height="772" viewBox="0 0 37.6667 772" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bilah 21" clip-path="url(#clip0_0_293)">
+<path id="Vector" d="M-189 20.7L72.9 99.2C80.5 101.5 85.7 113.9 84.3 127L22.8 719.8C21.5 732.9 14.1 741.6 6.5 739.3L-255.4 660.8C-263.1 658.5 -268.2 646.1 -266.8 633L-205.3 40.2C-204 27.1 -196.7 18.4 -189 20.7Z" fill="url(#paint0_linear_0_293)"/>
+<path id="Vector_2" d="M-173.6 177.6L26.8 237.7C37.1 240.8 43.9 257.4 42.1 274.8L15.9 526.9C14.1 544.3 4.39999 555.9 -5.90001 552.8L-206.3 492.8C-216.5 489.7 -223.4 473.1 -221.6 455.7L-195.4 203.6C-193.6 186.2 -183.8 174.5 -173.6 177.6Z" fill="url(#paint1_linear_0_293)"/>
+<path id="Vector_3" d="M-223.1 528.3L2.8 596.1C6 597 8.10001 602.2 7.60001 607.6C7 613.1 4 616.7 0.800003 615.7L-225.2 548C-228.4 547.1 -230.5 541.9 -229.9 536.4C-229.4 531 -226.3 527.4 -223.1 528.3Z" fill="#E6E6E6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_293" x1="-1.55506e-05" y1="60" x2="-1.55506e-05" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#E3E3E3"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_293" x1="0" y1="60" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEBAF"/>
+<stop offset="1" stop-color="#FFDC7D"/>
+</linearGradient>
+<clipPath id="clip0_0_293">
+<rect width="37.6667" height="772" fill="white"/>
+</clipPath>
+</defs>
+</svg>

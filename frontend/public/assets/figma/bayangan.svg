@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="915.869" height="819.669" viewBox="0 0 915.869 819.669" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bayangan" opacity="0.5" filter="url(#filter0_f_0_282)">
+<path id="Vector" d="M404.9 54.7L850 133.2C863.1 135.5 871.8 147.9 869.5 161L764.9 753.8C762.6 766.9 750.2 775.6 737.1 773.3L292 694.8C278.9 692.5 270.2 680.1 272.5 667L377.1 74.2C379.4 61.1 391.8 52.4 404.9 54.7Z" fill="#121212"/>
+</g>
+<defs>
+<filter id="filter0_f_0_282" x="-46" y="-46" width="996" height="865.669" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="23" result="effect1_foregroundBlur_0_282"/>
+</filter>
+</defs>
+</svg>

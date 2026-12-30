@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37.6667" height="772" viewBox="0 0 37.6667 772" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bilah 8" clip-path="url(#clip0_0_301)">
+<path id="Vector" d="M99.1 20.7L360.9 99.2C368.6 101.5 373.7 113.9 372.3 127L310.9 719.8C309.5 732.9 302.2 741.6 294.5 739.3L32.7 660.8C25 658.5 19.8 646.1 21.2 633L82.7 40.2C84 27.1 91.4 18.4 99.1 20.7Z" fill="url(#paint0_linear_0_301)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_301" x1="3.8147e-06" y1="60" x2="3.8147e-06" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#E3E3E3"/>
+</linearGradient>
+<clipPath id="clip0_0_301">
+<rect width="37.6667" height="772" fill="white"/>
+</clipPath>
+</defs>
+</svg>

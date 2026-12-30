@@ -2,338 +2,788 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="login — paillier.vote">
-  <div class="login-container">
-    <div class="login-hero">
-      <div class="hero-badge">secured by homomorphic encryption</div>
-      <h1>vote dengan aman</h1>
-      <p class="subtitle">
-        suaramu dienkripsi, privasi terjaga. <br/>
-        gabisa diintip sama siapapun, termasuk admin!
-      </p>
-    </div>
+<Layout title="Masuk — paillier.vote by nakiasuryanto" hideNav={true}>
+  <div class="page">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <a href="/" class="logo">
+        <img src="/Favicon.png" alt="Logo" width="30" height="30" />
+        <span>paillier.vote</span>
+      </a>
+      <div class="top-actions">
+        <div class="status-badge" id="status-badge">
+          <img src="/assets/figma/ikon-vote.svg" alt="" width="16" height="16" />
+          <span id="status-text">Voting dibuka</span>
+        </div>
+      </div>
+    </header>
 
-    <div class="card login-card">
-      <h2>masuk untuk voting</h2>
+    <!-- MAIN CONTENT -->
+    <main class="content">
+      <!-- LEFT: Illustration Panel (PNG from Figma) -->
+      <div class="panel-kiri">
+        <img src="/assets/elements/Kartu pembuka.png" alt="" class="ballot-bg-img" />
 
-      <div id="alert-container"></div>
+        <!-- Event info (bottom left) -->
+        <div class="info-pemilihan">
+          <h2>Pemilihan Umum<br/>Presiden dan Wakil Presiden Indonesia 2027</h2>
+          <p id="close-time">Ditutup hari ini pukul 17.00</p>
+        </div>
+      </div>
 
-      <form id="login-form">
-        <div class="form-group">
-          <label for="nik">NIK kamu</label>
-          <input
-            type="text"
-            id="nik"
-            name="nik"
-            placeholder="contoh: 3201010101900001"
-            required
-            autocomplete="username"
-          />
+      <!-- RIGHT: Forms Column -->
+      <div class="kolom-kanan">
+        <!-- Login Card -->
+        <div class="kartu-masuk">
+          <h1>Masuk</h1>
+
+          <div id="alert-container"></div>
+
+          <form id="login-form">
+            <div class="input-group">
+              <label for="username">Username</label>
+              <div class="input-box">
+                <input type="text" id="username" name="username" placeholder="Contoh: 3201010101900002" autocomplete="username" />
+              </div>
+              <span class="helper">NIK 16 digit atau username</span>
+            </div>
+
+            <div class="input-group">
+              <label for="password">Password</label>
+              <div class="input-box has-icon">
+                <input type="password" id="password" name="password" placeholder="Password kamu" autocomplete="current-password" />
+                <button type="button" class="toggle-pass" id="toggle-password">
+                  <img src="/assets/figma/ikon-eye.svg" alt="Show" width="20" height="20" />
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-masuk" id="login-btn">Masuk</button>
+          </form>
         </div>
 
-        <div class="form-group">
-          <label for="password">password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="masukin password"
-            required
-            autocomplete="current-password"
-          />
+        <!-- Demo Card -->
+        <div class="kartu-demo">
+          <span class="demo-title">Mode demo</span>
+          <button type="button" class="btn-demo" id="demo-btn">
+            <img src="/assets/figma/ikon-flask.svg" alt="" width="20" height="20" />
+            <span>Buka mode demo</span>
+          </button>
         </div>
+      </div>
+    </main>
 
-        <button type="submit" class="btn btn-primary btn-full" id="login-btn">
-          masuk
-        </button>
-      </form>
-
-      <div class="divider">
-        <span>info testing</span>
+    <!-- Demo Panel (slide in) -->
+    <div class="demo-panel" id="demo-panel">
+      <div class="demo-header">
+        <span>Mode demo</span>
+        <button type="button" class="close-demo" id="close-demo">&times;</button>
       </div>
-
-      <div class="info-box">
-        <p>buat testing, pake salah satu dari 10 NIK ini:</p>
-        <div class="test-accounts">
-          <div class="nik-grid">
-            <span class="nik-chip">3201010101900001</span>
-            <span class="nik-chip">3201010101900002</span>
-            <span class="nik-chip">3201010101900003</span>
-            <span class="nik-chip">3201010101900004</span>
-            <span class="nik-chip">3201010101900005</span>
-            <span class="nik-chip">3201010101900006</span>
-            <span class="nik-chip">3201010101900007</span>
-            <span class="nik-chip">3201010101900008</span>
-            <span class="nik-chip">3201010101900009</span>
-            <span class="nik-chip">3201010101900010</span>
-          </div>
-          <code>password semua akun: pass123</code>
-        </div>
-        <p class="note">akun cuma 10 ini — NIK lain tidak terdaftar</p>
+      <p class="demo-hint">Pilih akun contoh:</p>
+      <div class="demo-accounts">
+        <button type="button" class="account-btn" data-pass="admin123" data-admin="true">admin</button>
+        <button type="button" class="account-btn">3201010101900001</button>
+        <button type="button" class="account-btn">3201010101900002</button>
+        <button type="button" class="account-btn">3201010101900003</button>
+        <button type="button" class="account-btn">3201010101900004</button>
+        <button type="button" class="account-btn">3201010101900005</button>
       </div>
-    </div>
-
-    <div class="crypto-features">
-      <div class="feature">
-        <span class="feature-icon">🔒</span>
-        <span>end-to-end encrypted</span>
-      </div>
-      <div class="feature">
-        <span class="feature-icon">🧮</span>
-        <span>homomorphic tally</span>
-      </div>
-      <div class="feature">
-        <span class="feature-icon">👁️‍🗨️</span>
-        <span>zero knowledge</span>
-      </div>
+      <code class="demo-pass" id="demo-pass">Password: pass123</code>
     </div>
   </div>
 </Layout>
 
 <style>
-  .login-container {
-    max-width: 420px;
-    margin: 0 auto;
-    padding-top: 1rem;
+  /* ==========================================
+     DESIGN TOKENS FROM FIGMA
+     ========================================== */
+  :root {
+    --bg-page: #f1f1f1;
+    --bg-surface: white;
+    --bg-ink: #161616;
+    --border-control: #8a8a8a;
+    --text-primary: #161616;
+    --text-secondary: #5c5c5c;
+    --text-placeholder: #707070;
+    --text-on-dark: white;
+    --radius-md: 12px;
+    --radius-xl: 28px;
+    --radius-full: 999px;
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-20: 20px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-40: 40px;
   }
 
-  .login-hero {
-    text-align: center;
-    margin-bottom: 1.5rem;
-  }
-
-  .login-hero h1 {
-    color: var(--mono-900);
-    font-size: 1.75rem;
-  }
-
-  .hero-badge {
-    display: inline-block;
-    background: var(--mono-100);
-    border: 1px solid var(--mono-200);
-    padding: 0.4rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    color: var(--mono-600);
-    margin-bottom: 0.75rem;
-    font-weight: 500;
-  }
-
-  .login-card {
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-
-  .login-card h2 {
-    text-align: center;
-    margin-bottom: 1.25rem;
-    font-size: 1.1rem;
-  }
-
-  .btn-full {
+  /* ==========================================
+     PAGE LAYOUT - Figma: 1440x900, NO SCROLL
+     ========================================== */
+  .page {
     width: 100%;
-    margin-top: 0.5rem;
-  }
-
-  .divider {
-    display: flex;
-    align-items: center;
-    margin: 1.25rem 0;
-    color: var(--mono-500);
-    font-size: 0.75rem;
-  }
-
-  .divider::before,
-  .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--mono-200);
-  }
-
-  .divider span {
-    padding: 0 0.75rem;
-  }
-
-  .info-box {
-    background: var(--mono-100);
-    padding: 1rem;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    text-align: center;
-  }
-
-  .info-box p {
-    color: var(--mono-600);
-    margin-bottom: 0.5rem;
-  }
-
-  .test-accounts {
+    max-width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    background: var(--bg-page);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin: 0.5rem 0;
   }
 
-  .nik-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.35rem;
+  /* ==========================================
+     TOP BAR - 88px height
+     ========================================== */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 88px;
+    padding: 0 var(--space-40);
+    flex-shrink: 0;
+    /* Override Layout.astro global header styles */
+    background: transparent;
+    border-bottom: none;
   }
 
-  .nik-chip {
-    font-family: 'SF Mono', Monaco, monospace;
-    font-size: 0.65rem;
-    background: white;
-    border: 1px solid var(--mono-200);
-    padding: 0.4rem 0.5rem;
-    border-radius: 6px;
-    color: var(--mono-700);
-    text-align: center;
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    text-decoration: none;
+  }
+
+  .logo span {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: 32px;
+    padding: 0 var(--space-12);
+    background: var(--bg-ink);
+    border-radius: var(--radius-full);
+  }
+
+  .status-badge span {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-on-dark);
+    letter-spacing: -0.004em;
+  }
+
+
+  /* ==========================================
+     MAIN CONTENT AREA - fills remaining height
+     ========================================== */
+  .content {
+    flex: 1;
+    display: flex;
+    gap: var(--space-16);
+    padding: 0 var(--space-40) var(--space-40);
+    min-height: 0; /* Allow flex shrinking */
+    overflow: hidden;
+  }
+
+  /* ==========================================
+     LEFT PANEL - Ballot Illustration from Figma
+     ========================================== */
+  .panel-kiri {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-40);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  /* Full-bleed ballot image */
+  .ballot-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  /* Dark gradient overlay at bottom for text readability */
+  .panel-kiri::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 200px;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Event info - bottom left */
+  .info-pemilihan {
+    position: relative;
+    z-index: 10;
+  }
+
+  .info-pemilihan h2 {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.95);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .info-pemilihan p {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  /* ==========================================
+     RIGHT COLUMN - Forms (fills height)
+     ========================================== */
+  .kolom-kanan {
+    width: 440px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    flex-shrink: 0;
+  }
+
+  /* Login Card - fills available space */
+  .kartu-masuk {
+    flex: 1;
+    min-height: 0;
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    padding: var(--space-32);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    justify-content: center;
+  }
+
+  .kartu-masuk h1 {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.22;
+    letter-spacing: -0.024em;
+    margin: 0;
+  }
+
+  #login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .input-group label {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    letter-spacing: -0.004em;
+  }
+
+  .input-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    width: 100%;
+    height: 52px;
+    padding: 0 var(--space-16);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s;
+  }
+
+  .input-box:focus-within {
+    border-color: var(--text-primary);
+  }
+
+  .input-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+  }
+
+  .input-box input::placeholder {
+    color: var(--text-placeholder);
+  }
+
+  .input-box.has-icon {
+    padding-right: var(--space-12);
+  }
+
+  .toggle-pass {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
     cursor: pointer;
-    transition: all 0.15s;
-    user-select: none;
+    opacity: 0.6;
+    transition: opacity 0.15s;
   }
 
-  .nik-chip:hover {
-    background: var(--mono-200);
-    border-color: var(--mono-400);
+  .toggle-pass:hover {
+    opacity: 1;
   }
 
-  .nik-chip:active {
-    transform: scale(0.97);
+  .helper {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.45;
   }
 
-  @media (max-width: 420px) {
-    .nik-grid {
-      grid-template-columns: 1fr;
+  .btn-masuk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 0 28px;
+    background: var(--bg-ink);
+    border: none;
+    border-radius: var(--radius-full);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-on-dark);
+    letter-spacing: -0.008em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-masuk:hover {
+    background: #2a2a2a;
+  }
+
+  .btn-masuk:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  /* Demo Card - horizontal layout */
+  .kartu-demo {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    padding: var(--space-20) var(--space-24);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+
+  .demo-title {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+  }
+
+  .btn-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    height: 44px;
+    padding: 0 var(--space-16);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-full);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.008em;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-demo:hover {
+    background: #f5f5f5;
+  }
+
+  /* ==========================================
+     DEMO PANEL (slide in)
+     ========================================== */
+  .demo-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 360px;
+    height: 100vh;
+    background: var(--bg-surface);
+    box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+    padding: var(--space-24);
+    z-index: 200;
+    overflow-y: auto;
+  }
+
+  .demo-panel.show {
+    display: block;
+  }
+
+  .demo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .demo-header span {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .close-demo {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #888;
+    cursor: pointer;
+  }
+
+  .demo-hint {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 10px;
+  }
+
+  .demo-accounts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .account-btn {
+    width: 100%;
+    padding: 12px;
+    background: #f5f5f5;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .account-btn:hover {
+    background: #eee;
+  }
+
+  .demo-pass {
+    display: block;
+    padding: 12px;
+    background: var(--bg-ink);
+    color: var(--text-on-dark);
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* ==========================================
+     ALERTS
+     ========================================== */
+  :global(.alert) {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  :global(.alert-error) {
+    background: #fee;
+    color: #c00;
+  }
+
+  :global(.alert-success) {
+    background: #efe;
+    color: #060;
+  }
+
+  :global(.alert-info) {
+    background: #eef;
+    color: #00c;
+  }
+
+  /* ==========================================
+     RESPONSIVE
+     ========================================== */
+  @media (max-width: 1100px) {
+    .kolom-kanan {
+      width: 380px;
     }
   }
 
-  .test-accounts code {
-    background: var(--mono-900);
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    color: white;
-    font-size: 0.75rem;
-    display: inline-block;
+  @media (max-width: 900px) {
+    .content {
+      flex-direction: column;
+      padding: var(--space-16);
+    }
+
+    .panel-kiri {
+      display: none;
+    }
+
+    .kolom-kanan {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
   }
 
-  .info-box .note {
-    font-size: 0.7rem;
-    font-style: italic;
-    margin-top: 0.5rem;
-    margin-bottom: 0;
-    color: var(--mono-500);
-  }
+  @media (max-width: 640px) {
+    .page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-  .crypto-features {
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-  }
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      padding: 0 16px;
+      z-index: 10;
+      background: #F1F1F1;
+    }
 
-  .feature {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--mono-600);
-    font-size: 0.75rem;
-    background: white;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid var(--mono-200);
-  }
+    .content {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
 
-  .feature-icon {
-    font-size: 0.9rem;
+    .kolom-kanan {
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+
+    .kartu-masuk {
+      flex: none;
+      padding: 20px;
+      gap: 16px;
+      justify-content: flex-start;
+    }
+
+    .kartu-masuk h1 {
+      font-size: 22px;
+    }
+
+    #login-form {
+      gap: 16px;
+    }
+
+    .input-group {
+      gap: 4px;
+    }
+
+    .input-box input {
+      height: 48px;
+      padding: 0 14px;
+    }
+
+    .btn-masuk {
+      height: 48px;
+    }
+
+    .kartu-demo {
+      padding: 14px 16px;
+    }
   }
 </style>
 
 <script>
-  // API helper - prepend base URL for production
   const api = (path: string) => `${(window as any).API_BASE || ''}${path}`;
-  // Fetch with credentials included
   const apiFetch = (path: string, opts?: RequestInit) =>
     fetch(api(path), { ...opts, credentials: 'include' });
 
   const form = document.getElementById('login-form') as HTMLFormElement;
   const alertContainer = document.getElementById('alert-container') as HTMLDivElement;
   const loginBtn = document.getElementById('login-btn') as HTMLButtonElement;
-  const nikInput = document.getElementById('nik') as HTMLInputElement;
+  const usernameInput = document.getElementById('username') as HTMLInputElement;
   const passwordInput = document.getElementById('password') as HTMLInputElement;
+  const togglePassword = document.getElementById('toggle-password') as HTMLButtonElement;
+  const demoBtn = document.getElementById('demo-btn') as HTMLButtonElement;
+  const demoPanel = document.getElementById('demo-panel') as HTMLDivElement;
+  const closeDemo = document.getElementById('close-demo') as HTMLButtonElement;
+  const statusText = document.getElementById('status-text') as HTMLSpanElement;
 
-  // Click NIK chip to auto-fill
-  document.querySelectorAll('.nik-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      nikInput.value = chip.textContent?.trim() || '';
-      passwordInput.value = 'pass123';
-      nikInput.focus();
-      showAlert('NIK & password terisi otomatis, langsung login aja!', 'info');
+  togglePassword?.addEventListener('click', () => {
+    passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+  });
+
+  demoBtn?.addEventListener('click', () => demoPanel.classList.add('show'));
+  closeDemo?.addEventListener('click', () => demoPanel.classList.remove('show'));
+
+  const demoPassDisplay = document.getElementById('demo-pass') as HTMLElement;
+  document.querySelectorAll('.account-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isAdmin = btn.getAttribute('data-admin') === 'true';
+      const pass = btn.getAttribute('data-pass') || 'pass123';
+      usernameInput.value = btn.textContent?.trim() || '';
+      passwordInput.value = pass;
+      demoPanel.classList.remove('show');
+      showAlert(isAdmin ? 'Akun admin terisi' : 'Username & password terisi otomatis', 'info');
+    });
+    // Update password hint on hover
+    btn.addEventListener('mouseenter', () => {
+      const pass = btn.getAttribute('data-pass') || 'pass123';
+      demoPassDisplay.textContent = `Password: ${pass}`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      demoPassDisplay.textContent = 'Password: pass123';
     });
   });
 
-  // Check if already logged in
-  async function checkAuth() {
+  async function checkStatus() {
     try {
-      const response = await apiFetch('/api/auth/me');
-      const data = await response.json();
-
-      if (data.logged_in) {
-        window.location.href = '/vote';
-      }
-    } catch (error) {
-      console.error('Auth check failed:', error);
+      const res = await apiFetch('/api/voter/status');
+      const data = await res.json();
+      statusText.textContent = data.status === 'open' || data.can_vote ? 'Voting dibuka' : 'Voting belum dibuka';
+    } catch {
+      statusText.textContent = 'Offline';
     }
   }
 
+  async function checkAuth() {
+    try {
+      const res = await apiFetch('/api/auth/me');
+      const data = await res.json();
+      if (data.logged_in) window.location.href = '/vote';
+    } catch {}
+  }
+
+  checkStatus();
   checkAuth();
 
-  function showAlert(message: string, type: 'error' | 'success' | 'info') {
-    alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+  function showAlert(msg: string, type: 'error' | 'success' | 'info') {
+    alertContainer.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
 
-    const nik = (document.getElementById('nik') as HTMLInputElement).value.trim();
-    const password = (document.getElementById('password') as HTMLInputElement).value.trim();
-
-    if (!nik || !password) {
-      showAlert('NIK dan password wajib diisi dong!', 'error');
+    if (!username || !password) {
+      showAlert('Username dan password wajib diisi', 'error');
       return;
     }
 
     loginBtn.disabled = true;
-    loginBtn.textContent = 'loading...';
+    loginBtn.textContent = 'Memproses...';
 
     try {
-      const response = await apiFetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ nik, password })
-      });
+      // Try admin login first if username is "admin"
+      if (username === 'admin') {
+        const adminRes = await apiFetch('/api/auth/admin-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const adminData = await adminRes.json();
 
-      const data = await response.json();
+        if (adminData.success) {
+          showAlert('Berhasil masuk sebagai admin!', 'success');
+          setTimeout(() => window.location.href = '/admin', 500);
+          return;
+        } else {
+          showAlert(adminData.error || 'Login admin gagal', 'error');
+          return;
+        }
+      }
+
+      // Regular voter login
+      const res = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
 
       if (data.success) {
-        showAlert('berhasil login! redirecting...', 'success');
-        setTimeout(() => {
-          window.location.href = '/vote';
-        }, 1000);
+        showAlert('Berhasil masuk!', 'success');
+        const redirectTo = data.voter?.is_admin ? '/admin' : '/vote';
+        setTimeout(() => window.location.href = redirectTo, 500);
       } else {
-        showAlert(data.error || 'login gagal nih', 'error');
+        showAlert(data.error || 'Login gagal', 'error');
       }
-    } catch (error) {
-      showAlert('error, pastiin backend jalan ya', 'error');
-      console.error('Login error:', error);
+    } catch {
+      showAlert('Terjadi kesalahan', 'error');
     } finally {
       loginBtn.disabled = false;
-      loginBtn.textContent = 'masuk';
+      loginBtn.textContent = 'Masuk';
     }
   });
 </script>

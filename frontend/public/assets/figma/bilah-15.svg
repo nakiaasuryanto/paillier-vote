@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37.6667" height="772" viewBox="0 0 37.6667 772" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bilah 15" clip-path="url(#clip0_0_228)">
+<path id="Vector" d="M-56 20.7L205.8 99.2C213.5 101.5 218.6 113.9 217.2 127L155.8 719.8C154.4 732.9 147.1 741.6 139.4 739.3L-122.4 660.8C-130.1 658.5 -135.2 646.1 -133.9 633L-72.4 40.2C-71 27.1 -63.7 18.4 -56 20.7Z" fill="url(#paint0_linear_0_228)"/>
+<path id="Vector_2" d="M-41.5 73.8L68.5 106.8C72.5 108 75.2 114.5 74.5 121.3C73.8 128.1 70 132.6 66 131.4L-44.1 98.4C-48.1 97.2 -50.8 90.7 -50.1 83.9C-49.4 77.1 -45.5 72.6 -41.5 73.8Z" fill="#2B2B2B"/>
+<path id="Vector_3" d="M-48.4 114.4L26.3 136.8C28.8 137.5 30.6 141.7 30.1 146C29.7 150.4 27.2 153.3 24.7 152.5L-50.1 130.1C-52.6 129.4 -54.3 125.2 -53.9 120.9C-53.4 116.5 -51 113.6 -48.4 114.4Z" fill="#CFCFCF"/>
+<path id="Vector_4" d="M-40.7 177.6L159.8 237.7C170 240.8 176.8 257.4 175 274.8L148.9 526.9C147.1 544.3 137.3 555.9 127.1 552.8L-73.4 492.8C-83.6 489.7 -90.4 473.1 -88.6 455.7L-62.5 203.6C-60.7 186.2 -50.9 174.5 -40.7 177.6Z" fill="url(#paint1_linear_0_228)"/>
+<path id="Vector_5" d="M-21.1 361.8L19 464L116.8 317.2L98.1 281.2L24.5 391.7L2.3 335.1L-21.1 361.8Z" fill="#121212"/>
+<path id="Vector_6" d="M-90.2 528.3L135.7 596.1C138.9 597 141.1 602.2 140.5 607.6C140 613.1 136.9 616.7 133.7 615.7L-92.2 548C-95.4 547.1 -97.6 541.9 -97 536.4C-96.4 531 -93.4 527.4 -90.2 528.3Z" fill="#E6E6E6"/>
+<path id="Vector_7" d="M-94.3 567.7L53.5 612C56.7 613 58.8 618.1 58.2 623.6C57.7 629 54.6 632.7 51.4 631.7L-96.3 587.4C-99.5 586.5 -101.6 581.3 -101.1 575.8C-100.5 570.4 -97.5 566.8 -94.3 567.7Z" fill="#E6E6E6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_228" x1="-1.92712e-05" y1="60" x2="-1.92712e-05" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#E3E3E3"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_228" x1="-1.28355e-06" y1="60" x2="-1.28355e-06" y2="700" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEBAF"/>
+<stop offset="1" stop-color="#FFDC7D"/>
+</linearGradient>
+<clipPath id="clip0_0_228">
+<rect width="37.6667" height="772" fill="white"/>
+</clipPath>
+</defs>
+</svg>
