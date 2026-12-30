@@ -7008,8 +7008,8 @@ import '../styles/tokens.css';
       ciphertext = c.ciphertext;
     }
     const str = String(ciphertext);
-    if (str.length <= 15) return str;
-    return str.slice(0, 5) + '…' + str.slice(-5);
+    if (str.length <= 10) return str;
+    return str.slice(0, 3) + '…' + str.slice(-3);
   }
 
   function updateResults(tally: any) {
