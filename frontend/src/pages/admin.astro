@@ -642,13 +642,13 @@ import '../styles/tokens.css';
                 <div class="sim-enc-element">
                   <div class="sim-enc-element-header">
                     <span class="sim-enc-m-pill highlight"><span class="eq">m = 1</span></span>
-                    <span class="sim-enc-r-info"><span class="eq">r = 23</span></span>
+                    <span class="sim-enc-r-info"><span class="eq">r = 10</span></span>
                   </div>
                   <div class="sim-enc-formula-row">
                     <span class="eq">c = g<sup>m</sup> · r<sup>n</sup> mod n²</span>
                   </div>
                   <div class="sim-enc-formula-row">
-                    <span class="eq">c = 78<sup>1</sup> · 23<sup>77</sup> mod 5929</span>
+                    <span class="eq">c = 78<sup>1</sup> · 10<sup>77</sup> mod 5929</span>
                   </div>
                   <div class="sim-enc-result-row">
                     <span class="eq">c<sub>1</sub> = </span><span class="sim-cipher-value">4520</span>
@@ -658,13 +658,13 @@ import '../styles/tokens.css';
                 <div class="sim-enc-element">
                   <div class="sim-enc-element-header">
                     <span class="sim-enc-m-pill"><span class="eq">m = 0</span></span>
-                    <span class="sim-enc-r-info"><span class="eq">r = 45</span></span>
+                    <span class="sim-enc-r-info"><span class="eq">r = 27</span></span>
                   </div>
                   <div class="sim-enc-formula-row">
                     <span class="eq">c = g<sup>m</sup> · r<sup>n</sup> mod n²</span>
                   </div>
                   <div class="sim-enc-formula-row">
-                    <span class="eq">c = 78<sup>0</sup> · 45<sup>77</sup> mod 5929</span>
+                    <span class="eq">c = 78<sup>0</sup> · 27<sup>77</sup> mod 5929</span>
                   </div>
                   <div class="sim-enc-result-row">
                     <span class="eq">c<sub>2</sub> = </span><span class="sim-cipher-value">2302</span>
@@ -674,13 +674,13 @@ import '../styles/tokens.css';
                 <div class="sim-enc-element">
                   <div class="sim-enc-element-header">
                     <span class="sim-enc-m-pill"><span class="eq">m = 0</span></span>
-                    <span class="sim-enc-r-info"><span class="eq">r = 67</span></span>
+                    <span class="sim-enc-r-info"><span class="eq">r = 43</span></span>
                   </div>
                   <div class="sim-enc-formula-row">
                     <span class="eq">c = g<sup>m</sup> · r<sup>n</sup> mod n²</span>
                   </div>
                   <div class="sim-enc-formula-row">
-                    <span class="eq">c = 78<sup>0</sup> · 67<sup>77</sup> mod 5929</span>
+                    <span class="eq">c = 78<sup>0</sup> · 43<sup>77</sup> mod 5929</span>
                   </div>
                   <div class="sim-enc-result-row">
                     <span class="eq">c<sub>3</sub> = </span><span class="sim-cipher-value">1814</span>
@@ -7662,16 +7662,16 @@ import '../styles/tokens.css';
   const simData = {
     p: 7, q: 11, n: 77, nSquared: 5929, g: 78, lambda: 30, mu: 18,
     voters: [
-      { id: 1, votes: [1, 0, 0], ciphers: [4520, 2302, 1814], r: [23, 45, 67] },
-      { id: 2, votes: [0, 1, 0], ciphers: [215, 164, 5163], r: [12, 34, 56] },
-      { id: 3, votes: [1, 0, 0], ciphers: [2565, 2272, 1685], r: [31, 52, 73] },
-      { id: 4, votes: [1, 0, 0], ciphers: [2187, 4607, 412], r: [18, 29, 41] },
-      { id: 5, votes: [0, 1, 0], ciphers: [5713, 1322, 3627], r: [65, 14, 38] },
-      { id: 6, votes: [0, 0, 1], ciphers: [2665, 510, 3791], r: [27, 49, 62] },
-      { id: 7, votes: [1, 0, 0], ciphers: [4883, 3137, 2138], r: [33, 55, 71] },
-      { id: 8, votes: [0, 1, 0], ciphers: [4244, 2792, 5419], r: [44, 66, 22] },
-      { id: 9, votes: [0, 0, 1], ciphers: [4195, 5010, 2774], r: [19, 37, 58] },
-      { id: 10, votes: [1, 0, 0], ciphers: [2291, 2175, 3510], r: [26, 48, 69] },
+      { id: 1, votes: [1, 0, 0], ciphers: [4520, 2302, 1814], r: [10, 27, 43] },
+      { id: 2, votes: [0, 1, 0], ciphers: [215, 164, 5163], r: [73, 54, 9] },
+      { id: 3, votes: [1, 0, 0], ciphers: [2565, 2272, 1685], r: [19, 51, 52] },
+      { id: 4, votes: [0, 0, 1], ciphers: [2187, 4607, 412], r: [47, 36, 48] },
+      { id: 5, votes: [1, 0, 0], ciphers: [5713, 1322, 3627], r: [64, 41, 50] },
+      { id: 6, votes: [0, 1, 0], ciphers: [2665, 510, 3791], r: [38, 20, 2] },
+      { id: 7, votes: [1, 0, 0], ciphers: [4883, 3137, 2138], r: [65, 8, 75] },
+      { id: 8, votes: [0, 0, 1], ciphers: [4244, 2792, 5419], r: [25, 69, 57] },
+      { id: 9, votes: [0, 1, 0], ciphers: [4195, 5010, 2774], r: [53, 59, 74] },
+      { id: 10, votes: [1, 0, 0], ciphers: [2291, 2175, 3510], r: [60, 17, 12] },
     ],
     products: [3436, 5697, 3964],
     decryption: {
