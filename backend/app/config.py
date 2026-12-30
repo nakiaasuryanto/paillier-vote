@@ -16,7 +16,7 @@ class Config:
     SECRET_KEY = os.environ.get('FLASK_SECRET_KEY', 'dev-secret-key-change-in-production')
 
     # Database
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', 'postgresql://localhost/pemira_db')
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', 'postgresql://localhost/paillier_db')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Handle Railway's postgres:// vs postgresql:// URL format

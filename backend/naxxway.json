@@ -1,5 +1,11 @@
 {
+  "build": {
+    "buildCommand": "pip install -r requirements.txt"
+  },
   "deploy": {
+    "startCommand": "python run.py",
+    "healthcheckPath": "/api/health",
+    "healthcheckTimeout": 60,
     "postDeploy": [
       "curl -s -X POST http://localhost:5000/api/admin/init-db",
       "curl -s -X POST http://localhost:5000/api/admin/seed-candidates",
