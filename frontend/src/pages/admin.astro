@@ -6380,14 +6380,14 @@ import '../styles/tokens.css';
         }
       } else if (step === 3) {
         // Voting - completed if voting closed, in-progress if open
-        if (electionStatus === 'closed' || electionStatus === 'tallied') {
+        if (electionStatus === 'closed' || electionStatus === 'tallied' || electionStatus === 'announced') {
           tab.classList.add('completed');
         } else if (electionStatus === 'open') {
           tab.classList.add('in-progress');
         }
       } else if (step === 4) {
-        // Hasil - completed if tallied
-        if (electionStatus === 'tallied') {
+        // Hasil - completed if tallied or announced
+        if (electionStatus === 'tallied' || electionStatus === 'announced') {
           tab.classList.add('completed');
         } else if (electionStatus === 'closed') {
           tab.classList.add('in-progress');
@@ -6443,7 +6443,7 @@ import '../styles/tokens.css';
       btn.textContent = 'Hitung hasil';
       btn.onclick = () => switchTab('hasil');
       visual.innerHTML = createPreview('hasil');
-    } else if (electionStatus === 'tallied') {
+    } else if (electionStatus === 'tallied' || electionStatus === 'announced') {
       card.classList.add('step-done');
       title.textContent = 'Selesai';
       btn.textContent = 'Lihat hasil';
@@ -6551,9 +6551,9 @@ import '../styles/tokens.css';
     if (electionStatus === 'open') {
       badge.className = 'page-status open';
       statusText.textContent = 'Voting dibuka';
-    } else if (electionStatus === 'closed' || electionStatus === 'tallied') {
+    } else if (electionStatus === 'closed' || electionStatus === 'tallied' || electionStatus === 'announced') {
       badge.className = 'page-status closed';
-      statusText.textContent = 'Voting ditutup';
+      statusText.textContent = electionStatus === 'announced' ? 'Hasil diumumkan' : 'Voting ditutup';
     } else if (candidates.length > 0 && status.has_keys) {
       badge.className = 'page-status ready';
       statusText.textContent = 'Siap dibuka';
@@ -6594,7 +6594,7 @@ import '../styles/tokens.css';
       progress = 75;
       progressMeta = electionStatus === 'open' ? 'Voting dibuka' : 'Voting ditutup';
     }
-    if (electionStatus === 'tallied') {
+    if (electionStatus === 'tallied' || electionStatus === 'announced') {
       progress = 100;
       progressMeta = 'Selesai ✓';
     }

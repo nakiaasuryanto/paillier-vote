@@ -1,39 +1,4 @@
-"""
-Implementasi native Paillier cryptosystem — dibangun dari nol sesuai
-formulasi pada skripsi (tanpa library kriptografi eksternal).
-
-Setiap fungsi dipetakan langsung ke persamaan pada draft skripsi:
-
-  Pembangkitan kunci (2.1)-(2.4) & metodologi 3.a.i-vii:
-      n  = p * q                                    (2.1)
-      λ  = lcm(p-1, q-1)                            (2.2)
-      syarat g: gcd(L(g^λ mod n²), n) = 1           (2.3)
-      μ  = (L(g^λ mod n²))^-1 mod n                 (2.4)
-
-  Enkripsi (2.5) & metodologi 3.c.ii:
-      C = g^m * r^n mod n²                          (2.5)
-
-  Dekripsi (2.6):
-      m = L(C^λ mod n²) * μ mod n                   (2.6)
-
-  Homomorphic tally (2.8) & metodologi 3.d:
-      Tally = Π C_i mod n² = E(Σ m_i)               (2.8)
-
-  Hasil akhir (2.9) & metodologi 3.e:
-      Hasil = D(Π C_i mod n²) = Σ m_i mod n         (2.9)
-
-dengan fungsi L(u) = (u - 1) / n.
-
-Referensi:
-- Paillier, P. (1999). "Public-Key Cryptosystems Based on Composite Degree
-  Residuosity Classes." EUROCRYPT '99.
-- Trappe & Washington (2006) — bab aritmetika modular, gcd, algoritma
-  Euclidean & extended Euclidean (Bab 2.2 skripsi).
-
-Catatan: bilangan bulat besar Python (arbitrary precision) membuat seluruh
-operasi aritmetika modular di atas dapat ditulis literal persis seperti
-formulasi matematisnya.
-"""
+"""Implementasi native Paillier cryptosystem."""
 
 import secrets
 
@@ -50,35 +15,19 @@ _SMALL_PRIMES = [
 # =====================================================================
 
 def gcd(a: int, b: int) -> int:
-    """
-    Greatest Common Divisor via algoritma Euclidean (Bab 2.2.2 skripsi).
-
-    Membagi berulang kali dan mengambil sisa pembagian hingga sisa nol;
-    sisa terakhir yang bukan nol adalah gcd.
-    """
+    """Algoritma Euclidean untuk GCD."""
     while b != 0:
         a, b = b, a % b
     return a
 
 
 def lcm(a: int, b: int) -> int:
-    """
-    Least Common Multiple, dipakai untuk λ = lcm(p-1, q-1) pada (2.2).
-
-    Identitas: lcm(a, b) * gcd(a, b) = a * b
-    """
+    """LCM via identitas lcm(a,b) = a*b / gcd(a,b)."""
     return a * b // gcd(a, b)
 
 
 def extended_gcd(a: int, b: int) -> tuple:
-    """
-    Extended Euclidean algorithm (Bab 2.2.2 skripsi).
-
-    Mengembalikan (g, x, y) sehingga:
-        a*x + b*y = g = gcd(a, b)
-
-    Koefisien x dipakai untuk menghitung invers modular.
-    """
+    """Extended Euclidean: return (g, x, y) dimana a*x + b*y = g."""
     old_r, r = a, b
     old_s, s = 1, 0
     old_t, t = 0, 1
@@ -91,15 +40,7 @@ def extended_gcd(a: int, b: int) -> tuple:
 
 
 def mod_inverse(a: int, m: int) -> int:
-    """
-    Invers multiplikatif modular a^-1 mod m via extended Euclidean.
-
-    Dipakai untuk menghitung μ pada (2.4):
-        μ = (L(g^λ mod n²))^-1 mod n
-
-    Existensi invers terjamin jika dan hanya jika gcd(a, m) = 1 —
-    itulah gunanya syarat gcd pada (2.3).
-    """
+    """Invers multiplikatif modular a^-1 mod m."""
     g, x, _ = extended_gcd(a, m)
     if g != 1:
         raise ValueError(f"invers modular tidak ada: gcd({a}, {m}) = {g} != 1")
@@ -111,15 +52,7 @@ def mod_inverse(a: int, m: int) -> int:
 # =====================================================================
 
 def is_probable_prime(n: int, rounds: int = 40) -> bool:
-    """
-    Uji primalitas probabilistik Miller-Rabin.
-
-    Bilangan prima besar (ratusan digit) tidak bisa diuji dengan trial
-    division; Miller-Rabin menguji n terhadap `rounds` basis acak.
-    Satu basis "composite witness" cukup membuktikan n komposit;
-    jika tidak ada witness yang lolos, n prima dengan probabilitas
-    kesalahan < 4^(-rounds).
-    """
+    """Uji primalitas Miller-Rabin dengan `rounds` iterasi."""
     if n < 2:
         return False
     for p in _SMALL_PRIMES:
@@ -150,15 +83,7 @@ def is_probable_prime(n: int, rounds: int = 40) -> bool:
 
 
 def generate_prime(bits: int) -> int:
-    """
-    Bangkitkan bilangan prima acak sepanjang `bits` bit.
-
-    Metode (3.a.i — "dua bilangan prima besar p dan q dipilih acak"):
-    1. Pilih kandidat ganjil acak `bits` bit (2 bit tertinggi di-set
-       agar nilainya benar-benar dekat 2^bits).
-    2. Saring dengan basis kecil (murah) sebelum Miller-Rabin (mahal).
-    3. Uji Miller-Rabin; ulang sampai dapat prima.
-    """
+    """Bangkitkan bilangan prima acak sepanjang `bits` bit."""
     if bits < 8:
         raise ValueError("ukuran prima minimal 8 bit untuk keperluan testing")
     while True:
@@ -175,13 +100,7 @@ def generate_prime(bits: int) -> int:
 # =====================================================================
 
 def L(u: int, n: int) -> int:
-    """
-    Fungsi L pada skripsi:
-        L(u) = (u - 1) / n
-
-    Terdefinisi untuk u ≡ 1 (mod n); hasilnya selalu bulat untuk
-    elemen-elemen yang muncul di Paillier.
-    """
+    """Fungsi L(u) = (u - 1) / n."""
     return (u - 1) // n
 
 
@@ -194,22 +113,7 @@ class PublicKey:
         self.n2 = n * n
 
     def encrypt(self, m: int, r: int = None) -> int:
-        """
-        Enkripsi (2.5):
-            C = g^m * r^n mod n²
-
-        r dipilih acak dari Z*_n secara SERAGAM dan BERBEDA untuk setiap
-        enkripsi (metodologi 3.c.ii) — inilah yang membuat skema ini
-        probabilistik: plaintext sama bisa menghasilkan ciphertext
-        berbeda (Tabel 2.2 skripsi).
-
-        Args:
-            m: plaintext, 0 <= m < n
-            r: (untuk testing) nilai r deterministik; default None = acak
-
-        Returns:
-            Ciphertext C sebagai integer.
-        """
+        """Enkripsi: C = g^m * r^n mod n². r acak jika None."""
         if not 0 <= m < self.n:
             raise ValueError(f"plaintext m={m} harus di [0, n)")
 
@@ -226,12 +130,7 @@ class PublicKey:
         return pow(self.g, m, self.n2) * pow(r, self.n, self.n2) % self.n2
 
     def add(self, c1: int, c2: int) -> int:
-        """
-        Penjumlahan homomorphic dua ciphertext (bentuk dua-suku dari (2.8)):
-            E(m1) * E(m2) mod n² = E(m1 + m2 mod n)
-
-        Perkalian ciphertext di Z_{n²} = penjumlahan plaintext di Z_n.
-        """
+        """Penjumlahan homomorfik: E(m1) * E(m2) mod n² = E(m1 + m2)."""
         return c1 * c2 % self.n2
 
 
@@ -246,15 +145,9 @@ class PrivateKey:
         self.q = q
 
     def decrypt(self, c: int) -> int:
-        """
-        Dekripsi (2.6):
-            m = L(C^λ mod n²) * μ mod n
-
-        Mengembalikan plaintext m dari ciphertext C.
-        """
+        """Dekripsi: m = L(C^λ mod n²) * μ mod n."""
         if not 0 <= c < self.public_key.n2:
             raise ValueError("ciphertext harus di [0, n²)")
-        # m = L(C^λ mod n²) * μ mod n   ← persamaan (2.6), literal
         return L(pow(c, self.lam, self.public_key.n2), self.public_key.n) * self.mu % self.public_key.n
 
 
@@ -263,17 +156,7 @@ class PrivateKey:
 # =====================================================================
 
 def derive_keypair(p: int, q: int, g: int) -> tuple:
-    """
-    Turunkan pasangan kunci dari prima p, q dan basis g yang SUDAH dipilih.
-
-    Langkah 3.a.ii-vii metodologi:
-        ii.   n  = p * q                                (2.1)
-        iii.  λ  = lcm(p-1, q-1)                        (2.2)
-        iv.   g  ∈ Z*_n²  (dipilih pemanggil)
-        v.    cek gcd(L(g^λ mod n²), n) = 1             (2.3)
-        vi.   μ  = (L(g^λ mod n²))^-1 mod n             (2.4)
-        vii.  Public key (n, g), private key (λ, μ)
-    """
+    """Turunkan keypair dari prima p, q dan basis g."""
     n = p * q                                            # (2.1)
     n2 = n * n
     lam = lcm(p - 1, q - 1)                              # (2.2)
@@ -298,24 +181,7 @@ def derive_keypair(p: int, q: int, g: int) -> tuple:
 
 
 def generate_keypair(key_size: int = 2048) -> tuple:
-    """
-    Pembangkitan kunci lengkap sesuai metodologi 3.a.i-vii dan subbab 2.4.1.
-
-    3.a.i  Input: dua prima besar p, q acak & independen, dengan syarat
-           gcd(pq, (p-1)(q-1)) = 1 (syarat input pada subbab 2.4.1).
-    3.a.iv Tetapkan g = 1 + n sesuai Teorema 2.30 skripsi.
-
-    Berdasarkan teorema binomial, (1+n)^x ≡ 1 + xn (mod n²), sehingga
-    L(g^λ mod n²) = λ. Karena gcd(λ, n) = 1 dijamin oleh syarat input
-    p dan q, syarat (2.3) otomatis terpenuhi tanpa perlu pengujian.
-
-    Args:
-        key_size: panjang modulus n dalam bit (p dan q masing-masing
-                  key_size/2 bit). Default 2048.
-
-    Returns:
-        (PublicKey, PrivateKey)
-    """
+    """Generate keypair Paillier dengan modulus `key_size` bit."""
     if key_size < 32:
         raise ValueError("key_size minimal 32 bit (testing)")
     half = key_size // 2
@@ -342,17 +208,7 @@ def generate_keypair(key_size: int = 2048) -> tuple:
 # =====================================================================
 
 def tally(ciphertexts: list, pub: PublicKey) -> int:
-    """
-    Penjumlahan homomorphic seluruh ciphertext satu kolom kandidat (2.8):
-
-        Tally = Π_{i=1}^{T} C_i mod n² = E(Σ_{i=1}^{T} m_i)
-
-    Elemen netral perkalian di Z_{n²} adalah 1, jadi akumulasi dimulai
-    dari 1. Hasil masih TERENKRIPSI — jumlah suara tidak bocor.
-
-    Returns:
-        Ciphertext agregat (satu integer), E(Σ m_i).
-    """
+    """Tally homomorfik: Π C_i mod n² = E(Σ m_i)."""
     acc = 1
     for c in ciphertexts:
         acc = pub.add(acc, c)  # acc = acc * c mod n²
@@ -360,8 +216,5 @@ def tally(ciphertexts: list, pub: PublicKey) -> int:
 
 
 def decrypt_tally_value(c: int, priv: PrivateKey) -> int:
-    """
-    Dekripsi hasil tally (2.9):
-        Hasil = D(Π C_i mod n²) = Σ m_i mod n
-    """
+    """Dekripsi hasil tally: D(Π C_i) = Σ m_i."""
     return priv.decrypt(c)
