@@ -46,6 +46,7 @@ def create_app(config_name=None):
              'http://localhost:4321',
              'http://127.0.0.1:4321',
              'https://paillier-vote.nakiasuryanto.com',
+             'https://paillier-vote-frontend.nakiasuryanto.com',
              'https://paillier.vote',
          ])
 
