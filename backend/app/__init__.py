@@ -39,14 +39,17 @@ def create_app(config_name=None):
     db.init_app(app)
     migrate.init_app(app, db)
 
-    # CORS - allow frontend origins with credentials
+    # CORS - allow frontend origins with credentials (http + https)
     CORS(app,
          supports_credentials=True,
          origins=[
              'http://localhost:4321',
              'http://127.0.0.1:4321',
+             'http://paillier-vote.nakiasuryanto.com',
              'https://paillier-vote.nakiasuryanto.com',
+             'http://paillier-vote-frontend.nakiasuryanto.com',
              'https://paillier-vote-frontend.nakiasuryanto.com',
+             'http://paillier.vote',
              'https://paillier.vote',
          ])
 
